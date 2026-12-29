@@ -141,37 +141,6 @@ generate_uuid <- function() {
 # CSV Persistence
 # ================================
 
-
-
-
-
-# ================================
-# CRUD Functions
-# ================================
-
-
-
-
-
-# ================================
-# Statistical Summary Modules
-# ================================
-
-
-
-
-
-# ================================
-# Data Visualization
-# ================================
-
-
-
-
-# ================================
-# CSV Persistence
-# ================================
-
 # Load and read csv file
 load_from_csv <- function(csv_file = file_name) {
   loaded_df <- read.csv(file = csv_file, stringsAsFactors = FALSE)
@@ -199,6 +168,27 @@ save_to_csv <- function(df = in_memory_df, csv_file = file_name) {
   write.csv(df, file = csv_file, row.names = FALSE, quote = FALSE)
   print(sprintf("Data saved to %s", csv_file))
 }
+
+# ================================
+# CRUD Functions
+# ================================
+
+
+
+
+
+# ================================
+# Statistical Summary Modules
+# ================================
+
+
+
+
+
+# ================================
+# Data Visualization
+# ================================
+
 
 # ================================
 # Main Function
