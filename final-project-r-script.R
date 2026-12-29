@@ -81,3 +81,22 @@ seed_student_df <- function() {
   assign("in_memory_df", seeded_rows, envir = globalenv())
 }
 
+# ================================
+# Helper/Util Functions
+# ================================
+
+# Menu
+show_menu <- function() {
+  print("Student Performance & Academic Analytics System")
+  print("Available Actions")
+  print("1 - Add Record")
+  print("2 - View All Records")
+  print("3 - Filter or Search a Record")
+  print("4 - Update Grades")
+  print("5 - Delete Record")
+  print("6 - Save to CSV")
+  print("7 - Load from CSV (Automatic upon startup)")
+  print("8 - Statistical Summary")
+  print("9 - Data Visualization")
+  print("Q - Quit")
+}
