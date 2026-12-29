@@ -140,11 +140,6 @@ generate_uuid <- function() {
 # CSV Persistence
 # ================================
 
-
-# ================================
-# CSV Persistence
-# ================================
-
 # Load and read csv file
 load_from_csv <- function(csv_file = file_name) {
   loaded_df <- read.csv(file = csv_file, stringsAsFactors = FALSE)
