@@ -136,3 +136,33 @@ generate_uuid <- function() {
   ))
 }
 
+# ================================
+# Main Function
+# ================================
+
+initialize()
+
+# Optional for faster live demo
+is_seed_data <- readline(prompt = "Do you want to seed the data frame [Y/N]? ")
+if (is_seed_data == "Y") seed_student_df()
+
+while(action != "Q") {
+  show_menu()
+  action <- readline(prompt = "Enter your action: ")
+  
+  if (action == "Q") break
+  
+  switch(
+    action,
+    "1" = add_record(),
+    "2" = view_records(),
+    "3" = search_records(),
+    "4" = update_grades(),
+    "5" = delete_record(),
+    "6" = save_to_csv(),
+    "7" = load_from_csv(),
+    "8" = statistical_summary(),
+    "9" = data_visualization(),
+    print(sprintf("Invalid action: %s", action))
+  )
+}
