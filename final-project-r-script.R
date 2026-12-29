@@ -100,3 +100,39 @@ show_menu <- function() {
   print("9 - Data Visualization")
   print("Q - Quit")
 }
+
+# Unique ID generator
+generate_uuid <- function() {
+  
+  existing <- in_memory_df
+  current_year <- format(Sys.Date(), "%Y")
+  
+  # Get existing Student IDs as character values
+  existing_ids <- as.character(existing$StudentId)
+  
+  # Filter IDs generated within the current year
+  current_year_ids <- existing_ids[
+    startsWith(existing_ids, current_year)
+  ]
+  
+  # Generate the next sequential number
+  if (length(current_year_ids) == 0) {
+    
+    next_num <- 1
+    
+  } else {
+    
+    suffixes <- as.integer(
+      substring(current_year_ids, 5)
+    )
+    
+    next_num <- max(suffixes, na.rm = TRUE) + 1
+    
+  }
+  
+  # Combine year and sequential number
+  return(as.integer(
+    paste0(current_year, sprintf("%03d", next_num))
+  ))
+}
+
