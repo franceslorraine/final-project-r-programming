@@ -312,6 +312,18 @@ delete_record <- function() {
 # Statistical Summary Modules
 # ================================
 
+compute_summary_metrics <- function(df) {
+  df |>
+    dplyr::summarise(
+      Records = dplyr::n(),
+      Mean = mean(FinalAverage, na.rm = TRUE),
+      Median = stats::median(FinalAverage, na.rm = TRUE),
+      SD = format(round(stats::sd(FinalAverage, na.rm = TRUE), 2), nsmall = 2),
+      HighestFinalAverage = max(FinalAverage, na.rm = TRUE),
+      LowestFinalAverage = min(FinalAverage, na.rm = TRUE),
+      PassingRate = mean(Remarks == "Passed", na.rm = TRUE) * 100
+    )
+}
 
 
 
