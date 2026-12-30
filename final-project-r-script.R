@@ -537,7 +537,9 @@ visualize_scatter_plot <- function(
     )
   }
   
-  caption_text <- if (has_trend) {
+  caption_text <- if (n_obs >= 3 && has_trend) {
+    "Each point represents one student. The line represents the linear regression trend.\nShaded band shows the 95% confidence interval. Dashed line marks the 75.00 passing threshold."
+  } else if (has_trend) {
     "Each point represents one student. The line represents the linear regression trend.\nDashed line marks the 75.00 passing threshold."
   } else {
     "Each point represents one student. Dashed line marks the 75.00 passing threshold."
@@ -577,7 +579,7 @@ visualize_scatter_plot <- function(
     p <- p + ggplot2::geom_smooth(
       method = "lm",
       formula = y ~ x,
-      se = FALSE,
+      se = (n_obs >= 3),
       color = "#264653",
       linewidth = 1.1
     )
