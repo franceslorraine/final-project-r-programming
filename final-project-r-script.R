@@ -998,7 +998,7 @@ initialize()
 is_seed_data <- readline(prompt = "Do you want to seed the data frame [Y/N]? ")
 if (is_seed_data == "Y") seed_student_df()
 
-while(action != "Q") {
+while(TRUE) {
   show_menu()
   action <- readline(prompt = "Enter your action: ")
   
@@ -1026,7 +1026,7 @@ while(action != "Q") {
       break
     } else {
       print("Exit cancelled. Returning to the main menu.")
-      action <- ""
+      next
     }
   }
   
