@@ -51,6 +51,8 @@ initialize <- function() {
     persistent_df <- load_from_csv()
     assign("in_memory_df", persistent_df, envir = globalenv())
   }
+  
+  initialize_id_counter()
 }
 
 # Optional seeder (for faster demo)
@@ -115,39 +117,40 @@ show_menu <- function() {
   print("Q - Quit")
 }
 
+# Id Counter for Persistent Id Generator
+# Uses existing records for persistence
+current_year <- as.integer(format(Sys.Date(), "%Y"))
+last_generated_id <- 0
+
+initialize_id_counter <- function() {
+  
+  if (nrow(in_memory_df) > 0) {
+    
+    existing_ids <- as.character(in_memory_df$StudentId)
+    
+    current_year_ids <- existing_ids[
+      startsWith(existing_ids, as.character(current_year))
+    ]
+    
+    if (length(current_year_ids) > 0) {
+      
+      suffixes <- as.integer(
+        substring(current_year_ids, 5)
+      )
+      
+      last_generated_id <<- max(suffixes, na.rm = TRUE)
+    }
+  }
+}
+
 # Unique ID generator
 generate_uuid <- function() {
   
-  existing <- in_memory_df
-  current_year <- format(Sys.Date(), "%Y")
+  last_generated_id <<- last_generated_id + 1
   
-  # Get existing Student IDs as character values
-  existing_ids <- as.character(existing$StudentId)
-  
-  # Filter IDs generated within the current year
-  current_year_ids <- existing_ids[
-    startsWith(existing_ids, current_year)
-  ]
-  
-  # Generate the next sequential number
-  if (length(current_year_ids) == 0) {
-    
-    next_num <- 1
-    
-  } else {
-    
-    suffixes <- as.integer(
-      substring(current_year_ids, 5)
-    )
-    
-    next_num <- max(suffixes, na.rm = TRUE) + 1
-    
-  }
-  
-  # Combine year and sequential number
-  return(as.integer(
-    paste0(current_year, sprintf("%03d", next_num))
-  ))
+  as.integer(
+    paste0(current_year, sprintf("%03d", last_generated_id))
+  )
 }
 
 # ================================
