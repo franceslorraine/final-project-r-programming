@@ -157,8 +157,13 @@ load_from_csv <- function(csv_file = file_name) {
     message("Error: Invalid CSV column structure.")
     return(invisible(in_memory_df))
   }
+  
+  # Convert DateRecorded back to Date data type
+  loaded_df$DateRecorded <- as.Date(loaded_df$DateRecorded)
 
+  # Assign loaded records to in-memory data frame
   assign("in_memory_df", loaded_df, envir = globalenv())
+  
   print(sprintf("Data loaded from %s", csv_file))
   return(in_memory_df)
 }
