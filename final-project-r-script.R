@@ -38,6 +38,8 @@ initialize <- function() {
     Remarks = character(),
     DateRecorded = as.Date(character())
   )
+  # Assign empty student_df to in_memory_df
+  assign("in_memory_df", student_df, envir = globalenv())
   
   # Create CSV file if it does not exist
   if (!file.exists(file_name)) {
