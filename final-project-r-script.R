@@ -1000,7 +1000,33 @@ while(action != "Q") {
   show_menu()
   action <- readline(prompt = "Enter your action: ")
   
-  if (action == "Q") break
+  if (action == "Q") {
+   
+    print("Reminder: Any unsaved changes will be lost.")
+    print("Please save your changes using action 6 (Save to CSV) before exiting.")
+    
+    confirmation <- ""
+    
+    while (!(confirmation %in% c("Y", "N"))) {
+      confirmation <- toupper(
+        trimws(
+          readline(prompt = "Are you sure you want to exit? [Y/N]: ")
+        )
+      )
+      
+      if (!(confirmation %in% c("Y", "N"))) {
+        print("Invalid input. Please enter Y or N.")
+      }
+    }
+    
+    if (confirmation == "Y") {
+      print("Exiting Student Performance & Academic Analytics System...")
+      break
+    } else {
+      print("Exit cancelled. Returning to the main menu.")
+      action <- ""
+    }
+  }
   
   switch(
     action,
