@@ -312,7 +312,62 @@ delete_record <- function() {
 # Statistical Summary Modules
 # ================================
 
+compute_summary_metrics <- function(df) {
+  df |>
+    dplyr::summarise(
+      Records = dplyr::n(),
+      Mean = mean(FinalAverage, na.rm = TRUE),
+      Median = stats::median(FinalAverage, na.rm = TRUE),
+      SD = format(round(stats::sd(FinalAverage, na.rm = TRUE), 2), nsmall = 2),
+      HighestFinalAverage = max(FinalAverage, na.rm = TRUE),
+      LowestFinalAverage = min(FinalAverage, na.rm = TRUE),
+      PassingRate = mean(Remarks == "Passed", na.rm = TRUE) * 100
+    )
+}
 
+summarize_overall <- function(df = in_memory_df) {
+  if (nrow(df) == 0) {
+    print("No records available for summary.")
+    return(invisible(NULL))
+  }
+  summary_df <- compute_summary_metrics(df)
+  print(summary_df)
+  invisible(summary_df)
+}
+
+summarize_by_program <- function(df = in_memory_df) {
+  if (nrow(df) == 0) {
+    print("No records available for summary.")
+    return(invisible(NULL))
+  }
+  
+  summary_df <- df |> 
+    dplyr::group_by(Program) |> 
+    compute_summary_metrics() |> 
+    ungroup()
+  
+  print(summary_df)
+  invisible(summary_df)
+}
+
+statistical_summary <- function() {
+  print("Statistical Summary Module")
+  print("1 - Overall Summary")
+  print("2 - Per-Program Summary")
+  print("3 - Both")
+  choice <- readline(prompt = "Select option [1/2/3]: ")
+  
+  switch(
+    choice,
+    "1" = summarize_overall(),
+    "2" = summarize_by_program(),
+    "3" = {
+      summarize_overall()
+      summarize_by_program()
+    },
+    print("Invalid option.")
+  )
+}
 
 
 
