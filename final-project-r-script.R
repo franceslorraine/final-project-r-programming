@@ -148,6 +148,51 @@ generate_uuid <- function() {
   ))
 }
 
+# ================================
+# Student ID Validation
+# ================================
+
+get_existing_student_id <- function() {
+  
+  repeat {
+    
+    input_id <- trimws(
+      readline(prompt = "Enter Student ID: ")
+    )
+    
+    # Input validation
+    if (
+      input_id == "" ||
+      !grepl("^[0-9]+$", input_id)
+    ) {
+      print("Invalid input. Enter a valid numeric Student ID.")
+      next
+    }
+    
+    numeric_id <- suppressWarnings(as.numeric(input_id))
+    
+    if (
+      !is.finite(numeric_id) ||
+      numeric_id <= 0 ||
+      numeric_id > .Machine$integer.max
+    ) {
+      print("Invalid Student ID. Enter a positive integer.")
+      next
+    }
+    
+    student_id <- as.integer(numeric_id)
+    
+    # Record validation
+    if (!(student_id %in% in_memory_df$StudentId)) {
+      print(
+        sprintf("Student ID %s does not exist.", student_id)
+      )
+      next
+    }
+    
+    return(student_id)
+  }
+}
 
 # ================================
 # CSV Persistence
@@ -415,66 +460,154 @@ search_records <- function() {
   View(filtered_student_df)
 }
 
-# Update Grades
+# Update student grades
 update_grades <- function() {
-  student_id <- NA
-  while(is.na(student_id)) {
-    student_id <- suppressWarnings(as.integer(readline(prompt = "Enter Student ID: ")))
-    if (is.na(student_id)) print("Student ID is required.")
-    if (!(student_id %in% in_memory_df$StudentId)) {
-      print("Student ID does not exist. No update executed.")
-      return(NA)
+  
+  if (nrow(in_memory_df) == 0) {
+    print("No student records available for updating.")
+    return(invisible(NULL))
+  }
+  
+  # Validate input and check record existence
+  student_id <- get_existing_student_id()
+  
+  # Input validation for Midterm Grade
+  midterm_grade <- NA_real_
+  
+  while (is.na(midterm_grade)) {
+    
+    input <- trimws(
+      readline(prompt = "Enter new Midterm Grade (0-100): ")
+    )
+    
+    value <- suppressWarnings(as.numeric(input))
+    
+    if (
+      input == "" ||
+      length(value) != 1 ||
+      !is.finite(value) ||
+      value < 0 ||
+      value > 100
+    ) {
+      print("Invalid grade. Enter a number between 0 and 100.")
+    } else {
+      midterm_grade <- value
     }
   }
   
-  midterm_grade <- NA
-  while(is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) {
-    midterm_grade <- suppressWarnings(as.numeric(readline(prompt = "Midterm Grade (0.00 - 100.00): ")))
-    if (is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  # Input validation for Final Exam Grade
+  final_exam_grade <- NA_real_
+  
+  while (is.na(final_exam_grade)) {
+    
+    input <- trimws(
+      readline(prompt = "Enter new Final Exam Grade (0-100): ")
+    )
+    
+    value <- suppressWarnings(as.numeric(input))
+    
+    if (
+      input == "" ||
+      length(value) != 1 ||
+      !is.finite(value) ||
+      value < 0 ||
+      value > 100
+    ) {
+      print("Invalid grade. Enter a number between 0 and 100.")
+    } else {
+      final_exam_grade <- value
+    }
   }
   
-  final_exam_grade <- NA
-  while(is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) {
-    final_exam_grade <- suppressWarnings(as.numeric(readline(prompt = "Final Exam Grade (0.00 - 100.00): ")))
-    if (is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  # Recalculate Final Average and Remarks
+  final_average <- (midterm_grade * 0.40) +
+    (final_exam_grade * 0.60)
+  
+  remarks <- if (final_average >= 75) {
+    "Passed"
+  } else {
+    "Failed"
   }
   
-  final_average <- (midterm_grade * 0.40) + (final_exam_grade * 0.60)
-  remarks <- if (final_average >= 75.00) "Passed" else "Failed"
+  # Update the existing student record
+  row_index <- which(in_memory_df$StudentId == student_id)
   
-  in_memory_df$MidtermGrade[in_memory_df$StudentId == student_id] <<- midterm_grade
-  in_memory_df$FinalExamGrade[in_memory_df$StudentId == student_id] <<- final_exam_grade
-  in_memory_df$FinalAverage[in_memory_df$StudentId == student_id] <<- final_average
-  in_memory_df$Remarks[in_memory_df$StudentId == student_id] <<- remarks
+  in_memory_df$MidtermGrade[row_index] <<- midterm_grade
+  in_memory_df$FinalExamGrade[row_index] <<- final_exam_grade
+  in_memory_df$FinalAverage[row_index] <<- final_average
+  in_memory_df$Remarks[row_index] <<- remarks
   
-  print(sprintf("Student %s grades are updated.", student_id))
+  print(
+    sprintf("Student %s grades successfully updated.", student_id)
+  )
+  
+  print(
+    sprintf("New Final Average: %.2f | Remarks: %s",
+            final_average, remarks)
+  )
+  
+  print("Save changes to CSV using action 6.")
+  
+  invisible(in_memory_df[row_index, , drop = FALSE])
 }
 
-# Delete a record
+# Delete a student record
 delete_record <- function() {
-  student_id <- NA
-  while(is.na(student_id)) {
-    student_id <- suppressWarnings(as.integer(readline(prompt = "Enter Student ID: ")))
-    if (is.na(student_id)) print("Student ID is required.")
-    if (!(student_id %in% in_memory_df$StudentId)) {
-      print("Student ID does not exist. No delete executed.")
-      return(NA)
+  
+  if (nrow(in_memory_df) == 0) {
+    print("No student records available for deletion.")
+    return(invisible(NULL))
+  }
+  
+  # Validate input and check record existence
+  student_id <- get_existing_student_id()
+  
+  # Ask for deletion confirmation
+  confirmation <- ""
+  
+  while (!(confirmation %in% c("Y", "N"))) {
+    
+    confirmation <- toupper(
+      trimws(
+        readline(
+          prompt = sprintf(
+            "Delete record of student %s [Y/N]? ",
+            student_id
+          )
+        )
+      )
+    )
+    
+    if (!(confirmation %in% c("Y", "N"))) {
+      print("Invalid input. Enter Y or N.")
     }
   }
   
-  confirmation <- ""
-  while(confirmation != "Y" && confirmation != "N") {
-    confirmation <- suppressWarnings(as.character(readline(prompt = sprintf("Delete record of student %s [Y/N]? ", student_id))))
-    if (confirmation != "Y" && confirmation != "N") print("Enter Y or N.")
+  if (confirmation == "N") {
+    print("Record deletion cancelled.")
+    return(invisible(NULL))
   }
   
-  if (confirmation == "Y") {
-    assign("in_memory_df", in_memory_df[which(in_memory_df$StudentId != student_id), , drop = FALSE], envir = globalenv())
-    print(nrow(in_memory_df))
-    print(sprintf("Record %s deleted. Save to CSV via 'S' action.", student_id))
-  } else {
-    print("Record deletion cancelled.")
-  }
+  # Delete the existing record
+  row_index <- which(in_memory_df$StudentId == student_id)
+  
+  assign(
+    "in_memory_df",
+    in_memory_df[-row_index, , drop = FALSE],
+    envir = globalenv()
+  )
+  
+  print(
+    sprintf("Student record %s successfully deleted.", student_id)
+  )
+  
+  print(
+    sprintf("Remaining student records: %d", nrow(in_memory_df))
+  )
+  
+  print("Save changes to CSV using action 6.")
+  
+  invisible(NULL)
 }
 
 # ================================
@@ -482,40 +615,82 @@ delete_record <- function() {
 # ================================
 
 compute_summary_metrics <- function(df) {
+  
   df |>
     dplyr::summarise(
+      
       Records = dplyr::n(),
-      Mean = mean(FinalAverage, na.rm = TRUE),
-      Median = stats::median(FinalAverage, na.rm = TRUE),
-      SD = format(round(stats::sd(FinalAverage, na.rm = TRUE), 2), nsmall = 2),
-      HighestFinalAverage = max(FinalAverage, na.rm = TRUE),
-      LowestFinalAverage = min(FinalAverage, na.rm = TRUE),
-      PassingRate = mean(Remarks == "Passed", na.rm = TRUE) * 100
+      
+      Mean = if (sum(is.finite(FinalAverage)) > 0) {
+        round(mean(FinalAverage, na.rm = TRUE), 2)
+      } else {
+        NA_real_
+      },
+      
+      Median = if (sum(is.finite(FinalAverage)) > 0) {
+        round(stats::median(FinalAverage, na.rm = TRUE), 2)
+      } else {
+        NA_real_
+      },
+      
+      SD = if (sum(is.finite(FinalAverage)) >= 2) {
+        round(stats::sd(FinalAverage, na.rm = TRUE), 2)
+      } else {
+        NA_real_
+      },
+      
+      HighestFinalAverage = if (sum(is.finite(FinalAverage)) > 0) {
+        max(FinalAverage, na.rm = TRUE)
+      } else {
+        NA_real_
+      },
+      
+      LowestFinalAverage = if (sum(is.finite(FinalAverage)) > 0) {
+        min(FinalAverage, na.rm = TRUE)
+      } else {
+        NA_real_
+      },
+      
+      PassingRate = if (sum(!is.na(Remarks)) > 0) {
+        mean(Remarks[!is.na(Remarks)] == "Passed") * 100
+      } else {
+        NA_real_
+      }
     )
 }
 
+
+# Overall Statistical Summary
 summarize_overall <- function(df = in_memory_df) {
+  
   if (nrow(df) == 0) {
     print("No records available for summary.")
     return(invisible(NULL))
   }
+  
   summary_df <- compute_summary_metrics(df)
+  
   print(summary_df)
+  
   invisible(summary_df)
 }
 
+
+# Per-Program Statistical Summary
 summarize_by_program <- function(df = in_memory_df) {
+  
   if (nrow(df) == 0) {
     print("No records available for summary.")
     return(invisible(NULL))
   }
   
-  summary_df <- df |> 
-    dplyr::group_by(Program) |> 
-    compute_summary_metrics() |> 
-    ungroup()
+  summary_df <- df |>
+    dplyr::group_by(Program) |>
+    compute_summary_metrics() |>
+    dplyr::ungroup()
   
   print(summary_df)
+  
   invisible(summary_df)
 }
 
@@ -825,7 +1000,33 @@ while(action != "Q") {
   show_menu()
   action <- readline(prompt = "Enter your action: ")
   
-  if (action == "Q") break
+  if (action == "Q") {
+   
+    print("Reminder: Any unsaved changes will be lost.")
+    print("Please save your changes using action 6 (Save to CSV) before exiting.")
+    
+    confirmation <- ""
+    
+    while (!(confirmation %in% c("Y", "N"))) {
+      confirmation <- toupper(
+        trimws(
+          readline(prompt = "Are you sure you want to exit? [Y/N]: ")
+        )
+      )
+      
+      if (!(confirmation %in% c("Y", "N"))) {
+        print("Invalid input. Please enter Y or N.")
+      }
+    }
+    
+    if (confirmation == "Y") {
+      print("Exiting Student Performance & Academic Analytics System...")
+      break
+    } else {
+      print("Exit cancelled. Returning to the main menu.")
+      action <- ""
+    }
+  }
   
   switch(
     action,
