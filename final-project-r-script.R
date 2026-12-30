@@ -474,40 +474,82 @@ delete_record <- function() {
 # ================================
 
 compute_summary_metrics <- function(df) {
+  
   df |>
     dplyr::summarise(
+      
       Records = dplyr::n(),
-      Mean = mean(FinalAverage, na.rm = TRUE),
-      Median = stats::median(FinalAverage, na.rm = TRUE),
-      SD = format(round(stats::sd(FinalAverage, na.rm = TRUE), 2), nsmall = 2),
-      HighestFinalAverage = max(FinalAverage, na.rm = TRUE),
-      LowestFinalAverage = min(FinalAverage, na.rm = TRUE),
-      PassingRate = mean(Remarks == "Passed", na.rm = TRUE) * 100
+      
+      Mean = if (sum(is.finite(FinalAverage)) > 0) {
+        round(mean(FinalAverage, na.rm = TRUE), 2)
+      } else {
+        NA_real_
+      },
+      
+      Median = if (sum(is.finite(FinalAverage)) > 0) {
+        round(stats::median(FinalAverage, na.rm = TRUE), 2)
+      } else {
+        NA_real_
+      },
+      
+      SD = if (sum(is.finite(FinalAverage)) >= 2) {
+        round(stats::sd(FinalAverage, na.rm = TRUE), 2)
+      } else {
+        NA_real_
+      },
+      
+      HighestFinalAverage = if (sum(is.finite(FinalAverage)) > 0) {
+        max(FinalAverage, na.rm = TRUE)
+      } else {
+        NA_real_
+      },
+      
+      LowestFinalAverage = if (sum(is.finite(FinalAverage)) > 0) {
+        min(FinalAverage, na.rm = TRUE)
+      } else {
+        NA_real_
+      },
+      
+      PassingRate = if (sum(!is.na(Remarks)) > 0) {
+        mean(Remarks[!is.na(Remarks)] == "Passed") * 100
+      } else {
+        NA_real_
+      }
     )
 }
 
+
+# Overall Statistical Summary
 summarize_overall <- function(df = in_memory_df) {
+  
   if (nrow(df) == 0) {
     print("No records available for summary.")
     return(invisible(NULL))
   }
+  
   summary_df <- compute_summary_metrics(df)
+  
   print(summary_df)
+  
   invisible(summary_df)
 }
 
+
+# Per-Program Statistical Summary
 summarize_by_program <- function(df = in_memory_df) {
+  
   if (nrow(df) == 0) {
     print("No records available for summary.")
     return(invisible(NULL))
   }
   
-  summary_df <- df |> 
-    dplyr::group_by(Program) |> 
-    compute_summary_metrics() |> 
-    ungroup()
+  summary_df <- df |>
+    dplyr::group_by(Program) |>
+    compute_summary_metrics() |>
+    dplyr::ungroup()
   
   print(summary_df)
+  
   invisible(summary_df)
 }
 
