@@ -335,7 +335,20 @@ summarize_overall <- function(df = in_memory_df) {
   invisible(summary_df)
 }
 
-
+summarize_by_program <- function(df = in_memory_df) {
+  if (nrow(df) == 0) {
+    print("No records available for summary.")
+    return(invisible(NULL))
+  }
+  
+  summary_df <- df |> 
+    dplyr::group_by(Program) |> 
+    compute_summary_metrics() |> 
+    ungroup()
+  
+  print(summary_df)
+  invisible(summary_df)
+}
 
 
 # ================================
