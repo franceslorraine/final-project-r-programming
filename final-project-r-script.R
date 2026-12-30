@@ -4,7 +4,7 @@
 
 # Global variables
 action <- "I"
-file_name <- "student_records.csv"
+file_name <- "new_test.csv"
 in_memory_df <- NULL
 
 # Initialize data
@@ -421,6 +421,10 @@ update_grades <- function() {
   while(is.na(student_id)) {
     student_id <- suppressWarnings(as.integer(readline(prompt = "Enter Student ID: ")))
     if (is.na(student_id)) print("Student ID is required.")
+    if (!(student_id %in% in_memory_df$StudentId)) {
+      print("Student ID does not exist. No update executed.")
+      return(NA)
+    }
   }
   
   midterm_grade <- NA
