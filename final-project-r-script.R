@@ -226,11 +226,12 @@ add_record <- function() {
     AttendanceRate = attendance_rate,
     FinalAverage = final_average,
     Remarks = remarks,
-    DateRecorded = format(Sys.Date(), "%Y-%m-%d"),
+    DateRecorded = Sys.Date(),
     stringsAsFactors = FALSE
   )
   
   assign("in_memory_df", rbind(in_memory_df, new_student), envir = globalenv())
+  print(sprintf("Student record %s successfully added.", new_student$StudentId))
 }
 
 # View All Records
