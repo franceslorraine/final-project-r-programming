@@ -402,8 +402,14 @@ add_record <- function() {
   
   year_level <- NA
   while(is.na(year_level) || year_level < 1 || year_level > 4) {
-    year_level <- suppressWarnings(as.integer(readline(prompt = "Year Level (1 - 4): ")))
-    if (is.na(year_level) || year_level < 1 || year_level > 4) print("Invalid. Enter a whole number between 1 and 4.")
+    input <- suppressWarnings(
+      as.numeric(readline(prompt = "Year Level (1 - 4): "))
+    )
+    if (is.na(input) || input %% 1 != 0 || input < 1 || input > 4) {
+      print("Invalid. Enter a whole number between 1 and 4.")
+      next
+    }
+    year_level <- as.integer(input)
   }
   
   midterm_grade <- NA
