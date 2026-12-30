@@ -158,8 +158,28 @@ load_from_csv <- function(csv_file = file_name) {
     return(invisible(in_memory_df))
   }
   
-  # Convert DateRecorded back to Date data type
-  loaded_df$DateRecorded <- as.Date(loaded_df$DateRecorded)
+  # Restore expected data types for an empty CSV
+  if (nrow(loaded_df) == 0) {
+    
+    loaded_df <- data.frame(
+      StudentId = integer(),
+      FullName = character(),
+      Program = character(),
+      YearLevel = integer(),
+      MidtermGrade = numeric(),
+      FinalExamGrade = numeric(),
+      AttendanceRate = numeric(),
+      FinalAverage = numeric(),
+      Remarks = character(),
+      DateRecorded = as.Date(character())
+    )
+    
+  } else {
+    
+    # Convert DateRecorded back to Date data type
+    loaded_df$DateRecorded <- as.Date(loaded_df$DateRecorded)
+    
+  }
 
   # Assign loaded records to in-memory data frame
   assign("in_memory_df", loaded_df, envir = globalenv())
