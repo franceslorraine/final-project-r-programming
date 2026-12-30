@@ -9,11 +9,19 @@ in_memory_df <- NULL
 
 # Initialize data
 initialize <- function() {
-  # Install and load necessary libraries
-  if (!require(dplyr) || !require(ggplot2)) {
-    install.packages(c("dplyr", "ggplot2"))
+  
+  # Install missing packages
+  packages <- c("dplyr", "ggplot2")
+  
+  missing_packages <- packages[
+    !vapply(packages, requireNamespace, logical(1), quietly = TRUE)
+  ]
+  
+  if (length(missing_packages) > 0) {
+    install.packages(missing_packages)
   }
   
+  # Load necessary libraries
   library(dplyr)
   library(ggplot2)
   
@@ -31,8 +39,12 @@ initialize <- function() {
     DateRecorded = as.Date(character())
   )
   
-  if (!file.exists(file_name)) write.csv(student_df, file_name, row.names = FALSE)
+  # Create CSV file if it does not exist
+  if (!file.exists(file_name)) {
+    write.csv(student_df, file_name, row.names = FALSE)
+  }
   
+  # Load existing records from CSV
   if (NROW(in_memory_df) == 0) {
     persistent_df <- load_from_csv()
     assign("in_memory_df", persistent_df, envir = globalenv())
