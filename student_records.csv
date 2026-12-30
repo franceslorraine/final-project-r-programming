@@ -1,0 +1,1000 @@
+"StudentId","FullName","Program","YearLevel","MidtermGrade","FinalExamGrade","AttendanceRate","FinalAverage","Remarks","DateRecorded"
+2026001,"Anthony Rivera","BS Information Technology",1,81.35,69.6,94.75,74.3,"Failed",2026-07-11
+2026002,"Zoe Perez","BS Information Systems",3,79.41,76.84,87.85,77.87,"Passed",2026-05-15
+2026003,"Joshua Aquino","BS Information Systems",1,86.56,80.66,98.15,83.02,"Passed",2026-02-03
+2026004,"Katrina Garcia","BS Statistics",3,67.45,88.78,87.55,80.25,"Passed",2026-05-10
+2026005,"Nathan Garcia","BS Information Systems",2,91.45,78.45,84.15,83.65,"Passed",2026-07-01
+2026006,"Andrea Navarro","BS Accountancy",2,82.54,84.31,100,83.6,"Passed",2026-04-29
+2026007,"James Cruz","BS Statistics",2,69.05,86.16,98.16,79.32,"Passed",2026-05-01
+2026008,"Daniel Villanueva","BS Statistics",2,85.16,87.43,92.89,86.52,"Passed",2026-10-20
+2026009,"Lucas Cruz","BS Statistics",1,79.28,82.19,95.84,81.03,"Passed",2026-10-20
+2026010,"Alex Bautista","BS Statistics",3,81.18,86.31,74.89,84.26,"Passed",2026-06-17
+2026011,"Isabella Rivera","BS Mathematics",2,70.97,77.25,100,74.74,"Failed",2026-11-08
+2026012,"Katrina Reyes","BS Mathematics",4,74.32,81.63,93.28,78.71,"Passed",2026-04-21
+2026013,"Diana Aquino","BS Accountancy",4,74.16,75.38,95.72,74.89,"Failed",2026-01-13
+2026014,"Daniel Aquino","BS Mathematics",1,67.89,84.97,89.28,78.14,"Passed",2026-07-22
+2026015,"Hannah Perez","BS Information Technology",1,79.74,86.26,85.22,83.65,"Passed",2026-05-02
+2026016,"Alex Torres","BS Computer Science",4,73.8,68.04,92.38,70.34,"Failed",2026-07-02
+2026017,"Bianca Navarro","BS Information Technology",2,83.29,84.47,93.99,84,"Passed",2026-09-06
+2026018,"Lucas Dela Cruz","BS Accountancy",2,59.44,65.53,76.1,63.09,"Failed",2026-11-27
+2026019,"David Villanueva","BS Information Technology",3,68.04,76.22,99.69,72.95,"Failed",2026-10-15
+2026020,"Isabella Cruz","BS Information Systems",3,75.74,70.5,84.95,72.6,"Failed",2026-03-15
+2026021,"James Lopez","BS Computer Science",4,82.78,82.38,82.65,82.54,"Passed",2026-06-29
+2026022,"Matthew Reyes","BS Mathematics",3,80.56,80.22,100,80.36,"Passed",2026-01-31
+2026023,"Carlos Dela Cruz","BS Mathematics",1,79.97,82.2,100,81.31,"Passed",2026-09-04
+2026024,"Bea Morales","BS Mathematics",2,64.92,73.6,79.66,70.13,"Failed",2026-05-07
+2026025,"Hannah Castillo","BS Information Systems",4,84.99,77.78,74.76,80.66,"Passed",2026-01-24
+2026026,"Anthony Garcia","BS Mathematics",3,99.96,100,91.73,99.98,"Passed",2026-06-22
+2026027,"Paul Aquino","BS Information Technology",1,80.94,71.87,84.26,75.5,"Passed",2026-05-13
+2026028,"Paul Dela Cruz","BS Computer Science",3,79.73,78.41,78.68,78.94,"Passed",2026-09-02
+2026029,"Elaine Cruz","BS Mathematics",4,77.41,97.68,89.17,89.57,"Passed",2026-12-21
+2026030,"Daniel Dela Cruz","BS Statistics",2,67.38,72.75,100,70.6,"Failed",2026-10-22
+2026031,"Laura Flores","BS Accountancy",2,68.07,89.32,91.46,80.82,"Passed",2026-12-27
+2026032,"Trisha Morales","BS Accountancy",1,82.91,75.45,76.97,78.43,"Passed",2026-11-21
+2026033,"Bea Flores","BS Information Systems",2,95.37,81.6,86.93,87.11,"Passed",2026-01-09
+2026034,"Nathan Torres","BS Statistics",2,73.48,91.06,91.86,84.03,"Passed",2026-04-06
+2026035,"Angela Perez","BS Accountancy",1,64.53,66.32,100,65.6,"Failed",2026-09-29
+2026036,"Carlos Morales","BS Statistics",2,94.08,68.93,79.95,78.99,"Passed",2026-12-20
+2026037,"Bianca Mendoza","BS Information Technology",1,77.94,78.37,91.04,78.2,"Passed",2026-01-07
+2026038,"Mark Villanueva","BS Mathematics",2,55.45,79.51,80.41,69.89,"Failed",2026-03-14
+2026039,"Paul Cruz","BS Information Systems",1,74.32,89.16,76.06,83.22,"Passed",2026-07-26
+2026040,"Trisha Flores","BS Mathematics",2,72.67,76.72,97.02,75.1,"Passed",2026-12-14
+2026041,"Lance Gonzales","BS Computer Science",3,76.3,73.04,85.99,74.34,"Failed",2026-11-03
+2026042,"Bea Garcia","BS Mathematics",1,79,82.28,100,80.97,"Passed",2026-12-06
+2026043,"Paul Santos","BS Mathematics",1,74.84,65.37,82.68,69.16,"Failed",2026-04-15
+2026044,"Paul Villanueva","BS Mathematics",4,70.8,58.53,86.54,63.44,"Failed",2026-11-12
+2026045,"Bea Rivera","BS Accountancy",4,100,74.71,80.11,84.83,"Passed",2026-04-10
+2026046,"James Perez","BS Statistics",4,100,67.13,78.13,80.28,"Passed",2026-02-08
+2026047,"Carlos Perez","BS Information Technology",2,65.11,76.32,91.07,71.84,"Failed",2026-12-03
+2026048,"Benjamin Gonzales","BS Computer Science",2,86.55,84.35,84.61,85.23,"Passed",2026-02-12
+2026049,"Paul Reyes","BS Information Systems",3,75.38,77.34,90.09,76.56,"Passed",2026-07-07
+2026050,"Mark Torres","BS Accountancy",4,79.71,83.52,88.48,82,"Passed",2026-11-06
+2026051,"Lucas Gonzales","BS Accountancy",2,81.48,79.03,100,80.01,"Passed",2026-04-13
+2026052,"Andrea Aquino","BS Accountancy",3,65.76,91.91,90.36,81.45,"Passed",2026-02-06
+2026053,"Elaine Perez","BS Mathematics",4,88.2,84.54,78.01,86,"Passed",2026-08-17
+2026054,"Lucas Dela Cruz","BS Mathematics",4,74.79,78.97,85.73,77.3,"Passed",2026-11-09
+2026055,"Daniel Bautista","BS Computer Science",1,49.77,77.63,89.59,66.49,"Failed",2026-06-07
+2026056,"Jasmine Flores","BS Information Systems",3,81.61,97.27,74.2,91.01,"Passed",2026-04-30
+2026057,"Nicole Diaz","BS Statistics",4,77.33,69.47,84.99,72.61,"Failed",2026-11-07
+2026058,"Jasmine Castillo","BS Mathematics",1,90.95,84.39,100,87.01,"Passed",2026-10-20
+2026059,"Carlos Torres","BS Computer Science",1,74.74,80.67,81.72,78.3,"Passed",2026-08-06
+2026060,"Mark Ramos","BS Statistics",3,75.9,91.71,94.76,85.39,"Passed",2026-01-31
+2026061,"Bianca Perez","BS Information Systems",3,60.71,79.33,77.45,71.88,"Failed",2026-06-12
+2026062,"Nicole Torres","BS Mathematics",1,70.31,69.86,88.3,70.04,"Failed",2026-02-04
+2026063,"Jasmine Castillo","BS Statistics",3,81.43,91.55,93.48,87.5,"Passed",2026-09-22
+2026064,"Nathan Cruz","BS Accountancy",4,82.55,96.16,69.43,90.72,"Passed",2026-02-13
+2026065,"Mika Aquino","BS Accountancy",4,60.6,94.76,91.32,81.1,"Passed",2026-03-17
+2026066,"Maria Ramos","BS Information Technology",4,89.75,82.33,90.11,85.3,"Passed",2026-05-13
+2026067,"Anthony Diaz","BS Mathematics",2,76.38,78.47,91.45,77.63,"Passed",2026-09-26
+2026068,"Gabriel Navarro","BS Statistics",3,94.3,72.56,80.6,81.26,"Passed",2026-06-24
+2026069,"Paul Morales","BS Information Systems",1,78.13,93.29,95.71,87.23,"Passed",2026-04-09
+2026070,"Rafael Santos","BS Statistics",3,75.74,59.96,100,66.27,"Failed",2026-01-05
+2026071,"Vincent Castillo","BS Information Technology",2,92.41,63.98,76.74,75.35,"Passed",2026-01-05
+2026072,"Elaine Navarro","BS Accountancy",1,83.77,82.76,75.29,83.16,"Passed",2026-11-17
+2026073,"Maria Morales","BS Computer Science",3,72.81,84.59,94.32,79.88,"Passed",2026-02-19
+2026074,"Maria Mendoza","BS Information Technology",2,86.36,82.29,92.77,83.92,"Passed",2026-02-22
+2026075,"Diana Rivera","BS Accountancy",1,80.16,88.21,84.46,84.99,"Passed",2026-01-02
+2026076,"Alex Morales","BS Information Technology",2,87.12,60.07,76.33,70.89,"Failed",2026-11-06
+2026077,"Bea Villanueva","BS Accountancy",3,70.54,87.49,85.44,80.71,"Passed",2026-10-26
+2026078,"Paul Reyes","BS Accountancy",2,77.24,93.54,88.83,87.02,"Passed",2026-02-26
+2026079,"Anthony Torres","BS Mathematics",4,61.71,71.12,84.78,67.36,"Failed",2026-09-30
+2026080,"Laura Mendoza","BS Accountancy",2,82.32,69.59,92.27,74.68,"Failed",2026-09-16
+2026081,"Gabriel Morales","BS Mathematics",2,88.21,73.95,83.19,79.65,"Passed",2026-07-17
+2026082,"Nicole Mendoza","BS Accountancy",3,75.92,83.29,91.26,80.34,"Passed",2026-04-20
+2026083,"Isabella Diaz","BS Computer Science",1,61.75,90.67,85.02,79.1,"Passed",2026-06-18
+2026084,"John Morales","BS Computer Science",4,81.84,99.51,100,92.44,"Passed",2026-04-12
+2026085,"Hannah Ramos","BS Accountancy",2,89.84,71.54,91,78.86,"Passed",2026-02-25
+2026086,"Hannah Diaz","BS Computer Science",2,60.51,59.27,77.94,59.77,"Failed",2026-06-02
+2026087,"Frances Gonzales","BS Mathematics",3,99.31,91.06,79.34,94.36,"Passed",2026-07-19
+2026088,"Lucas Dela Cruz","BS Mathematics",1,80.04,86.19,84.95,83.73,"Passed",2026-06-07
+2026089,"Patricia Torres","BS Mathematics",4,78.07,100,90.01,91.23,"Passed",2026-02-16
+2026090,"Sofia Mendoza","BS Information Technology",3,77.38,78.3,80.98,77.93,"Passed",2026-11-01
+2026091,"Anthony Bautista","BS Mathematics",2,85.32,90.85,91.3,88.64,"Passed",2026-06-27
+2026092,"Bianca Aquino","BS Statistics",3,88.29,61.69,84.98,72.33,"Failed",2026-11-08
+2026093,"Maria Cruz","BS Mathematics",2,93,88.95,81.52,90.57,"Passed",2026-07-02
+2026094,"Vincent Villanueva","BS Statistics",1,100,84.35,82.96,90.61,"Passed",2026-09-14
+2026095,"Maria Mendoza","BS Statistics",3,74.73,80.99,87.23,78.49,"Passed",2026-06-19
+2026096,"Bianca Morales","BS Mathematics",1,70.43,88.98,100,81.56,"Passed",2026-11-02
+2026097,"Paul Navarro","BS Information Technology",1,92.69,78.09,100,83.93,"Passed",2026-11-01
+2026098,"Nathan Dela Cruz","BS Information Technology",1,80.84,95.65,84.74,89.73,"Passed",2026-11-27
+2026099,"Carlos Castillo","BS Accountancy",3,82.98,64.34,93.74,71.8,"Failed",2026-09-21
+2026100,"Jasmine Lopez","BS Mathematics",3,69.35,63.14,80.56,65.62,"Failed",2026-08-25
+2026101,"Matthew Navarro","BS Statistics",3,75.21,78.41,89.83,77.13,"Passed",2026-11-17
+2026102,"Ethan Rivera","BS Accountancy",2,82.24,85.57,90.67,84.24,"Passed",2026-07-03
+2026103,"Gabriel Dela Cruz","BS Mathematics",2,74.62,72.46,78.71,73.32,"Failed",2026-11-05
+2026104,"Joshua Ramos","BS Mathematics",2,68.22,79.29,91.01,74.86,"Failed",2026-03-06
+2026105,"Laura Diaz","BS Statistics",2,87.9,87.39,86.56,87.59,"Passed",2026-06-02
+2026106,"Elaine Garcia","BS Statistics",3,62.07,79.32,90.36,72.42,"Failed",2026-08-19
+2026107,"Zoe Villanueva","BS Mathematics",4,62,93.36,99.23,80.82,"Passed",2026-07-07
+2026108,"Matthew Reyes","BS Computer Science",3,65.28,77.06,78.35,72.35,"Failed",2026-09-24
+2026109,"Hannah Morales","BS Computer Science",4,65.06,71.63,90.12,69,"Failed",2026-02-26
+2026110,"Diana Flores","BS Statistics",4,98.03,63.48,76.47,77.3,"Passed",2026-06-28
+2026111,"Daniel Aquino","BS Computer Science",4,86.94,82.42,72.03,84.23,"Passed",2026-08-25
+2026112,"Anthony Aquino","BS Statistics",1,71.1,73.63,92.87,72.62,"Failed",2026-01-14
+2026113,"Trisha Rivera","BS Statistics",3,59.46,85.38,78.69,75.01,"Passed",2026-08-28
+2026114,"Nathan Navarro","BS Computer Science",4,69.13,67.17,94.42,67.95,"Failed",2026-03-27
+2026115,"Vincent Flores","BS Information Technology",3,93.96,75.59,88.29,82.94,"Passed",2026-07-13
+2026116,"Andrea Bautista","BS Information Technology",2,72.13,75.88,100,74.38,"Failed",2026-11-07
+2026117,"Matthew Gonzales","BS Information Systems",2,95.72,100,84.35,98.29,"Passed",2026-02-11
+2026118,"David Rivera","BS Information Systems",2,75.91,68.87,93.22,71.69,"Failed",2026-09-19
+2026119,"Nicole Aquino","BS Mathematics",1,85.69,100,89.55,94.28,"Passed",2026-02-13
+2026120,"Katrina Mendoza","BS Information Systems",2,58.96,81.64,84.49,72.57,"Failed",2026-02-18
+2026121,"Katrina Santos","BS Information Technology",2,96.35,68.96,93.29,79.92,"Passed",2026-12-17
+2026122,"Lucas Morales","BS Statistics",3,91.34,76.76,72.77,82.59,"Passed",2026-07-16
+2026123,"Katrina Dela Cruz","BS Accountancy",4,74.23,79.18,72.65,77.2,"Passed",2026-04-22
+2026124,"Joshua Santos","BS Information Technology",4,49.79,87.85,90.45,72.63,"Failed",2026-03-29
+2026125,"Angela Gonzales","BS Information Technology",4,87.19,83.49,100,84.97,"Passed",2026-08-01
+2026126,"Nicole Gonzales","BS Statistics",2,86.98,86.25,99.27,86.54,"Passed",2026-10-24
+2026127,"Bianca Gonzales","BS Information Technology",1,72.49,75.65,83.69,74.39,"Failed",2026-06-05
+2026128,"Maria Cruz","BS Computer Science",4,73.33,83.14,85.79,79.22,"Passed",2026-12-16
+2026129,"Katrina Reyes","BS Accountancy",2,68.91,72.18,67.12,70.87,"Failed",2026-04-07
+2026130,"John Ramos","BS Information Systems",4,90.24,77.55,78.72,82.63,"Passed",2026-01-23
+2026131,"Jasmine Navarro","BS Information Technology",2,67.26,70.89,93.03,69.44,"Failed",2026-02-25
+2026132,"Alex Cruz","BS Mathematics",2,85.72,69.65,87.89,76.08,"Passed",2026-06-28
+2026133,"James Perez","BS Mathematics",2,60.8,86.86,84.84,76.44,"Passed",2026-03-25
+2026134,"Elaine Dela Cruz","BS Information Technology",3,52.91,65.03,79.69,60.18,"Failed",2026-05-01
+2026135,"Rafael Torres","BS Information Technology",1,86.44,68.6,77.92,75.74,"Passed",2026-08-08
+2026136,"Andrea Diaz","BS Information Technology",4,75.94,82.78,89.42,80.04,"Passed",2026-01-12
+2026137,"Anthony Gonzales","BS Information Technology",3,60.18,57.53,97.02,58.59,"Failed",2026-09-08
+2026138,"Paul Castillo","BS Computer Science",4,79.09,89.31,100,85.22,"Passed",2026-10-09
+2026139,"Katrina Castillo","BS Accountancy",3,68.18,80.11,85.31,75.34,"Passed",2026-11-28
+2026140,"Zoe Flores","BS Statistics",1,90.5,70.79,95.7,78.67,"Passed",2026-08-07
+2026141,"Patricia Reyes","BS Accountancy",1,91.75,86.35,94.66,88.51,"Passed",2026-09-25
+2026142,"Ethan Perez","BS Statistics",2,78.92,74.44,76.48,76.23,"Passed",2026-09-26
+2026143,"Daniel Cruz","BS Statistics",1,92.95,82.55,100,86.71,"Passed",2026-09-01
+2026144,"Mark Bautista","BS Computer Science",4,82.37,80.6,76.28,81.31,"Passed",2026-01-07
+2026145,"Katrina Lopez","BS Computer Science",4,97.77,88.94,88.1,92.47,"Passed",2026-06-01
+2026146,"Joshua Aquino","BS Mathematics",1,66.09,78.49,81.29,73.53,"Failed",2026-04-18
+2026147,"Angela Gonzales","BS Computer Science",1,82.3,62.13,86.9,70.2,"Failed",2026-11-05
+2026148,"Rafael Flores","BS Information Systems",4,78.43,71.55,78.25,74.3,"Failed",2026-09-04
+2026149,"Matthew Morales","BS Computer Science",2,92.16,91,86.81,91.46,"Passed",2026-12-03
+2026150,"John Aquino","BS Information Systems",4,75.78,74.22,90.28,74.84,"Failed",2026-02-04
+2026151,"James Cruz","BS Information Systems",4,81.43,75.98,90.2,78.16,"Passed",2026-04-07
+2026152,"Carlos Lopez","BS Statistics",3,93.82,68.38,68.95,78.56,"Passed",2026-11-16
+2026153,"Maria Torres","BS Mathematics",4,78.34,78.82,98.93,78.63,"Passed",2026-12-12
+2026154,"Katrina Lopez","BS Statistics",3,65.59,76.2,81.22,71.96,"Failed",2026-02-06
+2026155,"Catherine Morales","BS Accountancy",2,93.7,98.37,84.98,96.5,"Passed",2026-10-21
+2026156,"Matthew Dela Cruz","BS Mathematics",3,76.97,81.31,91.29,79.57,"Passed",2026-07-31
+2026157,"John Castillo","BS Computer Science",1,70.22,89.69,84.74,81.9,"Passed",2026-05-04
+2026158,"Gabriel Dela Cruz","BS Statistics",1,81.06,80.14,91.03,80.51,"Passed",2026-05-04
+2026159,"James Villanueva","BS Mathematics",4,85.33,70.18,75.02,76.24,"Passed",2026-05-06
+2026160,"Diana Reyes","BS Information Systems",2,87.14,66.58,84.34,74.8,"Failed",2026-04-05
+2026161,"Daniel Rivera","BS Statistics",2,81.07,69.92,94.52,74.38,"Failed",2026-11-18
+2026162,"Bea Dela Cruz","BS Accountancy",4,77.86,77.79,87.07,77.82,"Passed",2026-11-25
+2026163,"Lance Reyes","BS Information Systems",1,88.42,68.89,77.45,76.7,"Passed",2026-12-09
+2026164,"Elaine Torres","BS Mathematics",2,73.26,54.98,72.66,62.29,"Failed",2026-07-17
+2026165,"Bea Lopez","BS Information Systems",3,73.51,80.39,85.19,77.64,"Passed",2026-07-10
+2026166,"Mika Cruz","BS Statistics",1,83.27,64.64,91.51,72.09,"Failed",2026-10-09
+2026167,"Daniel Lopez","BS Statistics",1,95.47,73.78,100,82.46,"Passed",2026-05-21
+2026168,"David Reyes","BS Information Systems",1,66.16,72.48,91.57,69.95,"Failed",2026-03-31
+2026169,"Joshua Flores","BS Statistics",1,88.86,91.58,100,90.49,"Passed",2026-05-02
+2026170,"Daniel Santos","BS Statistics",2,74.5,71.33,89.07,72.6,"Failed",2026-07-08
+2026171,"Paul Aquino","BS Information Systems",1,98.7,78.3,91.72,86.46,"Passed",2026-05-11
+2026172,"Benjamin Cruz","BS Computer Science",2,82.93,91.65,100,88.16,"Passed",2026-07-21
+2026173,"Gabriel Cruz","BS Computer Science",4,65.34,79.12,96.46,73.61,"Failed",2026-01-01
+2026174,"Elaine Flores","BS Mathematics",3,83.4,92,90.6,88.56,"Passed",2026-03-10
+2026175,"Frances Castillo","BS Accountancy",1,45.76,83.83,55.16,68.6,"Failed",2026-10-29
+2026176,"Sofia Reyes","BS Statistics",3,65.21,72.88,100,69.81,"Failed",2026-08-15
+2026177,"Catherine Diaz","BS Mathematics",2,77.98,84.08,100,81.64,"Passed",2026-04-15
+2026178,"Lucas Lopez","BS Computer Science",2,77.61,66.35,85.7,70.85,"Failed",2026-06-16
+2026179,"Jasmine Navarro","BS Computer Science",4,78.38,77.17,87.04,77.65,"Passed",2026-08-24
+2026180,"Elaine Rivera","BS Mathematics",1,66.54,91.05,84.29,81.25,"Passed",2026-06-22
+2026181,"Anthony Rivera","BS Accountancy",4,83.1,64.69,90.07,72.05,"Failed",2026-08-01
+2026182,"Andrea Villanueva","BS Mathematics",1,62.55,83.31,85.28,75.01,"Passed",2026-04-21
+2026183,"Gabriel Aquino","BS Accountancy",3,94.27,97.94,99.83,96.47,"Passed",2026-02-24
+2026184,"Matthew Garcia","BS Mathematics",2,79.33,81.31,95.41,80.52,"Passed",2026-05-05
+2026185,"Paul Reyes","BS Information Technology",3,73.44,86.34,88.03,81.18,"Passed",2026-02-17
+2026186,"Maria Perez","BS Information Technology",1,86.32,83.79,76.89,84.8,"Passed",2026-10-11
+2026187,"Bianca Cruz","BS Accountancy",2,59.79,69.55,78.81,65.65,"Failed",2026-10-06
+2026188,"Benjamin Torres","BS Information Technology",4,84.82,83.4,90.84,83.97,"Passed",2026-07-17
+2026189,"Mika Bautista","BS Information Technology",3,54.81,76.36,68.38,67.74,"Failed",2026-01-24
+2026190,"Elaine Flores","BS Computer Science",3,91.06,82.03,83.5,85.64,"Passed",2026-05-26
+2026191,"Carlos Diaz","BS Accountancy",4,77.98,89.86,82.98,85.11,"Passed",2026-04-30
+2026192,"Elaine Perez","BS Information Systems",4,88.71,86.99,88.92,87.68,"Passed",2026-03-30
+2026193,"Trisha Morales","BS Computer Science",3,72.09,85.43,79.4,80.09,"Passed",2026-12-29
+2026194,"Nathan Rivera","BS Information Technology",3,79.21,100,75.6,91.68,"Passed",2026-08-23
+2026195,"Frances Aquino","BS Information Technology",1,82.52,81.18,92,81.72,"Passed",2026-08-28
+2026196,"Patricia Santos","BS Information Systems",2,90.45,73.56,87.46,80.32,"Passed",2026-10-18
+2026197,"Laura Cruz","BS Computer Science",2,93.9,79.23,86.23,85.1,"Passed",2026-06-14
+2026198,"Zoe Aquino","BS Mathematics",4,67.96,82.27,99.87,76.55,"Passed",2026-12-06
+2026199,"Lance Villanueva","BS Information Technology",2,93.79,82.44,86.64,86.98,"Passed",2026-06-23
+2026200,"Samantha Gonzales","BS Information Technology",1,73.51,66.02,74.11,69.02,"Failed",2026-06-04
+2026201,"Nicole Rivera","BS Computer Science",4,71.44,80.09,95.15,76.63,"Passed",2026-01-09
+2026202,"Zoe Cruz","BS Accountancy",2,77.26,95.79,92.45,88.38,"Passed",2026-04-26
+2026203,"Frances Rivera","BS Statistics",2,90.43,86.14,93.39,87.86,"Passed",2026-04-28
+2026204,"Nicole Navarro","BS Information Technology",1,63.09,72.05,99.73,68.47,"Failed",2026-09-30
+2026205,"David Cruz","BS Mathematics",4,75.01,68.48,85.84,71.09,"Failed",2026-11-30
+2026206,"Anthony Flores","BS Computer Science",1,74.03,83.52,79.1,79.72,"Passed",2026-01-01
+2026207,"Ethan Rivera","BS Statistics",4,69.75,77.64,86.34,74.48,"Failed",2026-05-05
+2026208,"Bianca Gonzales","BS Mathematics",2,75.32,59.03,79.95,65.55,"Failed",2026-10-26
+2026209,"Lance Bautista","BS Information Technology",4,93.2,78.35,99.6,84.29,"Passed",2026-03-15
+2026210,"John Aquino","BS Information Technology",3,78.04,97.19,67.12,89.53,"Passed",2026-03-17
+2026211,"Ethan Garcia","BS Computer Science",1,78.16,86.9,92.26,83.4,"Passed",2026-01-16
+2026212,"Patricia Morales","BS Mathematics",1,80.02,89.63,90.45,85.79,"Passed",2026-06-13
+2026213,"Vincent Lopez","BS Information Systems",1,79.22,80.01,100,79.69,"Passed",2026-08-13
+2026214,"Catherine Santos","BS Mathematics",3,74,77.45,74.43,76.07,"Passed",2026-07-20
+2026215,"Joshua Santos","BS Accountancy",3,100,98.02,84.29,98.81,"Passed",2026-05-16
+2026216,"Jasmine Cruz","BS Statistics",2,76.71,70.02,87.24,72.7,"Failed",2026-07-24
+2026217,"Bianca Dela Cruz","BS Information Systems",3,79.63,83.66,91.76,82.05,"Passed",2026-08-21
+2026218,"Mark Gonzales","BS Accountancy",4,84.96,79.89,75.61,81.92,"Passed",2026-08-24
+2026219,"Paul Castillo","BS Accountancy",4,84.74,78.59,100,81.05,"Passed",2026-06-22
+2026220,"Angela Dela Cruz","BS Statistics",1,99.27,99.6,76.95,99.47,"Passed",2026-03-19
+2026221,"John Garcia","BS Computer Science",1,66.36,66.77,83.62,66.61,"Failed",2026-08-26
+2026222,"Rafael Flores","BS Information Systems",2,70.58,72.88,80.08,71.96,"Failed",2026-04-07
+2026223,"Andrea Diaz","BS Statistics",1,87.75,75.11,86.33,80.17,"Passed",2026-10-02
+2026224,"Bea Garcia","BS Accountancy",4,58.08,57.5,77.24,57.73,"Failed",2026-10-02
+2026225,"Isabella Santos","BS Information Technology",2,92.2,84.11,95.04,87.35,"Passed",2026-01-23
+2026226,"Elaine Diaz","BS Information Technology",4,71.66,85.6,93.1,80.02,"Passed",2026-12-23
+2026227,"Nicole Gonzales","BS Information Systems",1,64.97,80.87,90.94,74.51,"Failed",2026-08-27
+2026228,"Elaine Santos","BS Mathematics",3,84.8,95.52,99.49,91.23,"Passed",2026-05-11
+2026229,"Gabriel Diaz","BS Statistics",4,72.16,90.45,88.61,83.13,"Passed",2026-09-23
+2026230,"Gabriel Navarro","BS Information Systems",2,60.85,89.67,100,78.14,"Passed",2026-08-28
+2026231,"Angela Navarro","BS Mathematics",1,70.02,73.72,94.97,72.24,"Failed",2026-04-22
+2026232,"Bianca Villanueva","BS Mathematics",4,88.99,80.97,95.16,84.18,"Passed",2026-10-03
+2026233,"Carlos Gonzales","BS Computer Science",3,76.73,71.64,93.96,73.68,"Failed",2026-12-28
+2026234,"Angela Diaz","BS Mathematics",4,93.94,76.25,91.36,83.33,"Passed",2026-01-02
+2026235,"Anthony Santos","BS Information Systems",3,71.4,96.2,91.27,86.28,"Passed",2026-02-24
+2026236,"Rafael Gonzales","BS Statistics",4,55.84,87.96,88.54,75.11,"Passed",2026-05-01
+2026237,"Angela Bautista","BS Statistics",1,77.74,100,95.42,91.1,"Passed",2026-06-08
+2026238,"Nathan Reyes","BS Accountancy",4,54.58,82.58,95.61,71.38,"Failed",2026-11-08
+2026239,"Lance Navarro","BS Computer Science",1,65.27,70.35,88.48,68.32,"Failed",2026-05-22
+2026240,"Patricia Torres","BS Mathematics",4,86.29,77.49,65.67,81.01,"Passed",2026-06-04
+2026241,"Samantha Villanueva","BS Information Technology",4,47.44,76.52,77.38,64.89,"Failed",2026-01-26
+2026242,"Diana Diaz","BS Mathematics",3,84.22,98.36,86.17,92.7,"Passed",2026-06-18
+2026243,"Bea Navarro","BS Statistics",3,91.09,72.39,82.95,79.87,"Passed",2026-02-19
+2026244,"Andrea Aquino","BS Computer Science",3,88.64,82.93,73.7,85.21,"Passed",2026-03-10
+2026245,"Carlos Aquino","BS Information Technology",4,57.34,69.25,95.89,64.49,"Failed",2026-06-01
+2026246,"Vincent Lopez","BS Mathematics",2,83.15,86.58,100,85.21,"Passed",2026-06-06
+2026247,"Frances Morales","BS Information Systems",4,82.71,84.39,83.26,83.72,"Passed",2026-08-29
+2026248,"Andrea Navarro","BS Computer Science",2,69.94,89.16,87.02,81.47,"Passed",2026-12-07
+2026249,"Trisha Garcia","BS Statistics",3,63.79,83.53,100,75.63,"Passed",2026-01-26
+2026250,"Sofia Morales","BS Computer Science",1,73.49,77.46,84.6,75.87,"Passed",2026-12-19
+2026251,"Carlos Morales","BS Information Technology",1,87.48,76.2,91.39,80.71,"Passed",2026-09-03
+2026252,"Rafael Ramos","BS Accountancy",2,88.56,64.85,95.46,74.33,"Failed",2026-12-10
+2026253,"Gabriel Flores","BS Accountancy",4,77.73,83.65,93,81.28,"Passed",2026-03-20
+2026254,"Vincent Lopez","BS Information Systems",2,91.49,51.33,85.14,67.39,"Failed",2026-05-12
+2026255,"Katrina Villanueva","BS Statistics",2,79.04,92.49,78.22,87.11,"Passed",2026-03-12
+2026256,"Trisha Lopez","BS Information Technology",2,94.25,74.57,92.16,82.44,"Passed",2026-12-22
+2026257,"Rafael Morales","BS Computer Science",1,84.63,78.18,93.18,80.76,"Passed",2026-07-24
+2026258,"Andrea Cruz","BS Mathematics",2,75.76,75.08,82.77,75.35,"Passed",2026-11-29
+2026259,"John Perez","BS Accountancy",3,85.17,79.91,92.62,82.01,"Passed",2026-08-26
+2026260,"Rafael Castillo","BS Information Technology",2,91.87,93.68,80.33,92.96,"Passed",2026-06-09
+2026261,"Bea Flores","BS Information Systems",1,88.68,80.28,86.04,83.64,"Passed",2026-08-13
+2026262,"Elaine Perez","BS Information Technology",4,79.99,70.89,95.42,74.53,"Failed",2026-09-20
+2026263,"Patricia Cruz","BS Mathematics",2,86.2,77.29,79.64,80.85,"Passed",2026-07-13
+2026264,"John Reyes","BS Information Systems",3,77.08,75.6,61.4,76.19,"Passed",2026-06-23
+2026265,"Daniel Mendoza","BS Statistics",3,70.69,83.61,75.48,78.44,"Passed",2026-08-11
+2026266,"Angela Bautista","BS Information Systems",3,100,95.16,85.24,97.1,"Passed",2026-01-22
+2026267,"Sofia Aquino","BS Information Systems",3,83.61,78.95,84.44,80.81,"Passed",2026-03-12
+2026268,"Rafael Villanueva","BS Statistics",4,79,97.85,91.22,90.31,"Passed",2026-12-16
+2026269,"Frances Flores","BS Computer Science",3,68.61,84.6,96.9,78.2,"Passed",2026-06-28
+2026270,"James Navarro","BS Information Technology",2,62.3,62.32,88.99,62.31,"Failed",2026-08-17
+2026271,"Katrina Cruz","BS Computer Science",4,53.14,78.09,86.53,68.11,"Failed",2026-10-20
+2026272,"Bianca Garcia","BS Accountancy",3,96.76,84.5,93.07,89.4,"Passed",2026-10-04
+2026273,"Nicole Castillo","BS Statistics",1,86.55,71.91,95.9,77.77,"Passed",2026-05-22
+2026274,"David Perez","BS Statistics",1,71.22,79.77,82.4,76.35,"Passed",2026-01-26
+2026275,"Bea Perez","BS Information Technology",2,65.86,83.23,77.65,76.28,"Passed",2026-06-09
+2026276,"Patricia Mendoza","BS Information Systems",2,71.13,93.25,90.97,84.4,"Passed",2026-05-23
+2026277,"Carlos Bautista","BS Information Systems",1,54.82,79.57,100,69.67,"Failed",2026-01-06
+2026278,"Isabella Flores","BS Statistics",1,87.85,60.03,72.86,71.16,"Failed",2026-12-05
+2026279,"Laura Morales","BS Information Systems",3,92.43,76.85,70.59,83.08,"Passed",2026-06-10
+2026280,"Samantha Villanueva","BS Computer Science",3,75.93,75.76,97.71,75.83,"Passed",2026-01-06
+2026281,"James Gonzales","BS Statistics",3,54.52,86.17,93,73.51,"Failed",2026-08-22
+2026282,"Paul Reyes","BS Accountancy",4,100,70.41,94.74,82.25,"Passed",2026-12-29
+2026283,"Benjamin Aquino","BS Statistics",2,94.68,77.39,95.56,84.31,"Passed",2026-10-27
+2026284,"Laura Ramos","BS Information Technology",1,75.4,62.19,80.77,67.47,"Failed",2026-03-03
+2026285,"Nathan Aquino","BS Computer Science",4,60.76,72.76,82.76,67.96,"Failed",2026-01-02
+2026286,"Mark Morales","BS Information Technology",4,69.99,87.72,95.28,80.63,"Passed",2026-11-29
+2026287,"Hannah Mendoza","BS Accountancy",2,79.54,71.83,77.68,74.91,"Failed",2026-05-05
+2026288,"Vincent Rivera","BS Information Technology",4,79.78,87.3,73.72,84.29,"Passed",2026-10-10
+2026289,"Paul Mendoza","BS Statistics",1,81.76,79.87,74.92,80.63,"Passed",2026-07-28
+2026290,"Katrina Lopez","BS Mathematics",3,53.64,83.46,98.71,71.53,"Failed",2026-10-22
+2026291,"Bianca Navarro","BS Information Technology",1,70.27,78.81,73.41,75.39,"Passed",2026-03-04
+2026292,"Carlos Flores","BS Mathematics",3,72.99,66.14,75.31,68.88,"Failed",2026-09-09
+2026293,"Daniel Diaz","BS Computer Science",1,82.16,84.53,90.89,83.58,"Passed",2026-12-28
+2026294,"Mika Cruz","BS Information Technology",1,77.4,91.33,99.38,85.76,"Passed",2026-03-09
+2026295,"Catherine Diaz","BS Mathematics",4,92.94,85.08,89.76,88.22,"Passed",2026-08-20
+2026296,"David Santos","BS Accountancy",3,75.22,79.57,88.71,77.83,"Passed",2026-05-27
+2026297,"David Santos","BS Computer Science",1,100,62.23,90.92,77.34,"Passed",2026-10-14
+2026298,"Lucas Ramos","BS Accountancy",1,86.38,91.76,89.73,89.61,"Passed",2026-11-05
+2026299,"Joshua Dela Cruz","BS Computer Science",3,95.49,83.75,97.7,88.45,"Passed",2026-07-15
+2026300,"Nathan Cruz","BS Statistics",4,77.81,82.83,97.76,80.82,"Passed",2026-06-10
+2026301,"Andrea Perez","BS Computer Science",3,78.09,77.96,74.76,78.01,"Passed",2026-08-15
+2026302,"Diana Rivera","BS Mathematics",3,85.13,65.08,88.48,73.1,"Failed",2026-08-01
+2026303,"Nicole Mendoza","BS Statistics",3,76.03,73.06,83.44,74.25,"Failed",2026-04-16
+2026304,"Mark Castillo","BS Accountancy",1,75.4,64.33,91.5,68.76,"Failed",2026-09-20
+2026305,"Frances Ramos","BS Mathematics",2,79.41,100,78.1,91.76,"Passed",2026-01-26
+2026306,"Zoe Reyes","BS Information Technology",3,70.34,82.24,88.02,77.48,"Passed",2026-10-14
+2026307,"Nicole Dela Cruz","BS Information Technology",4,77.02,64.02,89.22,69.22,"Failed",2026-03-17
+2026308,"Ethan Diaz","BS Computer Science",2,88.87,83.65,81.47,85.74,"Passed",2026-03-22
+2026309,"James Reyes","BS Information Systems",2,66.72,74.62,99.06,71.46,"Failed",2026-10-25
+2026310,"Rafael Lopez","BS Computer Science",2,80.73,78.59,95.86,79.45,"Passed",2026-09-30
+2026311,"Diana Mendoza","BS Mathematics",3,76.29,66.18,83.21,70.22,"Failed",2026-05-30
+2026312,"Nicole Dela Cruz","BS Accountancy",2,100,62.62,89.83,77.57,"Passed",2026-09-16
+2026313,"Bea Castillo","BS Computer Science",2,79.56,56.75,90.13,65.87,"Failed",2026-01-23
+2026314,"Lucas Reyes","BS Information Systems",4,89.27,78.36,82.77,82.72,"Passed",2026-07-30
+2026315,"Mark Diaz","BS Statistics",2,76.76,69.87,89.14,72.63,"Failed",2026-10-29
+2026316,"Bianca Navarro","BS Computer Science",1,63.28,90.47,75.42,79.59,"Passed",2026-12-27
+2026317,"Mika Gonzales","BS Computer Science",4,90.4,80.98,79.54,84.75,"Passed",2026-01-14
+2026318,"Lucas Diaz","BS Statistics",2,77,79.69,86.07,78.61,"Passed",2026-06-12
+2026319,"Hannah Villanueva","BS Statistics",2,88.06,66.32,86.29,75.02,"Passed",2026-06-03
+2026320,"Bianca Morales","BS Statistics",3,94.25,85.07,76.19,88.74,"Passed",2026-11-08
+2026321,"Nathan Mendoza","BS Information Systems",3,71.65,83.14,83.57,78.54,"Passed",2026-08-25
+2026322,"Sofia Dela Cruz","BS Mathematics",2,70.78,74.34,97.89,72.92,"Failed",2026-08-15
+2026323,"Ethan Rivera","BS Mathematics",3,100,69.69,88.63,81.81,"Passed",2026-07-23
+2026324,"Mark Aquino","BS Computer Science",4,66.37,69.48,86.7,68.24,"Failed",2026-03-22
+2026325,"Andrea Villanueva","BS Accountancy",2,67.9,100,83.94,87.16,"Passed",2026-07-16
+2026326,"Jasmine Morales","BS Mathematics",3,90.31,82.97,75.88,85.91,"Passed",2026-08-08
+2026327,"Maria Castillo","BS Mathematics",4,94.09,88.09,88.86,90.49,"Passed",2026-05-02
+2026328,"Jasmine Gonzales","BS Information Technology",2,91.34,91.09,73.67,91.19,"Passed",2026-03-20
+2026329,"Frances Villanueva","BS Mathematics",3,59.76,79.92,90.46,71.86,"Failed",2026-09-16
+2026330,"Andrea Morales","BS Information Technology",2,74.4,78.52,82.93,76.87,"Passed",2026-08-17
+2026331,"Diana Villanueva","BS Computer Science",1,82.87,76.96,84.31,79.32,"Passed",2026-04-01
+2026332,"Sofia Navarro","BS Accountancy",4,77.99,80.4,96.65,79.44,"Passed",2026-03-23
+2026333,"Lucas Gonzales","BS Statistics",4,81.01,79.93,89.53,80.36,"Passed",2026-01-04
+2026334,"Zoe Aquino","BS Accountancy",2,83.32,77.39,69.03,79.76,"Passed",2026-03-16
+2026335,"Trisha Aquino","BS Information Technology",4,85.09,71.2,94.06,76.76,"Passed",2026-06-13
+2026336,"Zoe Santos","BS Information Technology",3,75.51,87.47,88.52,82.69,"Passed",2026-07-19
+2026337,"Hannah Aquino","BS Statistics",3,84.37,80.88,89.98,82.28,"Passed",2026-10-22
+2026338,"Ethan Flores","BS Accountancy",4,71.54,80.11,95.91,76.68,"Passed",2026-06-12
+2026339,"Carlos Santos","BS Accountancy",2,55.58,80.33,77.94,70.43,"Failed",2026-02-10
+2026340,"Carlos Santos","BS Computer Science",4,80.54,77.01,94.05,78.42,"Passed",2026-07-31
+2026341,"John Ramos","BS Information Technology",2,76.14,90.44,91.54,84.72,"Passed",2026-09-03
+2026342,"Isabella Cruz","BS Computer Science",3,93.54,90.24,90.61,91.56,"Passed",2026-03-07
+2026343,"Samantha Mendoza","BS Statistics",3,85.46,76.29,90.12,79.96,"Passed",2026-02-21
+2026344,"Matthew Gonzales","BS Information Technology",4,64.86,69.36,71.54,67.56,"Failed",2026-06-23
+2026345,"Bea Navarro","BS Information Systems",3,93.68,63.74,94.52,75.72,"Passed",2026-05-11
+2026346,"Alex Ramos","BS Statistics",3,55.91,82.67,78.43,71.97,"Failed",2026-10-23
+2026347,"Laura Ramos","BS Statistics",1,83.97,90.25,80.95,87.74,"Passed",2026-03-06
+2026348,"Andrea Reyes","BS Information Technology",1,71.6,64.49,92.08,67.33,"Failed",2026-10-28
+2026349,"Joshua Santos","BS Information Technology",4,71.9,90.71,93.43,83.19,"Passed",2026-07-08
+2026350,"Vincent Garcia","BS Accountancy",1,78.36,81.47,83.77,80.23,"Passed",2026-12-20
+2026351,"Angela Ramos","BS Accountancy",3,83.61,85.52,61.75,84.76,"Passed",2026-06-25
+2026352,"Hannah Torres","BS Computer Science",3,89.28,76.83,74.8,81.81,"Passed",2026-09-23
+2026353,"Joshua Dela Cruz","BS Accountancy",4,56.86,91.29,87.5,77.52,"Passed",2026-02-17
+2026354,"Mika Torres","BS Information Systems",3,87.53,87.32,72.53,87.4,"Passed",2026-12-10
+2026355,"Maria Navarro","BS Information Technology",4,92.23,66.5,100,76.79,"Passed",2026-10-13
+2026356,"Daniel Reyes","BS Statistics",3,69.18,67.25,88.85,68.02,"Failed",2026-12-26
+2026357,"Rafael Dela Cruz","BS Information Technology",1,73.82,61.97,81.23,66.71,"Failed",2026-06-01
+2026358,"Jasmine Santos","BS Accountancy",3,78.62,82.45,72.01,80.92,"Passed",2026-07-09
+2026359,"David Rivera","BS Information Technology",1,66.73,89.08,77.18,80.14,"Passed",2026-05-09
+2026360,"Samantha Garcia","BS Statistics",1,70.95,77.29,85.87,74.75,"Failed",2026-01-18
+2026361,"Mark Aquino","BS Mathematics",3,80.62,79.11,84.13,79.71,"Passed",2026-04-08
+2026362,"Diana Dela Cruz","BS Mathematics",4,79.15,96.97,75.94,89.84,"Passed",2026-02-09
+2026363,"Elaine Navarro","BS Statistics",4,80.39,95.75,92.4,89.61,"Passed",2026-01-03
+2026364,"Gabriel Ramos","BS Mathematics",4,75.23,72.14,85.39,73.38,"Failed",2026-05-06
+2026365,"Paul Diaz","BS Information Technology",1,69.13,66.4,91.52,67.49,"Failed",2026-12-23
+2026366,"Laura Flores","BS Mathematics",2,78.97,83.92,90.73,81.94,"Passed",2026-12-05
+2026367,"Vincent Flores","BS Mathematics",1,100,75.48,82.01,85.29,"Passed",2026-10-16
+2026368,"Ethan Cruz","BS Accountancy",3,90.35,79.06,78,83.58,"Passed",2026-04-28
+2026369,"Alex Cruz","BS Information Technology",1,64.09,97.77,93.93,84.3,"Passed",2026-09-22
+2026370,"Trisha Flores","BS Information Systems",1,79.75,79.72,82.06,79.73,"Passed",2026-12-05
+2026371,"Samantha Flores","BS Statistics",4,78.16,72.1,89.17,74.52,"Failed",2026-03-01
+2026372,"Isabella Dela Cruz","BS Mathematics",4,84.22,53.98,89.85,66.08,"Failed",2026-12-22
+2026373,"Hannah Navarro","BS Mathematics",1,72.57,86.59,84.43,80.98,"Passed",2026-09-18
+2026374,"Mark Flores","BS Information Systems",2,88.96,70.06,90.65,77.62,"Passed",2026-05-07
+2026375,"Bea Lopez","BS Computer Science",3,99.08,72.37,75.59,83.05,"Passed",2026-04-07
+2026376,"Catherine Gonzales","BS Information Systems",3,79.12,68.77,94.9,72.91,"Failed",2026-02-15
+2026377,"Sofia Diaz","BS Information Technology",3,100,83.66,93.25,90.2,"Passed",2026-02-24
+2026378,"Matthew Flores","BS Computer Science",1,65.98,65.53,100,65.71,"Failed",2026-07-08
+2026379,"Ethan Santos","BS Computer Science",4,74.6,78.27,96.68,76.8,"Passed",2026-08-09
+2026380,"David Dela Cruz","BS Information Technology",4,74.24,65.93,70.2,69.25,"Failed",2026-01-12
+2026381,"Hannah Navarro","BS Accountancy",2,71.69,67.14,87.69,68.96,"Failed",2026-05-05
+2026382,"Ethan Bautista","BS Statistics",3,82.48,83.87,77.62,83.31,"Passed",2026-12-27
+2026383,"Trisha Dela Cruz","BS Computer Science",4,86.55,79.05,83.79,82.05,"Passed",2026-01-25
+2026384,"Nathan Cruz","BS Statistics",3,84.92,81.32,95.37,82.76,"Passed",2026-10-21
+2026385,"Trisha Morales","BS Information Systems",4,87.58,71.95,71.73,78.2,"Passed",2026-01-14
+2026386,"Anthony Torres","BS Statistics",4,70.15,87.72,85.48,80.69,"Passed",2026-08-08
+2026387,"Zoe Aquino","BS Accountancy",1,66.48,72.02,89.9,69.8,"Failed",2026-08-28
+2026388,"Isabella Santos","BS Accountancy",1,80.18,84.89,85.67,83.01,"Passed",2026-04-09
+2026389,"Mika Flores","BS Computer Science",2,80.37,87.73,93,84.79,"Passed",2026-06-20
+2026390,"David Ramos","BS Mathematics",3,77.69,81.93,100,80.23,"Passed",2026-05-31
+2026391,"Alex Villanueva","BS Information Systems",4,89.75,80.98,100,84.49,"Passed",2026-07-30
+2026392,"Paul Mendoza","BS Statistics",2,74.13,82.49,95.62,79.15,"Passed",2026-08-01
+2026393,"Frances Gonzales","BS Information Systems",3,76.96,76.68,100,76.79,"Passed",2026-04-05
+2026394,"Angela Flores","BS Mathematics",2,67.63,89.37,84.72,80.67,"Passed",2026-04-05
+2026395,"David Lopez","BS Information Technology",1,86.05,71.53,78.32,77.34,"Passed",2026-04-05
+2026396,"Elaine Castillo","BS Computer Science",3,69.1,86.77,81.31,79.7,"Passed",2026-02-07
+2026397,"Sofia Reyes","BS Accountancy",1,92.31,86.33,93.44,88.72,"Passed",2026-08-01
+2026398,"Trisha Rivera","BS Information Systems",3,69.88,73.84,80.34,72.26,"Failed",2026-06-01
+2026399,"Jasmine Torres","BS Mathematics",1,64.62,83.35,88.47,75.86,"Passed",2026-08-04
+2026400,"Andrea Aquino","BS Computer Science",4,73.89,100,90.11,89.56,"Passed",2026-12-12
+2026401,"Rafael Dela Cruz","BS Accountancy",2,58.85,80.17,86.9,71.64,"Failed",2026-11-13
+2026402,"Joshua Flores","BS Information Technology",3,85.99,70.69,79.01,76.81,"Passed",2026-05-21
+2026403,"Ethan Navarro","BS Information Technology",2,57.58,78.2,88.13,69.95,"Failed",2026-09-10
+2026404,"Joshua Bautista","BS Accountancy",2,76.05,80.91,93.44,78.97,"Passed",2026-07-10
+2026405,"Matthew Aquino","BS Accountancy",3,72.98,84.38,93.5,79.82,"Passed",2026-07-16
+2026406,"Zoe Santos","BS Computer Science",3,92.21,97.78,80.2,95.55,"Passed",2026-10-01
+2026407,"Lance Ramos","BS Accountancy",3,76.92,73.51,74.63,74.87,"Failed",2026-06-12
+2026408,"Nathan Reyes","BS Mathematics",3,69.27,69,90.11,69.11,"Failed",2026-03-20
+2026409,"Alex Garcia","BS Accountancy",2,100,82.77,92.37,89.66,"Passed",2026-09-14
+2026410,"Matthew Torres","BS Statistics",1,67.84,69.56,87.65,68.87,"Failed",2026-03-14
+2026411,"Lance Ramos","BS Information Technology",2,74.65,92.29,80.75,85.23,"Passed",2026-08-09
+2026412,"Diana Lopez","BS Computer Science",4,71.17,64.18,81.3,66.98,"Failed",2026-09-23
+2026413,"Daniel Castillo","BS Accountancy",2,66.6,79.15,94.08,74.13,"Failed",2026-02-03
+2026414,"Elaine Ramos","BS Accountancy",3,81.65,82.47,97.76,82.14,"Passed",2026-12-29
+2026415,"Nathan Navarro","BS Computer Science",2,69.37,81.38,86.25,76.58,"Passed",2026-04-10
+2026416,"Bianca Perez","BS Computer Science",4,75.64,61.54,83.9,67.18,"Failed",2026-01-25
+2026417,"Gabriel Morales","BS Information Technology",1,84.94,89.08,89.14,87.42,"Passed",2026-02-14
+2026418,"Carlos Garcia","BS Information Systems",2,71.99,60.16,99.12,64.89,"Failed",2026-10-28
+2026419,"Catherine Lopez","BS Statistics",2,81.05,84.59,91.27,83.17,"Passed",2026-07-22
+2026420,"Katrina Flores","BS Statistics",4,60.62,84.47,98.27,74.93,"Failed",2026-04-15
+2026421,"Matthew Perez","BS Computer Science",1,90.81,89.28,100,89.89,"Passed",2026-04-20
+2026422,"Alex Castillo","BS Mathematics",4,72.61,71.1,63.14,71.7,"Failed",2026-06-05
+2026423,"Samantha Morales","BS Information Systems",1,72.57,99.35,88.12,88.64,"Passed",2026-07-28
+2026424,"Paul Cruz","BS Mathematics",4,81.07,93.69,88.5,88.64,"Passed",2026-09-07
+2026425,"Ethan Flores","BS Information Technology",2,74.83,84.05,100,80.36,"Passed",2026-06-05
+2026426,"Ethan Santos","BS Computer Science",4,90.54,80.12,66.55,84.29,"Passed",2026-11-14
+2026427,"Vincent Perez","BS Computer Science",1,94.17,81.69,97,86.68,"Passed",2026-06-08
+2026428,"Bianca Garcia","BS Accountancy",2,77.63,75.08,88.76,76.1,"Passed",2026-01-17
+2026429,"Ethan Villanueva","BS Accountancy",2,89.54,88.44,100,88.88,"Passed",2026-07-24
+2026430,"Alex Navarro","BS Information Technology",3,86.93,70.3,86.41,76.95,"Passed",2026-02-15
+2026431,"Mark Villanueva","BS Information Systems",4,86.24,86.52,93.59,86.41,"Passed",2026-05-22
+2026432,"Patricia Lopez","BS Information Technology",3,53.95,81.5,90.92,70.48,"Failed",2026-12-06
+2026433,"Carlos Flores","BS Accountancy",2,95.27,70.02,84.83,80.12,"Passed",2026-05-07
+2026434,"Bea Lopez","BS Accountancy",4,90.31,76.12,80.05,81.8,"Passed",2026-02-15
+2026435,"Bianca Diaz","BS Accountancy",3,75.38,78.85,100,77.46,"Passed",2026-02-08
+2026436,"Angela Reyes","BS Statistics",4,70.31,80.43,87.22,76.38,"Passed",2026-09-19
+2026437,"Carlos Morales","BS Computer Science",3,61.14,74.83,94.16,69.35,"Failed",2026-03-11
+2026438,"Maria Castillo","BS Computer Science",1,90.35,79.55,70.35,83.87,"Passed",2026-03-15
+2026439,"Angela Santos","BS Information Systems",2,81.4,71.13,77.56,75.24,"Passed",2026-11-06
+2026440,"Lance Garcia","BS Mathematics",2,84.48,75.54,96.82,79.12,"Passed",2026-10-15
+2026441,"Paul Flores","BS Accountancy",4,68.47,63.53,90.62,65.51,"Failed",2026-07-21
+2026442,"Mark Santos","BS Statistics",4,68.09,95.76,72.67,84.69,"Passed",2026-10-29
+2026443,"Mika Aquino","BS Accountancy",4,92.92,72.55,82.31,80.7,"Passed",2026-01-14
+2026444,"Matthew Villanueva","BS Computer Science",2,74.91,95.5,84.08,87.26,"Passed",2026-03-12
+2026445,"Zoe Mendoza","BS Accountancy",1,100,74.23,87.85,84.54,"Passed",2026-03-24
+2026446,"Ethan Perez","BS Statistics",3,66.8,81.02,85.82,75.33,"Passed",2026-02-10
+2026447,"Carlos Reyes","BS Accountancy",4,59.56,70.17,90.49,65.93,"Failed",2026-12-06
+2026448,"Samantha Torres","BS Statistics",3,84.28,70.28,94.66,75.88,"Passed",2026-07-01
+2026449,"Jasmine Perez","BS Statistics",2,73.86,75.42,94.92,74.8,"Failed",2026-11-04
+2026450,"Angela Villanueva","BS Mathematics",4,83.95,71.72,84.31,76.61,"Passed",2026-06-18
+2026451,"Matthew Mendoza","BS Information Technology",4,71.35,61.58,70.75,65.49,"Failed",2026-05-12
+2026452,"Benjamin Navarro","BS Computer Science",2,64.92,72.97,81.03,69.75,"Failed",2026-07-25
+2026453,"Isabella Garcia","BS Accountancy",4,85.28,80.16,83.85,82.21,"Passed",2026-01-19
+2026454,"Sofia Ramos","BS Mathematics",3,68.02,80.36,69.72,75.42,"Passed",2026-09-09
+2026455,"Bianca Villanueva","BS Computer Science",2,74.92,98.17,80.07,88.87,"Passed",2026-05-01
+2026456,"Alex Flores","BS Information Systems",4,76.74,81.07,95.63,79.34,"Passed",2026-04-01
+2026457,"Isabella Garcia","BS Mathematics",2,80.53,79.98,95.34,80.2,"Passed",2026-12-08
+2026458,"Diana Villanueva","BS Accountancy",2,90,100,86.9,96,"Passed",2026-04-14
+2026459,"David Castillo","BS Accountancy",1,91.55,85.53,90.24,87.94,"Passed",2026-10-24
+2026460,"Laura Rivera","BS Mathematics",2,88.11,95.22,91.23,92.38,"Passed",2026-05-25
+2026461,"Anthony Morales","BS Information Systems",1,71.38,97.07,89.95,86.79,"Passed",2026-08-28
+2026462,"Katrina Garcia","BS Mathematics",2,78.12,94.36,93,87.86,"Passed",2026-09-11
+2026463,"Frances Reyes","BS Statistics",1,97.61,77.86,71.8,85.76,"Passed",2026-05-09
+2026464,"Alex Mendoza","BS Information Systems",1,73.91,90.82,83.12,84.06,"Passed",2026-05-27
+2026465,"Rafael Cruz","BS Statistics",2,80.69,81.46,86.43,81.15,"Passed",2026-09-24
+2026466,"Sofia Gonzales","BS Accountancy",2,60.16,86.14,93.68,75.75,"Passed",2026-05-30
+2026467,"Jasmine Santos","BS Computer Science",1,74.47,87.87,87.59,82.51,"Passed",2026-06-18
+2026468,"Laura Dela Cruz","BS Accountancy",4,58.92,85,72.89,74.57,"Failed",2026-10-26
+2026469,"Benjamin Castillo","BS Information Technology",1,55.06,83.89,84.58,72.36,"Failed",2026-05-18
+2026470,"Rafael Diaz","BS Accountancy",2,94.39,83.59,88.41,87.91,"Passed",2026-03-25
+2026471,"Matthew Gonzales","BS Information Systems",2,90.47,70.58,89.81,78.54,"Passed",2026-01-22
+2026472,"Diana Perez","BS Accountancy",3,100,86.4,100,91.84,"Passed",2026-08-18
+2026473,"Laura Mendoza","BS Information Technology",4,82.19,71.84,79.33,75.98,"Passed",2026-05-18
+2026474,"Carlos Bautista","BS Accountancy",2,88.65,79.13,91.06,82.94,"Passed",2026-04-16
+2026475,"Alex Rivera","BS Information Technology",4,78.91,94.1,90.78,88.02,"Passed",2026-01-25
+2026476,"Zoe Reyes","BS Information Systems",4,83.17,87.13,73.53,85.55,"Passed",2026-12-04
+2026477,"Nathan Mendoza","BS Information Technology",4,81.16,60.86,97.34,68.98,"Failed",2026-09-09
+2026478,"Gabriel Gonzales","BS Statistics",2,80.25,91.79,79.92,87.17,"Passed",2026-11-22
+2026479,"Elaine Ramos","BS Mathematics",2,87.1,66.69,72.99,74.85,"Failed",2026-04-14
+2026480,"Gabriel Cruz","BS Information Systems",4,57.58,73.21,87.93,66.96,"Failed",2026-10-25
+2026481,"Lance Lopez","BS Information Technology",1,96.23,73.15,81.85,82.38,"Passed",2026-02-01
+2026482,"Lance Torres","BS Statistics",1,76.29,93.53,100,86.63,"Passed",2026-04-03
+2026483,"Angela Lopez","BS Information Technology",4,78.99,70.14,87.5,73.68,"Failed",2026-06-30
+2026484,"Rafael Diaz","BS Information Systems",4,85.56,92.07,85.04,89.47,"Passed",2026-11-13
+2026485,"Mika Perez","BS Mathematics",3,71.56,85.89,87.21,80.16,"Passed",2026-01-08
+2026486,"James Gonzales","BS Mathematics",4,76.28,96.4,83.38,88.35,"Passed",2026-12-20
+2026487,"Vincent Mendoza","BS Information Technology",3,66.37,61.02,99.58,63.16,"Failed",2026-07-11
+2026488,"Zoe Diaz","BS Statistics",2,80.95,70.49,86.38,74.67,"Failed",2026-05-10
+2026489,"Paul Villanueva","BS Information Technology",1,70.3,76.53,75.14,74.04,"Failed",2026-02-28
+2026490,"Gabriel Garcia","BS Mathematics",1,75.01,79.8,82.1,77.88,"Passed",2026-05-02
+2026491,"Angela Flores","BS Information Technology",3,72.89,84.85,85.84,80.07,"Passed",2026-02-03
+2026492,"Lance Mendoza","BS Statistics",4,58.49,84.54,99.1,74.12,"Failed",2026-05-12
+2026493,"Nathan Castillo","BS Accountancy",1,70.41,65.14,89.27,67.25,"Failed",2026-12-11
+2026494,"Daniel Gonzales","BS Accountancy",2,56.99,67.21,78.71,63.12,"Failed",2026-10-18
+2026495,"Katrina Flores","BS Information Systems",3,93.39,89.54,92.46,91.08,"Passed",2026-10-01
+2026496,"Sofia Gonzales","BS Accountancy",3,87.43,68.88,95.52,76.3,"Passed",2026-06-12
+2026497,"Diana Garcia","BS Information Technology",4,76.06,84,62.25,80.82,"Passed",2026-03-21
+2026498,"Samantha Rivera","BS Mathematics",3,85.77,79.25,77.74,81.86,"Passed",2026-07-07
+2026499,"Nicole Cruz","BS Computer Science",3,79.26,81.62,97.35,80.68,"Passed",2026-03-22
+2026500,"Frances Torres","BS Mathematics",3,58.92,81.8,82.73,72.65,"Failed",2026-12-07
+2026501,"James Torres","BS Information Technology",4,76.13,98.41,76.62,89.5,"Passed",2026-10-22
+2026502,"Paul Flores","BS Statistics",4,72.91,79.74,84.37,77.01,"Passed",2026-10-08
+2026503,"James Gonzales","BS Mathematics",1,100,93.92,80.32,96.35,"Passed",2026-04-12
+2026504,"Daniel Diaz","BS Computer Science",1,89.21,91.6,97.41,90.64,"Passed",2026-01-17
+2026505,"Jasmine Gonzales","BS Mathematics",2,86.25,83.91,84.46,84.85,"Passed",2026-10-07
+2026506,"Lance Rivera","BS Statistics",3,64.83,86.39,90.98,77.77,"Passed",2026-01-20
+2026507,"Angela Castillo","BS Information Technology",1,70.36,63.83,83.2,66.44,"Failed",2026-10-30
+2026508,"Patricia Flores","BS Information Systems",1,57.97,97.53,95.43,81.71,"Passed",2026-10-28
+2026509,"Jasmine Bautista","BS Mathematics",2,84.34,77.56,86.53,80.27,"Passed",2026-08-11
+2026510,"Andrea Villanueva","BS Information Technology",4,72.9,84.65,78.9,79.95,"Passed",2026-03-18
+2026511,"Anthony Villanueva","BS Statistics",2,83.51,90.66,91.46,87.8,"Passed",2026-08-15
+2026512,"Gabriel Flores","BS Statistics",2,71.66,75.51,100,73.97,"Failed",2026-12-08
+2026513,"Zoe Aquino","BS Statistics",3,72.32,91,94.08,83.53,"Passed",2026-03-20
+2026514,"Elaine Perez","BS Information Systems",3,70.92,77.4,96.73,74.81,"Failed",2026-07-22
+2026515,"Samantha Castillo","BS Computer Science",1,68.59,81.09,100,76.09,"Passed",2026-06-07
+2026516,"Daniel Cruz","BS Information Systems",2,71.73,73.66,84.72,72.89,"Failed",2026-07-12
+2026517,"Elaine Flores","BS Information Technology",2,78.08,74.65,74.84,76.02,"Passed",2026-06-20
+2026518,"Joshua Navarro","BS Computer Science",3,61.05,82.99,94.08,74.21,"Failed",2026-02-16
+2026519,"Lucas Ramos","BS Mathematics",4,76.72,98.42,100,89.74,"Passed",2026-09-24
+2026520,"Anthony Gonzales","BS Information Systems",1,88.79,89.7,79.04,89.34,"Passed",2026-05-20
+2026521,"Jasmine Navarro","BS Statistics",3,84.1,82.31,98.77,83.03,"Passed",2026-04-19
+2026522,"Vincent Ramos","BS Statistics",4,84.38,87.32,82.02,86.14,"Passed",2026-02-24
+2026523,"Ethan Garcia","BS Statistics",1,71.17,87.86,96.78,81.18,"Passed",2026-04-03
+2026524,"Rafael Gonzales","BS Computer Science",4,80.68,71.78,100,75.34,"Passed",2026-02-28
+2026525,"David Rivera","BS Information Systems",3,74.26,71.1,74.78,72.36,"Failed",2026-06-22
+2026526,"Frances Diaz","BS Mathematics",3,66.05,67.43,92.59,66.88,"Failed",2026-11-18
+2026527,"Matthew Reyes","BS Accountancy",1,84.29,61.56,81.9,70.65,"Failed",2026-08-27
+2026528,"Alex Morales","BS Information Technology",3,53.33,66.78,83.17,61.4,"Failed",2026-04-14
+2026529,"Alex Morales","BS Mathematics",4,81.36,88.94,94.77,85.91,"Passed",2026-12-05
+2026530,"Bianca Villanueva","BS Mathematics",1,83.63,81.42,84.43,82.3,"Passed",2026-05-03
+2026531,"Maria Morales","BS Accountancy",1,82.64,79.06,82.03,80.49,"Passed",2026-09-28
+2026532,"Lance Perez","BS Information Technology",1,78.86,71.37,95.28,74.37,"Failed",2026-07-28
+2026533,"David Cruz","BS Information Technology",4,89.23,74.63,84.32,80.47,"Passed",2026-12-07
+2026534,"John Mendoza","BS Statistics",3,64.81,85.44,83.64,77.19,"Passed",2026-11-15
+2026535,"Matthew Ramos","BS Information Technology",1,53.41,83.57,100,71.51,"Failed",2026-09-29
+2026536,"Daniel Mendoza","BS Mathematics",3,88.03,72.78,90.02,78.88,"Passed",2026-10-15
+2026537,"Rafael Gonzales","BS Computer Science",2,70.56,88.99,95.21,81.62,"Passed",2026-10-28
+2026538,"Maria Ramos","BS Statistics",3,69.79,88.7,98.6,81.14,"Passed",2026-08-05
+2026539,"Gabriel Villanueva","BS Mathematics",3,47.87,62.33,100,56.55,"Failed",2026-07-14
+2026540,"Bea Dela Cruz","BS Accountancy",2,91.92,80.24,85.36,84.91,"Passed",2026-10-05
+2026541,"Nathan Diaz","BS Information Technology",1,95.6,84.22,94.53,88.77,"Passed",2026-07-31
+2026542,"Ethan Cruz","BS Mathematics",1,74.76,54.84,68.85,62.81,"Failed",2026-04-25
+2026543,"Alex Ramos","BS Mathematics",2,79.25,81.84,100,80.8,"Passed",2026-06-20
+2026544,"Nicole Cruz","BS Accountancy",1,69.9,80.28,73.6,76.13,"Passed",2026-09-15
+2026545,"Lance Ramos","BS Accountancy",2,100,79.68,97.25,87.81,"Passed",2026-03-27
+2026546,"Sofia Dela Cruz","BS Mathematics",3,79.31,83.18,80.94,81.63,"Passed",2026-12-01
+2026547,"Patricia Ramos","BS Computer Science",4,100,79.1,100,87.46,"Passed",2026-08-10
+2026548,"Laura Flores","BS Information Technology",1,73.08,82.11,100,78.5,"Passed",2026-08-06
+2026549,"Elaine Navarro","BS Computer Science",2,85.05,96.27,87.47,91.78,"Passed",2026-11-29
+2026550,"Hannah Dela Cruz","BS Computer Science",3,64.69,100,95.38,85.88,"Passed",2026-12-17
+2026551,"Alex Diaz","BS Mathematics",2,85.56,99.66,74.07,94.02,"Passed",2026-01-03
+2026552,"Laura Mendoza","BS Computer Science",1,89.66,77.3,94.66,82.24,"Passed",2026-08-28
+2026553,"Trisha Mendoza","BS Information Systems",2,73.37,81.19,96.89,78.06,"Passed",2026-09-29
+2026554,"Joshua Cruz","BS Information Systems",4,82.17,59.55,76.97,68.6,"Failed",2026-01-18
+2026555,"Trisha Morales","BS Information Technology",1,69.62,78.3,88.12,74.83,"Failed",2026-01-20
+2026556,"Vincent Gonzales","BS Information Technology",3,81,79,93.15,79.8,"Passed",2026-08-24
+2026557,"Mark Bautista","BS Information Systems",3,90.01,84.87,89.25,86.93,"Passed",2026-08-05
+2026558,"Maria Villanueva","BS Statistics",4,91.86,78.81,79.99,84.03,"Passed",2026-04-09
+2026559,"Patricia Dela Cruz","BS Statistics",2,73.89,84.85,92.71,80.47,"Passed",2026-01-23
+2026560,"Carlos Ramos","BS Statistics",3,67.72,70.96,87.32,69.66,"Failed",2026-12-10
+2026561,"Mark Santos","BS Information Technology",3,73.14,75.25,81.95,74.41,"Failed",2026-07-04
+2026562,"Nathan Santos","BS Information Systems",1,100,81.71,85.39,89.03,"Passed",2026-04-21
+2026563,"David Perez","BS Information Systems",3,82.79,100,80.39,93.12,"Passed",2026-01-13
+2026564,"Mika Dela Cruz","BS Computer Science",1,86.48,92.68,80.29,90.2,"Passed",2026-08-06
+2026565,"Jasmine Dela Cruz","BS Computer Science",1,64.15,90.48,83.8,79.95,"Passed",2026-11-07
+2026566,"Angela Cruz","BS Accountancy",4,72.82,87.39,77.54,81.56,"Passed",2026-02-21
+2026567,"Daniel Reyes","BS Computer Science",1,88.66,92.38,82.01,90.89,"Passed",2026-07-16
+2026568,"Anthony Garcia","BS Statistics",3,65.53,93.28,82.09,82.18,"Passed",2026-12-25
+2026569,"Mika Navarro","BS Statistics",1,66.82,74.78,95.03,71.6,"Failed",2026-01-14
+2026570,"John Perez","BS Information Technology",1,86.34,81.32,76.36,83.33,"Passed",2026-01-22
+2026571,"Benjamin Cruz","BS Mathematics",2,91.37,96.16,95.02,94.24,"Passed",2026-04-16
+2026572,"Carlos Mendoza","BS Mathematics",4,76.31,71.76,76.76,73.58,"Failed",2026-05-22
+2026573,"Katrina Diaz","BS Mathematics",4,85.56,85.46,90.18,85.5,"Passed",2026-04-23
+2026574,"Sofia Perez","BS Information Systems",1,70.01,83.7,94.02,78.22,"Passed",2026-01-02
+2026575,"Lucas Navarro","BS Information Technology",3,71.14,74.73,77.88,73.29,"Failed",2026-12-20
+2026576,"Nicole Ramos","BS Computer Science",4,99.69,78.11,100,86.74,"Passed",2026-04-13
+2026577,"Andrea Villanueva","BS Information Technology",3,73.62,83.72,95.52,79.68,"Passed",2026-03-10
+2026578,"Benjamin Bautista","BS Mathematics",2,80.98,70.91,91.77,74.94,"Failed",2026-06-25
+2026579,"Frances Reyes","BS Mathematics",1,69.46,100,85.63,87.78,"Passed",2026-01-06
+2026580,"Benjamin Torres","BS Information Technology",3,84.01,85.55,94.09,84.93,"Passed",2026-11-23
+2026581,"Benjamin Cruz","BS Accountancy",3,68.36,73.8,79.74,71.62,"Failed",2026-04-18
+2026582,"Ethan Cruz","BS Accountancy",3,88.74,80.39,94.99,83.73,"Passed",2026-07-21
+2026583,"Diana Perez","BS Computer Science",1,79.95,86.27,91.42,83.74,"Passed",2026-10-22
+2026584,"Elaine Garcia","BS Statistics",2,84.21,86.9,75.69,85.82,"Passed",2026-01-27
+2026585,"Jasmine Garcia","BS Accountancy",4,74.07,66.38,75.2,69.46,"Failed",2026-05-06
+2026586,"Vincent Garcia","BS Mathematics",3,76.73,90.59,76.28,85.05,"Passed",2026-09-16
+2026587,"Hannah Flores","BS Computer Science",2,73.4,74.26,98.47,73.92,"Failed",2026-12-14
+2026588,"Bea Cruz","BS Computer Science",1,74.23,84.8,90.88,80.57,"Passed",2026-03-11
+2026589,"Andrea Reyes","BS Computer Science",2,78.45,79.38,94.34,79.01,"Passed",2026-06-18
+2026590,"Frances Mendoza","BS Information Systems",1,63.51,92.08,100,80.65,"Passed",2026-12-18
+2026591,"Benjamin Santos","BS Computer Science",4,78.94,63.38,71.4,69.6,"Failed",2026-06-22
+2026592,"Elaine Mendoza","BS Computer Science",2,77.31,86.16,74.93,82.62,"Passed",2026-08-07
+2026593,"Joshua Flores","BS Statistics",3,66.17,88.7,83.64,79.69,"Passed",2026-06-08
+2026594,"Diana Reyes","BS Computer Science",4,88,68.48,98.02,76.29,"Passed",2026-04-24
+2026595,"Benjamin Perez","BS Mathematics",3,80.84,84.85,91.03,83.25,"Passed",2026-03-14
+2026596,"Paul Gonzales","BS Information Technology",1,80.04,91.49,87.6,86.91,"Passed",2026-12-10
+2026597,"James Navarro","BS Information Technology",2,73.93,83.42,82.17,79.62,"Passed",2026-05-02
+2026598,"John Garcia","BS Information Systems",3,79.18,69.08,90.97,73.12,"Failed",2026-10-27
+2026599,"James Rivera","BS Statistics",4,82.35,52.51,87.65,64.45,"Failed",2026-02-19
+2026600,"Lance Flores","BS Computer Science",4,74.41,78.23,84.61,76.7,"Passed",2026-01-15
+2026601,"Katrina Gonzales","BS Accountancy",2,88.57,58.9,81.1,70.77,"Failed",2026-07-25
+2026602,"Mark Bautista","BS Mathematics",4,71.87,93.05,81.34,84.58,"Passed",2026-08-06
+2026603,"Ethan Ramos","BS Information Systems",1,89.81,75.94,78.74,81.49,"Passed",2026-05-16
+2026604,"Isabella Santos","BS Computer Science",2,84.09,74.17,93.58,78.14,"Passed",2026-07-04
+2026605,"Joshua Castillo","BS Information Technology",4,73.14,81.52,92.95,78.17,"Passed",2026-01-13
+2026606,"Diana Flores","BS Information Technology",3,100,85.16,92.36,91.1,"Passed",2026-09-07
+2026607,"Benjamin Bautista","BS Accountancy",1,73.12,74.94,93.83,74.21,"Failed",2026-05-25
+2026608,"Mark Lopez","BS Accountancy",4,87.49,78.38,81.97,82.02,"Passed",2026-01-28
+2026609,"Rafael Reyes","BS Mathematics",4,60.33,76.87,89.49,70.25,"Failed",2026-06-10
+2026610,"John Aquino","BS Mathematics",2,84.44,80.64,81.94,82.16,"Passed",2026-04-02
+2026611,"Zoe Cruz","BS Mathematics",3,77.62,61.14,84.42,67.73,"Failed",2026-07-15
+2026612,"Angela Reyes","BS Statistics",3,83.37,69.21,73.35,74.87,"Failed",2026-01-21
+2026613,"David Rivera","BS Computer Science",2,96.56,87.82,74.79,91.32,"Passed",2026-05-06
+2026614,"Bianca Rivera","BS Accountancy",2,83.93,70.83,88.58,76.07,"Passed",2026-10-27
+2026615,"Isabella Mendoza","BS Statistics",1,69.14,76.55,63.67,73.59,"Failed",2026-02-24
+2026616,"Katrina Gonzales","BS Mathematics",2,66.78,81.66,87.5,75.71,"Passed",2026-04-07
+2026617,"Bea Lopez","BS Computer Science",2,67.79,84.86,76.46,78.03,"Passed",2026-01-08
+2026618,"Mark Santos","BS Statistics",4,79.37,77.45,74.17,78.22,"Passed",2026-07-23
+2026619,"Lucas Villanueva","BS Information Technology",4,77.91,73.92,93.63,75.52,"Passed",2026-03-14
+2026620,"Sofia Castillo","BS Statistics",2,80.48,83.25,100,82.14,"Passed",2026-01-03
+2026621,"Angela Ramos","BS Information Systems",2,82.69,79.77,83.49,80.94,"Passed",2026-06-25
+2026622,"Elaine Villanueva","BS Mathematics",2,59.01,72.04,78.58,66.83,"Failed",2026-05-30
+2026623,"Isabella Diaz","BS Information Technology",4,68.06,77.4,71.28,73.66,"Failed",2026-04-18
+2026624,"Katrina Diaz","BS Mathematics",3,70.16,90.52,74.36,82.38,"Passed",2026-09-12
+2026625,"Vincent Lopez","BS Mathematics",3,96.38,84.93,87.64,89.51,"Passed",2026-05-15
+2026626,"Benjamin Dela Cruz","BS Information Systems",2,74.06,68.94,88.59,70.99,"Failed",2026-11-07
+2026627,"Laura Ramos","BS Accountancy",3,79.5,92.28,88.07,87.17,"Passed",2026-01-11
+2026628,"Katrina Castillo","BS Information Technology",3,100,83.75,91.43,90.25,"Passed",2026-12-16
+2026629,"Isabella Diaz","BS Accountancy",4,86.72,63.95,100,73.06,"Failed",2026-11-30
+2026630,"Laura Flores","BS Mathematics",3,83.79,73.49,88.9,77.61,"Passed",2026-11-13
+2026631,"Zoe Aquino","BS Statistics",1,99.8,80.47,88.58,88.2,"Passed",2026-12-06
+2026632,"Bianca Morales","BS Computer Science",1,73.37,89.79,83.16,83.22,"Passed",2026-06-22
+2026633,"Laura Mendoza","BS Statistics",3,85.75,99.41,94.49,93.95,"Passed",2026-10-23
+2026634,"Bianca Flores","BS Accountancy",2,67.63,77.72,94.95,73.68,"Failed",2026-03-23
+2026635,"Vincent Morales","BS Computer Science",1,63.53,66.19,92.42,65.13,"Failed",2026-03-30
+2026636,"Rafael Cruz","BS Mathematics",2,93.63,89.36,74.09,91.07,"Passed",2026-04-17
+2026637,"John Ramos","BS Information Systems",3,84.05,66.91,93.5,73.77,"Failed",2026-07-09
+2026638,"Matthew Bautista","BS Accountancy",2,78.2,75.01,96,76.29,"Passed",2026-10-23
+2026639,"Catherine Dela Cruz","BS Information Technology",4,87.62,90.81,94.6,89.53,"Passed",2026-12-30
+2026640,"Benjamin Gonzales","BS Information Systems",1,64.66,70.45,85.46,68.13,"Failed",2026-10-26
+2026641,"Andrea Villanueva","BS Mathematics",4,77.54,90.03,97.71,85.03,"Passed",2026-08-17
+2026642,"Hannah Morales","BS Information Systems",1,92.54,86.36,77.29,88.83,"Passed",2026-06-26
+2026643,"Angela Dela Cruz","BS Information Technology",4,76.01,84.48,92.91,81.09,"Passed",2026-06-20
+2026644,"Anthony Mendoza","BS Information Systems",3,71.12,90.76,91.21,82.9,"Passed",2026-04-15
+2026645,"Isabella Diaz","BS Statistics",1,77.34,80.13,93.91,79.01,"Passed",2026-07-02
+2026646,"Benjamin Navarro","BS Mathematics",2,60.56,70.8,100,66.7,"Failed",2026-04-30
+2026647,"Katrina Rivera","BS Information Systems",2,61.06,78.88,100,71.75,"Failed",2026-05-09
+2026648,"Bianca Mendoza","BS Information Technology",3,83.18,66.64,96.44,73.26,"Failed",2026-06-14
+2026649,"Nicole Lopez","BS Information Technology",3,69.04,81.77,91.17,76.68,"Passed",2026-11-29
+2026650,"Lucas Flores","BS Mathematics",4,70.86,96.05,97.44,85.97,"Passed",2026-06-01
+2026651,"Angela Mendoza","BS Information Technology",4,69.83,68.15,97.3,68.82,"Failed",2026-07-03
+2026652,"Joshua Rivera","BS Information Technology",2,75.67,84.1,93.23,80.73,"Passed",2026-01-19
+2026653,"David Mendoza","BS Information Systems",4,79.25,67.44,86.47,72.16,"Failed",2026-10-05
+2026654,"Diana Villanueva","BS Information Technology",4,64.91,84.91,95.66,76.91,"Passed",2026-01-31
+2026655,"Catherine Mendoza","BS Accountancy",4,82,79.28,82.52,80.37,"Passed",2026-06-23
+2026656,"Samantha Dela Cruz","BS Information Technology",2,84.13,66.62,93.81,73.62,"Failed",2026-02-16
+2026657,"Paul Ramos","BS Statistics",2,77.32,83.09,100,80.78,"Passed",2026-01-14
+2026658,"Ethan Diaz","BS Mathematics",2,71.98,79.5,100,76.49,"Passed",2026-04-12
+2026659,"Zoe Aquino","BS Statistics",2,73.86,100,84.15,89.54,"Passed",2026-02-02
+2026660,"Carlos Ramos","BS Mathematics",2,88.65,100,75.49,95.46,"Passed",2026-05-19
+2026661,"Nicole Flores","BS Information Technology",4,86.87,63.52,100,72.86,"Failed",2026-12-27
+2026662,"Hannah Santos","BS Information Systems",3,69.58,74.21,83.83,72.36,"Failed",2026-11-18
+2026663,"Joshua Reyes","BS Computer Science",1,57.62,88.62,98.72,76.22,"Passed",2026-08-29
+2026664,"Ethan Torres","BS Accountancy",1,81.61,73.72,80.05,76.88,"Passed",2026-10-04
+2026665,"Samantha Perez","BS Information Systems",3,100,80.46,79.67,88.28,"Passed",2026-05-30
+2026666,"Patricia Gonzales","BS Mathematics",3,91.1,73.47,86.85,80.52,"Passed",2026-11-06
+2026667,"Rafael Morales","BS Mathematics",1,75.1,93.36,90.14,86.06,"Passed",2026-07-25
+2026668,"Matthew Aquino","BS Mathematics",3,77.01,73.53,85.53,74.92,"Failed",2026-07-30
+2026669,"Jasmine Torres","BS Accountancy",4,73.68,93.67,88.46,85.67,"Passed",2026-10-17
+2026670,"Isabella Perez","BS Mathematics",1,85.91,86.23,91.13,86.1,"Passed",2026-02-02
+2026671,"Nathan Dela Cruz","BS Mathematics",1,68.02,80.04,88.13,75.23,"Passed",2026-11-09
+2026672,"Anthony Ramos","BS Information Systems",2,76.14,64.18,88.09,68.96,"Failed",2026-05-06
+2026673,"Daniel Garcia","BS Computer Science",4,79.51,84.88,92.74,82.73,"Passed",2026-06-23
+2026674,"Ethan Aquino","BS Statistics",4,99.71,69.53,93.5,81.6,"Passed",2026-07-06
+2026675,"Maria Diaz","BS Information Systems",4,71.03,85.62,89.23,79.78,"Passed",2026-05-26
+2026676,"Mark Castillo","BS Statistics",3,64.66,84.27,100,76.43,"Passed",2026-01-29
+2026677,"Jasmine Perez","BS Information Technology",4,77.06,60.61,76.1,67.19,"Failed",2026-06-02
+2026678,"Daniel Flores","BS Computer Science",4,76.18,69.38,76.96,72.1,"Failed",2026-05-08
+2026679,"Alex Santos","BS Statistics",1,69.85,72.19,92.7,71.25,"Failed",2026-02-06
+2026680,"Katrina Ramos","BS Information Systems",1,76.44,77.22,92.23,76.91,"Passed",2026-04-10
+2026681,"John Garcia","BS Information Technology",1,78.89,72.18,80.25,74.86,"Failed",2026-01-19
+2026682,"Bianca Bautista","BS Statistics",4,81.09,80.46,94.27,80.71,"Passed",2026-07-26
+2026683,"Matthew Aquino","BS Information Technology",2,76.89,93.87,90.06,87.08,"Passed",2026-12-27
+2026684,"Isabella Ramos","BS Statistics",2,69.91,87.01,100,80.17,"Passed",2026-08-17
+2026685,"Frances Flores","BS Information Technology",2,73.09,75.12,100,74.31,"Failed",2026-02-17
+2026686,"Ethan Aquino","BS Mathematics",4,69.67,62.92,93.69,65.62,"Failed",2026-05-31
+2026687,"Matthew Rivera","BS Accountancy",1,59.67,89,81.46,77.27,"Passed",2026-10-04
+2026688,"Nicole Flores","BS Mathematics",1,76.04,87.58,85.95,82.96,"Passed",2026-08-10
+2026689,"John Mendoza","BS Computer Science",2,76.41,67.28,91.57,70.93,"Failed",2026-07-12
+2026690,"Hannah Aquino","BS Mathematics",2,81.33,85.9,87.41,84.07,"Passed",2026-03-22
+2026691,"Isabella Reyes","BS Computer Science",2,82.91,89.28,94.75,86.73,"Passed",2026-10-22
+2026692,"Andrea Gonzales","BS Information Technology",2,84.01,90.9,79.57,88.14,"Passed",2026-07-25
+2026693,"Benjamin Navarro","BS Accountancy",1,77.22,61.14,91.38,67.57,"Failed",2026-03-01
+2026694,"Bea Mendoza","BS Computer Science",1,98.07,67.84,85.04,79.93,"Passed",2026-12-13
+2026695,"John Diaz","BS Information Systems",3,72.58,75.23,100,74.17,"Failed",2026-11-16
+2026696,"James Perez","BS Accountancy",2,76.12,63.4,78.5,68.49,"Failed",2026-04-03
+2026697,"Matthew Flores","BS Accountancy",4,74.49,72.51,86.01,73.3,"Failed",2026-12-12
+2026698,"Laura Flores","BS Information Technology",2,68.85,81.59,87.11,76.49,"Passed",2026-02-22
+2026699,"Bea Navarro","BS Mathematics",3,74.65,74.73,85.79,74.7,"Failed",2026-02-05
+2026700,"Patricia Garcia","BS Mathematics",1,77.31,81.83,100,80.02,"Passed",2026-06-22
+2026701,"Carlos Dela Cruz","BS Information Systems",3,91.55,79.36,86.1,84.24,"Passed",2026-12-02
+2026702,"Joshua Lopez","BS Accountancy",1,80.54,82.35,77.87,81.63,"Passed",2026-05-06
+2026703,"Daniel Flores","BS Statistics",4,76.04,72.25,100,73.77,"Failed",2026-02-06
+2026704,"Benjamin Mendoza","BS Mathematics",3,74.49,78.3,75.56,76.78,"Passed",2026-01-14
+2026705,"Diana Ramos","BS Information Systems",2,98.36,80.86,66.99,87.86,"Passed",2026-10-18
+2026706,"Anthony Dela Cruz","BS Mathematics",4,69.08,85.91,81.32,79.18,"Passed",2026-03-06
+2026707,"Rafael Lopez","BS Accountancy",2,79.01,61.28,77.66,68.37,"Failed",2026-02-11
+2026708,"Isabella Cruz","BS Computer Science",1,64.64,87.14,77.35,78.14,"Passed",2026-08-04
+2026709,"Angela Navarro","BS Information Systems",2,65.98,84.17,100,76.89,"Passed",2026-07-12
+2026710,"Benjamin Dela Cruz","BS Computer Science",2,66.71,75.1,77.09,71.74,"Failed",2026-07-01
+2026711,"Lucas Morales","BS Mathematics",1,73.56,68.77,90.88,70.69,"Failed",2026-12-27
+2026712,"John Diaz","BS Computer Science",3,93.47,83.24,99.12,87.33,"Passed",2026-02-20
+2026713,"Lance Aquino","BS Computer Science",3,67.21,75.86,85.64,72.4,"Failed",2026-03-18
+2026714,"Daniel Cruz","BS Information Systems",1,52.26,69.44,93.65,62.57,"Failed",2026-12-27
+2026715,"Matthew Reyes","BS Accountancy",2,97.7,73.64,90.89,83.26,"Passed",2026-01-03
+2026716,"Daniel Torres","BS Information Systems",1,75.46,63.82,100,68.48,"Failed",2026-03-07
+2026717,"Hannah Mendoza","BS Information Technology",3,66.55,65.03,100,65.64,"Failed",2026-07-26
+2026718,"Carlos Mendoza","BS Mathematics",2,53.39,77.56,85.15,67.89,"Failed",2026-04-07
+2026719,"Hannah Gonzales","BS Information Technology",3,82.35,83.23,85.15,82.88,"Passed",2026-08-25
+2026720,"David Lopez","BS Information Technology",4,87.77,87.9,75.2,87.85,"Passed",2026-03-12
+2026721,"David Diaz","BS Information Systems",3,66.38,87.55,91.16,79.08,"Passed",2026-09-11
+2026722,"Maria Garcia","BS Information Systems",4,91.2,84.7,88.61,87.3,"Passed",2026-08-22
+2026723,"Patricia Perez","BS Mathematics",2,74.65,71.62,94.33,72.83,"Failed",2026-01-16
+2026724,"Patricia Rivera","BS Accountancy",4,56.33,79.45,87.64,70.2,"Failed",2026-06-24
+2026725,"Anthony Torres","BS Information Systems",4,77.27,75.92,88.23,76.46,"Passed",2026-03-07
+2026726,"Maria Dela Cruz","BS Accountancy",1,71.08,71.71,99.79,71.46,"Failed",2026-04-17
+2026727,"Jasmine Morales","BS Statistics",3,72.99,77.61,80.76,75.76,"Passed",2026-10-02
+2026728,"Bianca Rivera","BS Information Technology",3,66.62,64.36,89.97,65.26,"Failed",2026-09-11
+2026729,"Hannah Ramos","BS Mathematics",2,70.65,82.96,90.81,78.04,"Passed",2026-12-30
+2026730,"Bianca Aquino","BS Mathematics",1,81.6,77.44,84.78,79.1,"Passed",2026-02-26
+2026731,"Diana Torres","BS Computer Science",2,71.16,68.76,91.96,69.72,"Failed",2026-06-20
+2026732,"Joshua Garcia","BS Computer Science",3,66.62,76.95,81.79,72.82,"Failed",2026-03-06
+2026733,"Isabella Garcia","BS Computer Science",1,89.13,77.54,82.15,82.18,"Passed",2026-03-14
+2026734,"Elaine Flores","BS Accountancy",2,81.01,100,100,92.4,"Passed",2026-04-18
+2026735,"Elaine Diaz","BS Statistics",1,83.17,71.62,98.5,76.24,"Passed",2026-12-17
+2026736,"Matthew Dela Cruz","BS Information Technology",3,96.95,81.71,86.98,87.81,"Passed",2026-10-29
+2026737,"Elaine Bautista","BS Accountancy",3,74.47,80.05,89.76,77.82,"Passed",2026-05-09
+2026738,"Rafael Flores","BS Statistics",3,68.24,70.35,82.21,69.51,"Failed",2026-11-19
+2026739,"Andrea Flores","BS Statistics",2,80.16,67.76,83.85,72.72,"Failed",2026-07-23
+2026740,"Nicole Reyes","BS Information Systems",1,79.78,100,87.84,91.91,"Passed",2026-07-05
+2026741,"Anthony Lopez","BS Statistics",3,79.01,78.49,87.72,78.7,"Passed",2026-03-04
+2026742,"Nicole Reyes","BS Information Systems",3,76.18,74.34,86.41,75.08,"Passed",2026-06-22
+2026743,"Nicole Aquino","BS Computer Science",2,76.91,83.99,83.13,81.16,"Passed",2026-12-25
+2026744,"Daniel Torres","BS Mathematics",1,73.74,88.66,94.42,82.69,"Passed",2026-01-03
+2026745,"Daniel Mendoza","BS Mathematics",3,80.69,90.64,82.13,86.66,"Passed",2026-08-21
+2026746,"Diana Santos","BS Information Technology",3,68.93,79.25,87.15,75.12,"Passed",2026-01-08
+2026747,"Samantha Morales","BS Information Technology",3,76.27,78.4,100,77.55,"Passed",2026-04-20
+2026748,"Zoe Dela Cruz","BS Mathematics",3,72.71,76.04,83.41,74.71,"Failed",2026-12-25
+2026749,"Nathan Cruz","BS Accountancy",3,78.86,76.29,97.24,77.32,"Passed",2026-05-07
+2026750,"Jasmine Diaz","BS Computer Science",1,73.15,87.55,100,81.79,"Passed",2026-01-26
+2026751,"Zoe Gonzales","BS Mathematics",4,64.97,85.52,72.12,77.3,"Passed",2026-11-25
+2026752,"Diana Rivera","BS Information Technology",4,75.58,85.65,89.54,81.62,"Passed",2026-02-07
+2026753,"Anthony Ramos","BS Computer Science",3,74.13,87.76,66.23,82.31,"Passed",2026-11-30
+2026754,"Nathan Torres","BS Information Technology",4,84.15,85.59,82.21,85.01,"Passed",2026-09-12
+2026755,"Katrina Gonzales","BS Computer Science",1,71.3,91.27,96.77,83.28,"Passed",2026-01-31
+2026756,"Mark Castillo","BS Information Technology",2,86.06,70,91.21,76.42,"Passed",2026-01-06
+2026757,"Katrina Lopez","BS Statistics",3,89.11,76.96,86.08,81.82,"Passed",2026-11-20
+2026758,"Carlos Rivera","BS Computer Science",2,81.85,79.29,78.52,80.31,"Passed",2026-09-24
+2026759,"Jasmine Navarro","BS Statistics",4,80.22,69.91,90.75,74.03,"Failed",2026-06-17
+2026760,"Joshua Cruz","BS Information Systems",2,81.14,76.19,100,78.17,"Passed",2026-07-05
+2026761,"Elaine Santos","BS Accountancy",1,99.94,78.84,72.4,87.28,"Passed",2026-08-08
+2026762,"Patricia Castillo","BS Mathematics",1,68.77,73.15,82.96,71.4,"Failed",2026-11-05
+2026763,"John Morales","BS Accountancy",2,89.58,84.56,76.02,86.57,"Passed",2026-07-30
+2026764,"Vincent Diaz","BS Statistics",3,75.52,83.04,77.76,80.03,"Passed",2026-07-06
+2026765,"Andrea Villanueva","BS Mathematics",4,83.54,90.62,93.46,87.79,"Passed",2026-06-21
+2026766,"Jasmine Lopez","BS Computer Science",3,69.79,69.29,83.4,69.49,"Failed",2026-05-28
+2026767,"Vincent Santos","BS Accountancy",2,54.9,72.14,98.84,65.24,"Failed",2026-02-16
+2026768,"Laura Diaz","BS Accountancy",4,77.68,83.84,91.6,81.38,"Passed",2026-03-20
+2026769,"David Reyes","BS Information Technology",1,100,90.03,95.4,94.02,"Passed",2026-10-05
+2026770,"Lance Garcia","BS Mathematics",4,68.73,82.83,73.25,77.19,"Passed",2026-07-14
+2026771,"Carlos Morales","BS Information Technology",2,69.1,60.11,92.87,63.71,"Failed",2026-09-22
+2026772,"Alex Villanueva","BS Accountancy",1,78.1,88.88,98.1,84.57,"Passed",2026-08-17
+2026773,"Nicole Perez","BS Information Technology",1,81.31,85.54,86.8,83.85,"Passed",2026-06-11
+2026774,"Laura Villanueva","BS Information Systems",3,91.3,84.77,100,87.38,"Passed",2026-10-28
+2026775,"Patricia Mendoza","BS Accountancy",3,83.97,100,77.27,93.59,"Passed",2026-04-28
+2026776,"Angela Diaz","BS Computer Science",3,99.45,73.32,96.14,83.77,"Passed",2026-12-09
+2026777,"Mark Reyes","BS Information Technology",1,67.43,94.08,99.06,83.42,"Passed",2026-12-14
+2026778,"Alex Santos","BS Computer Science",3,77.13,86.41,88.28,82.7,"Passed",2026-07-26
+2026779,"Zoe Villanueva","BS Information Systems",4,68.67,69.51,81.23,69.17,"Failed",2026-09-22
+2026780,"John Rivera","BS Mathematics",3,83.51,73.73,100,77.64,"Passed",2026-01-19
+2026781,"John Dela Cruz","BS Statistics",2,83.31,61.63,80.89,70.3,"Failed",2026-08-17
+2026782,"Mika Lopez","BS Accountancy",4,94.62,76.31,90.63,83.63,"Passed",2026-09-29
+2026783,"Isabella Cruz","BS Statistics",2,68.09,88.68,81.96,80.44,"Passed",2026-01-14
+2026784,"Diana Diaz","BS Mathematics",1,90.74,78.16,76.56,83.19,"Passed",2026-03-03
+2026785,"Daniel Santos","BS Accountancy",3,98.29,83.94,84.52,89.68,"Passed",2026-10-10
+2026786,"Elaine Flores","BS Accountancy",3,67.46,94.08,65.15,83.43,"Passed",2026-04-21
+2026787,"Joshua Mendoza","BS Computer Science",4,73.49,96.92,81.57,87.55,"Passed",2026-04-07
+2026788,"John Ramos","BS Information Technology",2,73.14,64.26,80.21,67.81,"Failed",2026-10-03
+2026789,"Nicole Torres","BS Mathematics",1,82.96,77.39,82.06,79.62,"Passed",2026-08-06
+2026790,"David Castillo","BS Information Systems",2,90.06,72.78,82.65,79.69,"Passed",2026-11-15
+2026791,"Matthew Torres","BS Information Technology",1,80.86,100,91.03,92.34,"Passed",2026-08-17
+2026792,"David Rivera","BS Mathematics",2,78.48,82.46,87.74,80.87,"Passed",2026-04-22
+2026793,"Frances Gonzales","BS Information Technology",2,72.04,70.52,100,71.13,"Failed",2026-07-17
+2026794,"Carlos Morales","BS Information Technology",4,79.28,70.67,84.02,74.11,"Failed",2026-11-25
+2026795,"Alex Gonzales","BS Statistics",4,84.25,62.29,100,71.07,"Failed",2026-05-20
+2026796,"Daniel Bautista","BS Information Technology",1,84.35,71.45,89.36,76.61,"Passed",2026-11-16
+2026797,"Mark Navarro","BS Information Systems",2,75.25,59.61,98.1,65.87,"Failed",2026-04-14
+2026798,"Katrina Ramos","BS Mathematics",4,81.94,71.06,67.7,75.41,"Passed",2026-08-29
+2026799,"Maria Gonzales","BS Information Technology",1,75.8,68.52,88.8,71.43,"Failed",2026-09-14
+2026800,"Patricia Mendoza","BS Accountancy",3,87.28,76.37,83.97,80.73,"Passed",2026-03-05
+2026801,"Zoe Morales","BS Accountancy",1,81.73,76.3,82.63,78.47,"Passed",2026-02-04
+2026802,"Sofia Diaz","BS Information Systems",1,76.03,78.63,94.63,77.59,"Passed",2026-08-27
+2026803,"Hannah Morales","BS Information Systems",2,65.5,97.72,95.88,84.83,"Passed",2026-11-18
+2026804,"Lucas Ramos","BS Information Technology",2,72.8,66.76,100,69.18,"Failed",2026-10-10
+2026805,"Zoe Flores","BS Accountancy",4,70.39,87.22,84.58,80.49,"Passed",2026-03-19
+2026806,"Zoe Morales","BS Information Systems",1,95.57,81.82,99.53,87.32,"Passed",2026-06-29
+2026807,"Maria Castillo","BS Statistics",3,65.22,82.5,88.59,75.59,"Passed",2026-10-14
+2026808,"James Lopez","BS Information Technology",2,77.47,75.34,81.83,76.19,"Passed",2026-10-03
+2026809,"Rafael Lopez","BS Accountancy",1,91.97,74.67,90.2,81.59,"Passed",2026-08-04
+2026810,"Bea Ramos","BS Statistics",4,76.51,87.46,81.23,83.08,"Passed",2026-03-31
+2026811,"Trisha Lopez","BS Information Systems",3,91.6,83.11,91.3,86.51,"Passed",2026-01-12
+2026812,"Katrina Morales","BS Mathematics",3,62.36,73.04,78.97,68.77,"Failed",2026-10-08
+2026813,"John Flores","BS Computer Science",1,62.7,78.11,74.55,71.95,"Failed",2026-01-08
+2026814,"Maria Garcia","BS Computer Science",2,82.16,99.08,95.63,92.31,"Passed",2026-12-27
+2026815,"Matthew Morales","BS Information Technology",2,62.63,70.38,91,67.28,"Failed",2026-02-15
+2026816,"Mika Mendoza","BS Computer Science",2,79.11,69.22,91.82,73.18,"Failed",2026-09-03
+2026817,"John Torres","BS Information Systems",1,78.07,72.31,85.78,74.61,"Failed",2026-05-14
+2026818,"Matthew Lopez","BS Statistics",1,100,73.78,85.59,84.27,"Passed",2026-02-28
+2026819,"Lucas Gonzales","BS Accountancy",3,82.2,79.47,97.78,80.56,"Passed",2026-07-02
+2026820,"Elaine Aquino","BS Accountancy",4,77.87,76.85,100,77.26,"Passed",2026-03-11
+2026821,"Lance Reyes","BS Statistics",3,69.75,97.86,95.98,86.62,"Passed",2026-08-30
+2026822,"Nicole Flores","BS Statistics",1,72.32,87.58,91.5,81.48,"Passed",2026-07-04
+2026823,"Rafael Mendoza","BS Accountancy",2,82.74,82.29,88.53,82.47,"Passed",2026-12-20
+2026824,"Mika Lopez","BS Information Systems",1,82.7,76.8,100,79.16,"Passed",2026-03-08
+2026825,"Ethan Diaz","BS Mathematics",4,67.33,83.23,75.64,76.87,"Passed",2026-05-14
+2026826,"Maria Lopez","BS Information Technology",3,72.5,65.12,97.77,68.07,"Failed",2026-02-08
+2026827,"Angela Rivera","BS Statistics",2,70.29,96.02,94.75,85.73,"Passed",2026-10-22
+2026828,"Elaine Gonzales","BS Information Systems",3,75.11,78.31,99.45,77.03,"Passed",2026-07-06
+2026829,"Sofia Lopez","BS Mathematics",1,88.5,88.09,86.56,88.25,"Passed",2026-08-19
+2026830,"Laura Garcia","BS Information Technology",2,86.64,69.44,90.87,76.32,"Passed",2026-04-10
+2026831,"Matthew Ramos","BS Accountancy",1,89.43,68.13,85.87,76.65,"Passed",2026-11-07
+2026832,"Ethan Flores","BS Information Technology",1,87.99,82.9,100,84.94,"Passed",2026-01-01
+2026833,"Katrina Morales","BS Statistics",4,82.03,70.85,90.71,75.32,"Passed",2026-03-11
+2026834,"Catherine Gonzales","BS Statistics",2,81,61.47,79.3,69.28,"Failed",2026-02-15
+2026835,"Bea Cruz","BS Accountancy",3,48.37,92.43,89.23,74.81,"Failed",2026-06-14
+2026836,"Bianca Garcia","BS Computer Science",2,70.43,83.58,100,78.32,"Passed",2026-07-30
+2026837,"Gabriel Lopez","BS Statistics",2,83.09,87.91,76.69,85.98,"Passed",2026-09-07
+2026838,"Bianca Santos","BS Mathematics",3,69.93,83.18,85.95,77.88,"Passed",2026-02-21
+2026839,"Nicole Lopez","BS Statistics",4,45,81.79,93.78,67.07,"Failed",2026-12-08
+2026840,"Andrea Bautista","BS Information Systems",2,76.87,96.42,90.8,88.6,"Passed",2026-11-08
+2026841,"Hannah Torres","BS Statistics",4,81.99,71.02,66.05,75.41,"Passed",2026-06-06
+2026842,"Gabriel Mendoza","BS Mathematics",4,86.81,81.49,99.59,83.62,"Passed",2026-10-10
+2026843,"Samantha Navarro","BS Information Technology",1,83.56,95.02,72.64,90.44,"Passed",2026-11-03
+2026844,"Diana Reyes","BS Information Systems",2,95,82.4,85.37,87.44,"Passed",2026-10-16
+2026845,"Isabella Gonzales","BS Computer Science",1,86.33,88.69,84.76,87.75,"Passed",2026-11-06
+2026846,"Ethan Aquino","BS Information Systems",1,86.17,80.44,87.51,82.73,"Passed",2026-07-17
+2026847,"Nathan Dela Cruz","BS Statistics",4,80.09,69.42,99.67,73.69,"Failed",2026-04-02
+2026848,"David Aquino","BS Accountancy",1,99.9,75.77,82.01,85.42,"Passed",2026-05-05
+2026849,"Nathan Rivera","BS Information Technology",1,47.06,69.97,100,60.81,"Failed",2026-05-07
+2026850,"Benjamin Castillo","BS Statistics",2,78.74,88.46,100,84.57,"Passed",2026-04-15
+2026851,"Lance Ramos","BS Information Systems",4,86.66,73.02,78.7,78.48,"Passed",2026-12-01
+2026852,"Bea Garcia","BS Information Systems",4,65.04,83.13,77.21,75.89,"Passed",2026-12-03
+2026853,"Hannah Reyes","BS Accountancy",4,72.81,73.95,100,73.49,"Failed",2026-04-28
+2026854,"John Garcia","BS Information Systems",3,77.53,71.65,87.47,74,"Failed",2026-04-10
+2026855,"Joshua Torres","BS Computer Science",3,75.4,70.55,96.93,72.49,"Failed",2026-04-05
+2026856,"Gabriel Villanueva","BS Computer Science",2,77.08,71.32,88.63,73.62,"Failed",2026-06-06
+2026857,"Katrina Dela Cruz","BS Mathematics",4,60.15,76.41,93.1,69.91,"Failed",2026-12-03
+2026858,"Sofia Garcia","BS Information Technology",3,92.35,87.95,100,89.71,"Passed",2026-09-30
+2026859,"Patricia Santos","BS Statistics",2,76.87,75.54,93.02,76.07,"Passed",2026-12-05
+2026860,"Vincent Aquino","BS Information Systems",3,82.2,87.99,79.54,85.67,"Passed",2026-11-03
+2026861,"Isabella Santos","BS Information Technology",2,79.11,73.77,82.41,75.91,"Passed",2026-06-22
+2026862,"Patricia Castillo","BS Information Systems",2,61.5,78.05,82.66,71.43,"Failed",2026-07-30
+2026863,"Gabriel Diaz","BS Mathematics",2,80.92,72.57,86.91,75.91,"Passed",2026-01-11
+2026864,"Alex Diaz","BS Mathematics",2,89.87,80.08,95.14,84,"Passed",2026-09-18
+2026865,"Zoe Aquino","BS Information Technology",2,80.95,87.25,93.18,84.73,"Passed",2026-11-02
+2026866,"Carlos Garcia","BS Mathematics",1,84.07,84.26,82.95,84.18,"Passed",2026-04-19
+2026867,"Mark Perez","BS Accountancy",1,71.58,96.36,95.82,86.45,"Passed",2026-05-27
+2026868,"Alex Aquino","BS Information Systems",3,47.8,70.94,87.54,61.68,"Failed",2026-04-11
+2026869,"Lance Cruz","BS Computer Science",3,90.42,76.78,78.48,82.24,"Passed",2026-06-05
+2026870,"Benjamin Reyes","BS Statistics",2,74.79,100,67.83,89.92,"Passed",2026-02-15
+2026871,"Mark Ramos","BS Mathematics",1,69.41,89,95.32,81.16,"Passed",2026-07-20
+2026872,"Diana Diaz","BS Statistics",4,76.85,79.22,86.31,78.27,"Passed",2026-08-30
+2026873,"Catherine Aquino","BS Accountancy",3,64.47,69.49,72.26,67.48,"Failed",2026-05-08
+2026874,"Isabella Torres","BS Mathematics",2,62.28,97.85,82.52,83.62,"Passed",2026-07-21
+2026875,"Samantha Navarro","BS Mathematics",1,67.14,74.54,89.61,71.58,"Failed",2026-12-04
+2026876,"Lance Cruz","BS Accountancy",4,91.26,83.68,79.1,86.71,"Passed",2026-02-09
+2026877,"Zoe Bautista","BS Information Systems",2,95.61,82,64.15,87.44,"Passed",2026-07-10
+2026878,"David Morales","BS Mathematics",3,85.87,71.5,76.25,77.25,"Passed",2026-11-20
+2026879,"Samantha Garcia","BS Accountancy",4,74.17,92.27,80.35,85.03,"Passed",2026-02-21
+2026880,"Matthew Mendoza","BS Statistics",2,63.49,80.12,100,73.47,"Failed",2026-03-20
+2026881,"Sofia Diaz","BS Accountancy",2,45,87.33,87.13,70.4,"Failed",2026-01-24
+2026882,"Patricia Morales","BS Information Systems",3,87.31,75.53,84.17,80.24,"Passed",2026-02-28
+2026883,"Carlos Dela Cruz","BS Accountancy",1,83.97,79.86,96.77,81.5,"Passed",2026-08-27
+2026884,"Jasmine Lopez","BS Mathematics",3,71.35,74.32,87.41,73.13,"Failed",2026-10-14
+2026885,"Nicole Navarro","BS Accountancy",3,77.81,79.6,89.57,78.88,"Passed",2026-12-24
+2026886,"Lucas Mendoza","BS Mathematics",3,84.39,66.22,83.76,73.49,"Failed",2026-12-25
+2026887,"James Villanueva","BS Statistics",3,71.56,87.58,82.15,81.17,"Passed",2026-08-28
+2026888,"Mark Lopez","BS Accountancy",3,57.21,66.84,70.47,62.99,"Failed",2026-03-24
+2026889,"Anthony Navarro","BS Statistics",3,60.24,72.66,69.87,67.69,"Failed",2026-03-23
+2026890,"Bianca Mendoza","BS Information Technology",2,80.06,69.97,74.18,74.01,"Failed",2026-01-04
+2026891,"Laura Ramos","BS Mathematics",3,87.55,89.02,93.68,88.43,"Passed",2026-10-22
+2026892,"Angela Aquino","BS Information Systems",1,75.79,100,72.14,90.32,"Passed",2026-06-19
+2026893,"Bea Diaz","BS Statistics",1,61.88,73.56,83.24,68.89,"Failed",2026-08-25
+2026894,"Elaine Ramos","BS Mathematics",3,85.33,85.08,80.17,85.18,"Passed",2026-03-11
+2026895,"Ethan Lopez","BS Information Technology",3,74.34,100,88.86,89.74,"Passed",2026-06-28
+2026896,"Frances Morales","BS Information Systems",4,64.81,69.59,84,67.68,"Failed",2026-05-09
+2026897,"David Villanueva","BS Mathematics",1,83.75,69.01,83.13,74.91,"Failed",2026-12-08
+2026898,"Andrea Perez","BS Statistics",4,82.85,76.51,90.03,79.05,"Passed",2026-05-27
+2026899,"Vincent Torres","BS Statistics",1,90.97,85.59,74.79,87.74,"Passed",2026-01-24
+2026900,"Diana Morales","BS Information Systems",3,77.01,86.15,99.3,82.49,"Passed",2026-12-01
+2026901,"Elaine Ramos","BS Information Technology",3,55.1,80.71,88.23,70.47,"Failed",2026-10-15
+2026902,"Isabella Cruz","BS Computer Science",4,86.64,70.38,83.38,76.88,"Passed",2026-11-06
+2026903,"Daniel Garcia","BS Information Systems",4,83.51,83.57,78.21,83.55,"Passed",2026-10-07
+2026904,"Carlos Mendoza","BS Computer Science",1,77.44,82.81,96.76,80.66,"Passed",2026-04-26
+2026905,"Lance Mendoza","BS Statistics",4,80.06,66.85,75.26,72.13,"Failed",2026-12-18
+2026906,"Bianca Castillo","BS Mathematics",4,94.45,90.57,94.15,92.12,"Passed",2026-02-13
+2026907,"Matthew Flores","BS Accountancy",3,83.9,76.14,81.99,79.24,"Passed",2026-07-04
+2026908,"Angela Aquino","BS Computer Science",1,67.51,83.71,83.31,77.23,"Passed",2026-12-02
+2026909,"Gabriel Bautista","BS Information Technology",3,76.23,98.89,100,89.83,"Passed",2026-05-18
+2026910,"Diana Gonzales","BS Accountancy",3,90.43,71.7,87.3,79.19,"Passed",2026-03-23
+2026911,"Sofia Torres","BS Accountancy",1,100,80.8,68.87,88.48,"Passed",2026-05-31
+2026912,"Lance Reyes","BS Information Systems",3,84.89,82.55,83.61,83.49,"Passed",2026-10-13
+2026913,"Patricia Aquino","BS Computer Science",4,73.5,68.91,85.01,70.75,"Failed",2026-11-01
+2026914,"Ethan Santos","BS Statistics",4,88.88,52.61,83.98,67.12,"Failed",2026-08-23
+2026915,"Patricia Bautista","BS Statistics",1,84.18,91.27,81.59,88.43,"Passed",2026-11-16
+2026916,"Laura Perez","BS Information Technology",3,98.91,65.61,91.78,78.93,"Passed",2026-07-05
+2026917,"Nathan Villanueva","BS Information Systems",4,72.56,88.27,73.96,81.99,"Passed",2026-01-31
+2026918,"Bea Diaz","BS Computer Science",2,82.72,90.77,84.91,87.55,"Passed",2026-07-04
+2026919,"David Gonzales","BS Statistics",3,68.18,77.42,85.3,73.72,"Failed",2026-08-01
+2026920,"Andrea Flores","BS Accountancy",1,60.5,63.48,91.82,62.29,"Failed",2026-04-20
+2026921,"Frances Lopez","BS Accountancy",3,86.59,67.29,75.3,75.01,"Passed",2026-07-11
+2026922,"Angela Torres","BS Mathematics",1,73.39,70.66,83.41,71.75,"Failed",2026-07-24
+2026923,"Elaine Perez","BS Computer Science",4,69.46,90.94,84.39,82.35,"Passed",2026-10-10
+2026924,"Jasmine Cruz","BS Computer Science",4,76.67,78.3,95.42,77.65,"Passed",2026-06-22
+2026925,"Hannah Dela Cruz","BS Mathematics",3,87.03,92.52,87.53,90.32,"Passed",2026-04-23
+2026926,"James Flores","BS Computer Science",4,69.52,63.49,77.88,65.9,"Failed",2026-06-01
+2026927,"Diana Torres","BS Information Technology",1,82.14,61.92,68.86,70.01,"Failed",2026-11-17
+2026928,"Ethan Diaz","BS Computer Science",3,66.46,79.97,97.18,74.57,"Failed",2026-03-05
+2026929,"Alex Flores","BS Accountancy",3,90.05,72.69,88.28,79.63,"Passed",2026-06-12
+2026930,"Maria Dela Cruz","BS Computer Science",1,78.8,80.34,78.56,79.72,"Passed",2026-11-12
+2026931,"Elaine Gonzales","BS Statistics",3,75.6,77.05,91.22,76.47,"Passed",2026-03-17
+2026932,"Mark Cruz","BS Accountancy",3,91.42,75.22,87.56,81.7,"Passed",2026-06-11
+2026933,"Zoe Bautista","BS Statistics",1,91.63,80.39,91.74,84.89,"Passed",2026-10-31
+2026934,"Bianca Morales","BS Computer Science",2,67.18,73.61,88.9,71.04,"Failed",2026-12-05
+2026935,"Rafael Mendoza","BS Computer Science",4,92.35,70.24,81.39,79.08,"Passed",2026-10-05
+2026936,"Sofia Ramos","BS Computer Science",2,83.28,66.6,87.99,73.27,"Failed",2026-04-17
+2026937,"Rafael Reyes","BS Information Systems",1,89.83,100,79.48,95.93,"Passed",2026-06-06
+2026938,"Jasmine Navarro","BS Information Technology",1,89.47,78.64,88.33,82.97,"Passed",2026-03-27
+2026939,"Ethan Aquino","BS Statistics",3,73.82,77.4,93.48,75.97,"Passed",2026-08-05
+2026940,"Lucas Ramos","BS Mathematics",2,86.75,96.46,93.27,92.58,"Passed",2026-02-20
+2026941,"Zoe Castillo","BS Accountancy",3,70.21,86.54,89.54,80.01,"Passed",2026-01-16
+2026942,"John Reyes","BS Information Systems",3,72.38,94.82,92.32,85.84,"Passed",2026-01-23
+2026943,"Lance Lopez","BS Accountancy",3,78.9,70.63,88.11,73.94,"Failed",2026-05-09
+2026944,"Hannah Dela Cruz","BS Mathematics",2,74.44,84.13,92.15,80.25,"Passed",2026-02-26
+2026945,"Mika Dela Cruz","BS Accountancy",4,76,51.3,83.64,61.18,"Failed",2026-02-16
+2026946,"Sofia Gonzales","BS Statistics",4,95.44,72.39,88.02,81.61,"Passed",2026-11-09
+2026947,"Trisha Torres","BS Statistics",1,77.08,80.47,100,79.11,"Passed",2026-07-26
+2026948,"Mika Garcia","BS Information Systems",4,83.44,73.76,68.94,77.63,"Passed",2026-03-14
+2026949,"Rafael Dela Cruz","BS Mathematics",3,95.78,81.77,79.85,87.37,"Passed",2026-09-27
+2026950,"Ethan Diaz","BS Statistics",4,89.18,100,94.54,95.67,"Passed",2026-08-01
+2026951,"Paul Reyes","BS Statistics",3,67.48,100,86.3,86.99,"Passed",2026-01-27
+2026952,"Laura Navarro","BS Mathematics",1,70.67,73.31,87.28,72.25,"Failed",2026-12-30
+2026953,"Gabriel Aquino","BS Accountancy",2,82.24,69.23,90.06,74.43,"Failed",2026-12-21
+2026954,"Ethan Flores","BS Computer Science",1,79.21,69.55,88.96,73.41,"Failed",2026-12-01
+2026955,"Nicole Ramos","BS Accountancy",4,84.27,94.13,96.43,90.19,"Passed",2026-05-08
+2026956,"Andrea Bautista","BS Accountancy",4,75.58,82.52,83.7,79.74,"Passed",2026-06-09
+2026957,"Diana Mendoza","BS Information Systems",1,59.84,77.65,74.77,70.53,"Failed",2026-05-28
+2026958,"Frances Bautista","BS Statistics",1,82.18,87.4,83.06,85.31,"Passed",2026-04-11
+2026959,"Matthew Gonzales","BS Accountancy",2,70.15,72.17,98.77,71.36,"Failed",2026-05-18
+2026960,"Angela Villanueva","BS Information Technology",2,56.25,93.54,91.53,78.62,"Passed",2026-11-29
+2026961,"Nicole Diaz","BS Information Technology",4,78.54,77.25,91.3,77.77,"Passed",2026-08-17
+2026962,"Lance Aquino","BS Mathematics",1,72.04,100,82.37,88.82,"Passed",2026-01-29
+2026963,"Isabella Morales","BS Information Technology",2,81.69,72.64,86.33,76.26,"Passed",2026-05-22
+2026964,"Nicole Castillo","BS Accountancy",4,87.04,90.55,89.26,89.15,"Passed",2026-01-11
+2026965,"Diana Bautista","BS Statistics",3,89.6,83.25,80.12,85.79,"Passed",2026-02-28
+2026966,"Catherine Diaz","BS Statistics",4,94.26,87.85,76.7,90.41,"Passed",2026-03-10
+2026967,"Carlos Garcia","BS Information Systems",2,61.64,82.39,92.71,74.09,"Failed",2026-04-16
+2026968,"Trisha Santos","BS Information Systems",1,67.17,78.95,74.44,74.24,"Failed",2026-06-07
+2026969,"Frances Rivera","BS Computer Science",1,69.72,88.72,97.98,81.12,"Passed",2026-07-08
+2026970,"Mark Cruz","BS Mathematics",2,57.7,81.23,83.76,71.82,"Failed",2026-09-23
+2026971,"John Perez","BS Accountancy",2,61.22,83.83,79.05,74.79,"Failed",2026-02-09
+2026972,"Nathan Bautista","BS Information Systems",2,67.61,72.34,96.35,70.45,"Failed",2026-01-12
+2026973,"Zoe Navarro","BS Accountancy",2,68.13,83.39,100,77.29,"Passed",2026-10-06
+2026974,"Nicole Diaz","BS Accountancy",2,77.54,86.2,91.58,82.74,"Passed",2026-10-25
+2026975,"Alex Aquino","BS Statistics",3,88.87,91.92,100,90.7,"Passed",2026-04-26
+2026976,"Isabella Castillo","BS Information Technology",1,92.86,87.13,79.16,89.42,"Passed",2026-12-10
+2026977,"Bianca Perez","BS Computer Science",3,76.05,79.74,97.65,78.26,"Passed",2026-04-13
+2026978,"Vincent Torres","BS Mathematics",3,80.79,86.95,74.26,84.49,"Passed",2026-06-12
+2026979,"Samantha Garcia","BS Accountancy",4,78.24,96.28,100,89.06,"Passed",2026-08-13
+2026980,"Joshua Cruz","BS Computer Science",3,82.26,83.99,90.73,83.3,"Passed",2026-09-07
+2026981,"Diana Reyes","BS Information Technology",4,66.34,87.96,96.03,79.31,"Passed",2026-02-22
+2026982,"Nicole Navarro","BS Mathematics",3,80.21,81.21,69.84,80.81,"Passed",2026-01-23
+2026983,"Angela Cruz","BS Accountancy",1,64.95,94.34,92.54,82.58,"Passed",2026-02-05
+2026984,"James Navarro","BS Information Systems",4,88.91,71.73,87.96,78.6,"Passed",2026-05-14
+2026985,"Patricia Cruz","BS Mathematics",2,77.37,75.71,86.8,76.37,"Passed",2026-08-17
+2026986,"Mika Perez","BS Information Technology",2,74.44,82.92,100,79.53,"Passed",2026-11-10
+2026987,"Daniel Santos","BS Mathematics",2,78.06,97.82,94.75,89.92,"Passed",2026-11-06
+2026988,"Bianca Dela Cruz","BS Accountancy",3,78.83,88.97,87.88,84.91,"Passed",2026-05-12
+2026989,"Bianca Gonzales","BS Information Systems",1,74.52,77.49,96.93,76.3,"Passed",2026-08-31
+2026990,"Joshua Mendoza","BS Accountancy",3,82.17,95.28,98.31,90.04,"Passed",2026-03-06
+2026991,"Lucas Aquino","BS Information Technology",1,67.76,77.32,100,73.5,"Failed",2026-03-20
+2026992,"Isabella Diaz","BS Information Technology",1,68.89,82.87,93.59,77.28,"Passed",2026-03-14
+2026993,"Jasmine Perez","BS Statistics",3,84.43,91.76,72.13,88.83,"Passed",2026-11-01
+2026994,"Ethan Mendoza","BS Mathematics",2,63.44,80.05,90.13,73.41,"Failed",2026-05-15
+2026995,"Alex Gonzales","BS Information Systems",3,78.34,69.15,92.55,72.83,"Failed",2026-01-15
+2026996,"Katrina Villanueva","BS Statistics",1,88.2,93.61,73.21,91.45,"Passed",2026-06-15
+2026997,"Laura Garcia","BS Information Technology",3,75.15,67.89,96.49,70.79,"Failed",2026-04-14
+2026998,"Samantha Bautista","BS Computer Science",2,85.87,73.73,81.84,78.59,"Passed",2026-12-05
+2026999,"Sofia Diaz","BS Statistics",1,100,64.93,90.84,78.96,"Passed",2026-08-13
