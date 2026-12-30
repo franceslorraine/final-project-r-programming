@@ -456,6 +456,10 @@ delete_record <- function() {
   while(is.na(student_id)) {
     student_id <- suppressWarnings(as.integer(readline(prompt = "Enter Student ID: ")))
     if (is.na(student_id)) print("Student ID is required.")
+    if (!(student_id %in% in_memory_df$StudentId)) {
+      print("Student ID does not exist. No delete executed.")
+      return(NA)
+    }
   }
   
   confirmation <- ""
