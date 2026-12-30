@@ -325,6 +325,16 @@ compute_summary_metrics <- function(df) {
     )
 }
 
+summarize_overall <- function(df = in_memory_df) {
+  if (nrow(df) == 0) {
+    print("No records available for summary.")
+    return(invisible(NULL))
+  }
+  summary_df <- compute_summary_metrics(df)
+  print(summary_df)
+  invisible(summary_df)
+}
+
 
 
 
