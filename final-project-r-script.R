@@ -155,15 +155,20 @@ generate_uuid <- function() {
 
 # Load and read csv file
 load_from_csv <- function(csv_file = file_name) {
-  loaded_df <- read.csv(file = csv_file, stringsAsFactors = FALSE)
-
+  
+  # Read CSV file
+  loaded_df <- read.csv(
+    file = csv_file,
+    stringsAsFactors = FALSE
+  )
+  
   # Required CSV columns
   required_columns <- c(
     "StudentId", "FullName", "Program", "YearLevel",
     "MidtermGrade", "FinalExamGrade", "AttendanceRate",
     "FinalAverage", "Remarks", "DateRecorded"
   )
-
+  
   # Validate CSV column structure
   if (!identical(names(loaded_df), required_columns)) {
     message("Error: Invalid CSV column structure.")
@@ -188,15 +193,126 @@ load_from_csv <- function(csv_file = file_name) {
     
   } else {
     
-    # Convert DateRecorded back to Date data type
-    loaded_df$DateRecorded <- as.Date(loaded_df$DateRecorded)
+    # Convert columns to their expected data types
+    numeric_columns <- c(
+      "StudentId", "YearLevel", "MidtermGrade",
+      "FinalExamGrade", "AttendanceRate", "FinalAverage"
+    )
     
+    for (column in numeric_columns) {
+      loaded_df[[column]] <- suppressWarnings(
+        as.numeric(loaded_df[[column]])
+      )
+    }
+    
+    loaded_df$FullName <- as.character(loaded_df$FullName)
+    loaded_df$Program <- as.character(loaded_df$Program)
+    loaded_df$Remarks <- as.character(loaded_df$Remarks)
+    
+    # Convert DateRecorded to Date data type
+    loaded_df$DateRecorded <- as.Date(
+      loaded_df$DateRecorded,
+      format = "%Y-%m-%d"
+    )
+    
+    # Validate numeric values
+    if (any(!is.finite(as.matrix(loaded_df[numeric_columns])))) {
+      message("Error: CSV contains missing or invalid numeric values.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Validate Student IDs
+    if (any(
+      loaded_df$StudentId <= 0 |
+      loaded_df$StudentId != floor(loaded_df$StudentId)
+    ) || anyDuplicated(loaded_df$StudentId)) {
+      message("Error: CSV contains invalid or duplicate Student IDs.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Validate Year Level
+    if (any(
+      loaded_df$YearLevel < 1 |
+      loaded_df$YearLevel > 4 |
+      loaded_df$YearLevel != floor(loaded_df$YearLevel)
+    )) {
+      message("Error: Year Level must be between 1 and 4.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Validate grades and attendance
+    grade_columns <- c(
+      "MidtermGrade", "FinalExamGrade",
+      "FinalAverage", "AttendanceRate"
+    )
+    
+    if (any(
+      as.matrix(loaded_df[grade_columns]) < 0 |
+      as.matrix(loaded_df[grade_columns]) > 100
+    )) {
+      message("Error: Grades and Attendance Rate must be between 0 and 100.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Validate text fields
+    if (any(
+      is.na(loaded_df$FullName) |
+      !nzchar(trimws(loaded_df$FullName)) |
+      is.na(loaded_df$Program) |
+      !nzchar(trimws(loaded_df$Program))
+    )) {
+      message("Error: FullName and Program cannot be empty.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Validate Remarks
+    if (any(
+      is.na(loaded_df$Remarks) |
+      !loaded_df$Remarks %in% c("Passed", "Failed")
+    )) {
+      message("Error: Remarks must be Passed or Failed.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Validate DateRecorded
+    if (any(is.na(loaded_df$DateRecorded))) {
+      message("Error: CSV contains invalid or missing dates.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Validate FinalAverage and Remarks consistency
+    expected_average <- (
+      loaded_df$MidtermGrade * 0.40
+    ) + (
+      loaded_df$FinalExamGrade * 0.60
+    )
+    
+    if (any(abs(loaded_df$FinalAverage - expected_average) > 0.01)) {
+      message("Error: FinalAverage does not match the computed grades.")
+      return(invisible(in_memory_df))
+    }
+    
+    expected_remarks <- ifelse(
+      expected_average >= 75,
+      "Passed",
+      "Failed"
+    )
+    
+    if (any(loaded_df$Remarks != expected_remarks)) {
+      message("Error: Remarks do not match the FinalAverage.")
+      return(invisible(in_memory_df))
+    }
+    
+    # Convert StudentId and YearLevel to integer
+    loaded_df$StudentId <- as.integer(loaded_df$StudentId)
+    loaded_df$YearLevel <- as.integer(loaded_df$YearLevel)
   }
-
-  # Assign loaded records to in-memory data frame
+  
+  # Assign validated records to in-memory data frame
   assign("in_memory_df", loaded_df, envir = globalenv())
   
   print(sprintf("Data loaded from %s", csv_file))
+  
   return(in_memory_df)
 }
 
