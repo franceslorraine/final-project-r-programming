@@ -141,9 +141,140 @@ generate_uuid <- function() {
 # CSV Persistence
 # ================================
 
+# Add Record
+add_record <- function() {
+  # Get input data with validations
+  print("Please fill out all necessary student data below.")
+  
+  full_name <- ""
+  while(nchar(trimws(full_name)) == 0) {
+    full_name <- readline(prompt = "Full name: ")
+  }
+  
+  program <- ""
+  while(nchar(trimws(program)) == 0) {
+    program <- readline(prompt = "Program: ")
+  }
+  
+  year_level <- NA
+  while(is.na(year_level) || year_level < 1 || year_level > 4) {
+    year_level <- suppressWarnings(as.integer(readline(prompt = "Year Level (1 - 4): ")))
+    if (is.na(year_level) || year_level < 1 || year_level > 4) print("Invalid. Enter a whole number between 1 and 4.")
+  }
+  
+  midterm_grade <- NA
+  while(is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) {
+    midterm_grade <- suppressWarnings(as.numeric(readline(prompt = "Midterm Grade (0.00 - 100.00): ")))
+    if (is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  }
+  
+  final_exam_grade <- NA
+  while(is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) {
+    final_exam_grade <- suppressWarnings(as.numeric(readline(prompt = "Final Exam Grade (0.00 - 100.00): ")))
+    if (is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  }
+  
+  attendance_rate <- NA
+  while(is.na(attendance_rate) || attendance_rate < 0 || attendance_rate > 100) {
+    attendance_rate <- suppressWarnings(as.numeric(readline(prompt = "Attendance Rate (0.00 - 100.00): ")))
+    if (is.na(attendance_rate) || attendance_rate < 0 || attendance_rate > 100) print("Invalid. Enter a number between 0 and 100.")
+  }
+  
+  final_average <- (midterm_grade * 0.40) + (final_exam_grade * 0.60)
+  remarks <- if (final_average >= 75.00) "Passed" else "Failed"
+  
+  # Append to existing CSV
+  new_student <- data.frame(
+    StudentId = generate_uuid(),
+    FullName = full_name,
+    Program = program,
+    YearLevel = year_level,
+    MidtermGrade = midterm_grade,
+    FinalExamGrade = final_exam_grade,
+    AttendanceRate = attendance_rate,
+    FinalAverage = final_average,
+    Remarks = remarks,
+    DateRecorded = format(Sys.Date(), "%Y-%m-%d"),
+    stringsAsFactors = FALSE
+  )
+  
+  assign("in_memory_df", rbind(in_memory_df, new_student), envir = globalenv())
+}
 
+# View All Records
+view_records <- function() {
+  View(in_memory_df)
+}
 
+# Search or Filter Records
+search_records <- function() {
+  print("Filter or Search by Program or Remarks.")
+  program <- readline(prompt = "Program (optional): ")
+  remarks <- readline(prompt = "Remarks (optional): ")
+  
+  student_df <- in_memory_df
+  
+  conditions <- list()
+  if(nzchar(program)) conditions$Program <- rlang::expr(Program == !!program) # !! to inject user input
+  if(nzchar(remarks)) conditions$Remarks <- rlang::expr(Remarks == !!remarks)
+  
+  filtered_student_df <- student_df |> filter(!!!unname(conditions)) # Spread the list of conditions to individual args and unname it
+  View(filtered_student_df)
+}
 
+# Update Grades
+update_grades <- function() {
+  student_id <- NA
+  while(is.na(student_id)) {
+    student_id <- suppressWarnings(as.integer(readline(prompt = "Enter Student ID: ")))
+    if (is.na(student_id)) print("Student ID is required.")
+  }
+  
+  midterm_grade <- NA
+  while(is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) {
+    midterm_grade <- suppressWarnings(as.numeric(readline(prompt = "Midterm Grade (0.00 - 100.00): ")))
+    if (is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  }
+  
+  final_exam_grade <- NA
+  while(is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) {
+    final_exam_grade <- suppressWarnings(as.numeric(readline(prompt = "Final Exam Grade (0.00 - 100.00): ")))
+    if (is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  }
+  
+  final_average <- (midterm_grade * 0.40) + (final_exam_grade * 0.60)
+  remarks <- if (final_average >= 75.00) "Passed" else "Failed"
+  
+  in_memory_df$MidtermGrade[in_memory_df$StudentId == student_id] <<- midterm_grade
+  in_memory_df$FinalExamGrade[in_memory_df$StudentId == student_id] <<- final_exam_grade
+  in_memory_df$FinalAverage[in_memory_df$StudentId == student_id] <<- final_average
+  in_memory_df$Remarks[in_memory_df$StudentId == student_id] <<- remarks
+  
+  print(sprintf("Student %s grades are updated.", student_id))
+}
+
+# Delete a record
+delete_record <- function() {
+  student_id <- NA
+  while(is.na(student_id)) {
+    student_id <- suppressWarnings(as.integer(readline(prompt = "Enter Student ID: ")))
+    if (is.na(student_id)) print("Student ID is required.")
+  }
+  
+  confirmation <- ""
+  while(confirmation != "Y" && confirmation != "N") {
+    confirmation <- suppressWarnings(as.character(readline(prompt = sprintf("Delete record of student %s [Y/N]? ", student_id))))
+    if (confirmation != "Y" && confirmation != "N") print("Enter Y or N.")
+  }
+  
+  if (confirmation == "Y") {
+    assign("in_memory_df", in_memory_df[which(in_memory_df$StudentId != student_id), , drop = FALSE], envir = globalenv())
+    print(nrow(in_memory_df))
+    print(sprintf("Record %s deleted. Save to CSV via 'S' action.", student_id))
+  } else {
+    print("Record deletion cancelled.")
+  }
+}
 
 # ================================
 # CRUD Functions
