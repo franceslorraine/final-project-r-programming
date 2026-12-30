@@ -350,6 +350,26 @@ summarize_by_program <- function(df = in_memory_df) {
   invisible(summary_df)
 }
 
+statistical_summary <- function() {
+  print("Statistical Summary Module")
+  print("1 - Overall Summary")
+  print("2 - Per-Program Summary")
+  print("3 - Both")
+  choice <- readline(prompt = "Select option [1/2/3]: ")
+  
+  switch(
+    choice,
+    "1" = summarize_overall(),
+    "2" = summarize_by_program(),
+    "3" = {
+      summarize_overall()
+      summarize_by_program()
+    },
+    print("Invalid option.")
+  )
+}
+
+
 
 # ================================
 # Data Visualization
