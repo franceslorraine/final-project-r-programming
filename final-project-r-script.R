@@ -452,7 +452,7 @@ visualize_bar_chart <- function(
       drop = FALSE
     ) +
     ggplot2::scale_y_continuous(
-      breaks = integer_breaks,
+      breaks = function(x) unique(floor(pretty(x))),
       expand = ggplot2::expansion(mult = c(0, 0.15))
     ) +
     ggplot2::labs(
@@ -469,7 +469,18 @@ visualize_bar_chart <- function(
     ggplot2::theme(panel.grid.major.x = ggplot2::element_blank())
   
   print(p)
-  if (save_plot) save_plot_png(p, out_file)
+  
+  if (save_plot) {
+    ggplot2::ggsave(
+      filename = out_file,
+      plot = p,
+      width = 9,
+      height = 6,
+      dpi = 300,
+      bg = "white"
+    )
+    print(sprintf("Graph saved to %s", out_file))
+  }
   invisible(p)
 }
 
@@ -566,7 +577,7 @@ visualize_scatter_plot <- function(
     p <- p + ggplot2::geom_smooth(
       method = "lm",
       formula = y ~ x,
-      se = (n_obs >= 3),
+      se = FALSE,
       color = "#264653",
       linewidth = 1.1
     )
@@ -586,7 +597,18 @@ visualize_scatter_plot <- function(
   }
   
   print(p)
-  if (save_plot) save_plot_png(p, out_file)
+  
+  if (save_plot) {
+    ggplot2::ggsave(
+      filename = out_file,
+      plot = p,
+      width = 9,
+      height = 6,
+      dpi = 300,
+      bg = "white"
+    )
+    print(sprintf("Graph saved to %s", out_file))
+  }
   invisible(p)
 }
 
