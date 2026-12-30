@@ -141,6 +141,38 @@ generate_uuid <- function() {
 # CSV Persistence
 # ================================
 
+# Load and read csv file
+load_from_csv <- function(csv_file = file_name) {
+  loaded_df <- read.csv(file = csv_file, stringsAsFactors = FALSE)
+
+  # Required CSV columns
+  required_columns <- c(
+    "StudentId", "FullName", "Program", "YearLevel",
+    "MidtermGrade", "FinalExamGrade", "AttendanceRate",
+    "FinalAverage", "Remarks", "DateRecorded"
+  )
+
+  # Validate CSV column structure
+  if (!identical(names(loaded_df), required_columns)) {
+    message("Error: Invalid CSV column structure.")
+    return(invisible(in_memory_df))
+  }
+
+  assign("in_memory_df", loaded_df, envir = globalenv())
+  print(sprintf("Data loaded from %s", csv_file))
+  return(in_memory_df)
+}
+
+# Save in-memory df to csv file
+save_to_csv <- function(df = in_memory_df, csv_file = file_name) {
+  write.csv(df, file = csv_file, row.names = FALSE, quote = FALSE)
+  print(sprintf("Data saved to %s", csv_file))
+}
+
+# ================================
+# CRUD Functions
+# ================================
+
 # Add Record
 add_record <- function() {
   # Get input data with validations
@@ -277,14 +309,6 @@ delete_record <- function() {
 }
 
 # ================================
-# CRUD Functions
-# ================================
-
-
-
-
-
-# ================================
 # Statistical Summary Modules
 # ================================
 
@@ -296,40 +320,6 @@ delete_record <- function() {
 # Data Visualization
 # ================================
 
-
-
-
-# ================================
-# CSV Persistence
-# ================================
-
-# Load and read csv file
-load_from_csv <- function(csv_file = file_name) {
-  loaded_df <- read.csv(file = csv_file, stringsAsFactors = FALSE)
-
-  # Required CSV columns
-  required_columns <- c(
-    "StudentId", "FullName", "Program", "YearLevel",
-    "MidtermGrade", "FinalExamGrade", "AttendanceRate",
-    "FinalAverage", "Remarks", "DateRecorded"
-  )
-
-  # Validate CSV column structure
-  if (!identical(names(loaded_df), required_columns)) {
-    message("Error: Invalid CSV column structure.")
-    return(invisible(in_memory_df))
-  }
-
-  assign("in_memory_df", loaded_df, envir = globalenv())
-  print(sprintf("Data loaded from %s", csv_file))
-  return(in_memory_df)
-}
-
-# Save in-memory df to csv file
-save_to_csv <- function(df = in_memory_df, csv_file = file_name) {
-  write.csv(df, file = csv_file, row.names = FALSE, quote = FALSE)
-  print(sprintf("Data saved to %s", csv_file))
-}
 
 # ================================
 # Main Function
