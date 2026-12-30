@@ -369,12 +369,278 @@ statistical_summary <- function() {
   )
 }
 
-
-
 # ================================
 # Data Visualization
 # ================================
 
+# Themes
+project_theme <- function() {
+  ggplot2::theme_minimal(base_size = 12) +
+    ggplot2::theme(
+      plot.title = ggplot2::element_text(
+        hjust = 0.5,
+        face = "bold",
+        size = 16
+      ),
+      plot.subtitle = ggplot2::element_text(
+        hjust = 0.5,
+        size = 10,
+        color = "gray40"
+      ),
+      plot.caption = ggplot2::element_text(
+        hjust = 0.5,
+        size = 9,
+        color = "gray50"
+      ),
+      axis.title = ggplot2::element_text(face = "bold"),
+      axis.text = ggplot2::element_text(color = "gray25"),
+      legend.position = "bottom",
+      legend.title = ggplot2::element_text(face = "bold"),
+      panel.grid.minor = ggplot2::element_blank(),
+      plot.margin = ggplot2::margin(15, 20, 15, 20)
+    )
+}
+
+# Bar Chart: Passed vs Failed by Program
+visualize_bar_chart <- function(
+    df = in_memory_df,
+    out_file = "passed_vs_failed_by_program.png",
+    save_plot = TRUE
+) {
+  if (is.null(df) || nrow(df) == 0) {
+    print("No records available for visualization.")
+    return(invisible(NULL))
+  }
+  
+  plot_data <- df |>
+    dplyr::mutate(
+      Program = toupper(trimws(as.character(Program))),
+      Remarks = dplyr::case_when(
+        tolower(trimws(as.character(Remarks))) == "passed" ~ "Passed",
+        tolower(trimws(as.character(Remarks))) == "failed" ~ "Failed",
+        TRUE ~ NA_character_
+      )
+    ) |>
+    dplyr::filter(!is.na(Program), nzchar(Program), !is.na(Remarks)) |>
+    dplyr::mutate(
+      Program = factor(Program),
+      Remarks = factor(Remarks, levels = c("Passed", "Failed"))
+    ) |>
+    dplyr::count(Program, Remarks, name = "Count", .drop = FALSE)
+  
+  if (nrow(plot_data) == 0) {
+    print("No valid Program/Remarks records available for visualization.")
+    return(invisible(NULL))
+  }
+  
+  dodge_pos <- ggplot2::position_dodge(width = 0.72)
+  
+  p <- ggplot2::ggplot(
+    plot_data,
+    ggplot2::aes(x = Program, y = Count, fill = Remarks)
+  ) +
+    ggplot2::geom_col(position = dodge_pos, width = 0.65) +
+    ggplot2::geom_text(
+      ggplot2::aes(label = Count),
+      position = dodge_pos,
+      vjust = -0.5,
+      size = 4,
+      fontface = "bold"
+    ) +
+    ggplot2::scale_fill_manual(
+      values = c("Passed" = "#2A9D8F", "Failed" = "#E76F51"),
+      drop = FALSE
+    ) +
+    ggplot2::scale_y_continuous(
+      breaks = function(x) unique(floor(pretty(x))),
+      expand = ggplot2::expansion(mult = c(0, 0.15))
+    ) +
+    ggplot2::labs(
+      title = "Student Performance by Academic Program",
+      subtitle = sprintf(
+        "Distribution of passing and failing students (n = %d)",
+        sum(plot_data$Count)
+      ),
+      x = "Academic Program",
+      y = "Number of Students",
+      fill = "Academic Result"
+    ) +
+    project_theme() +
+    ggplot2::theme(panel.grid.major.x = ggplot2::element_blank())
+  
+  print(p)
+  
+  if (save_plot) {
+    ggplot2::ggsave(
+      filename = out_file,
+      plot = p,
+      width = 9,
+      height = 6,
+      dpi = 300,
+      bg = "white"
+    )
+    print(sprintf("Graph saved to %s", out_file))
+  }
+  invisible(p)
+}
+
+# Scatter Plot: Attendance Rate vs Final Average
+visualize_scatter_plot <- function(
+    df = in_memory_df,
+    out_file = "attendance_vs_final_average.png",
+    save_plot = TRUE,
+    full_scale = TRUE
+) {
+  if (is.null(df) || nrow(df) == 0) {
+    print("No records available for visualization.")
+    return(invisible(NULL))
+  }
+  
+  plot_data <- df |>
+    dplyr::mutate(
+      AttendanceRate = suppressWarnings(as.numeric(AttendanceRate)),
+      FinalAverage = suppressWarnings(as.numeric(FinalAverage)),
+      Remarks = dplyr::case_when(
+        tolower(trimws(as.character(Remarks))) == "passed" ~ "Passed",
+        tolower(trimws(as.character(Remarks))) == "failed" ~ "Failed",
+        TRUE ~ NA_character_
+      ),
+      Remarks = factor(Remarks, levels = c("Passed", "Failed"))
+    ) |>
+    dplyr::filter(!is.na(AttendanceRate), !is.na(FinalAverage))
+  
+  if (nrow(plot_data) == 0) {
+    print("No valid AttendanceRate/FinalAverage records available for visualization.")
+    return(invisible(NULL))
+  }
+  
+  n_obs <- nrow(plot_data)
+  has_trend <- n_obs >= 2 && dplyr::n_distinct(plot_data$AttendanceRate) >= 2
+  has_variance_y <- dplyr::n_distinct(plot_data$FinalAverage) >= 2
+  
+  if (has_trend && has_variance_y) {
+    r_val <- stats::cor(plot_data$AttendanceRate, plot_data$FinalAverage)
+    r2_val <- r_val^2
+    subtitle_text <- sprintf(
+      "Linear regression trend (r = %.2f, R^2 = %.2f, n = %d)",
+      r_val, r2_val, n_obs
+    )
+  } else if (has_trend) {
+    subtitle_text <- sprintf(
+      "Constant FinalAverage across attendance values (n = %d)",
+      n_obs
+    )
+  } else {
+    subtitle_text <- sprintf(
+      "At least 2 distinct AttendanceRate values are needed for a trendline (n = %d)",
+      n_obs
+    )
+  }
+  
+  caption_text <- if (n_obs >= 3 && has_trend) {
+    "Each point represents one student. The line represents the linear regression trend.\nShaded band shows the 95% confidence interval. Dashed line marks the 75.00 passing threshold."
+  } else if (has_trend) {
+    "Each point represents one student. The line represents the linear regression trend.\nDashed line marks the 75.00 passing threshold."
+  } else {
+    "Each point represents one student. Dashed line marks the 75.00 passing threshold."
+  }
+  
+  p <- ggplot2::ggplot(
+    plot_data,
+    ggplot2::aes(x = AttendanceRate, y = FinalAverage)
+  ) +
+    ggplot2::geom_hline(
+      yintercept = 75,
+      linetype = "dashed",
+      color = "gray45",
+      linewidth = 0.6
+    ) +
+    ggplot2::geom_point(
+      ggplot2::aes(color = Remarks),
+      size = 3.5,
+      alpha = 0.85
+    ) +
+    ggplot2::scale_color_manual(
+      values = c("Passed" = "#2A9D8F", "Failed" = "#E76F51"),
+      na.value = "gray50",
+      drop = FALSE
+    ) +
+    ggplot2::labs(
+      title = "Attendance and Academic Performance",
+      subtitle = subtitle_text,
+      x = "Attendance Rate (%)",
+      y = "Final Average",
+      color = "Academic Result",
+      caption = caption_text
+    ) +
+    project_theme()
+  
+  if (has_trend) {
+    p <- p + ggplot2::geom_smooth(
+      method = "lm",
+      formula = y ~ x,
+      se = (n_obs >= 3),
+      color = "#264653",
+      linewidth = 1.1
+    )
+  }
+  
+  if (full_scale) {
+    p <- p +
+      ggplot2::scale_x_continuous(
+        breaks = seq(0, 100, 20),
+        labels = function(x) paste0(x, "%")
+      ) +
+      ggplot2::scale_y_continuous(breaks = seq(0, 100, 20)) +
+      ggplot2::coord_cartesian(xlim = c(0, 100), ylim = c(0, 100))
+  } else {
+    p <- p +
+      ggplot2::scale_x_continuous(labels = function(x) paste0(x, "%"))
+  }
+  
+  print(p)
+  
+  if (save_plot) {
+    ggplot2::ggsave(
+      filename = out_file,
+      plot = p,
+      width = 9,
+      height = 6,
+      dpi = 300,
+      bg = "white"
+    )
+    print(sprintf("Graph saved to %s", out_file))
+  }
+  invisible(p)
+}
+
+data_visualization <- function() {
+  print("Data Visualization")
+  print("1 - Bar Chart of Passed vs Failed Remarks")
+  print("2 - Scatter Plot of AttendanceRate vs FinalAverage")
+  print("3 - Both")
+  choice <- trimws(readline(prompt = "Select option [1/2/3]: "))
+  
+  if (!(choice %in% c("1", "2", "3"))) {
+    print("Invalid option.")
+    return(invisible(NULL))
+  }
+  
+  if (is.null(in_memory_df) || nrow(in_memory_df) == 0) {
+    print("No records available for visualization.")
+    return(invisible(NULL))
+  }
+  
+  switch(
+    choice,
+    "1" = visualize_bar_chart(),
+    "2" = visualize_scatter_plot(),
+    "3" = {
+      visualize_bar_chart()
+      visualize_scatter_plot()
+    }
+  )
+}
 
 # ================================
 # Main Function
