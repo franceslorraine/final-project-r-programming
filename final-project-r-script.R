@@ -387,11 +387,13 @@ add_record <- function() {
   while(nchar(trimws(full_name)) == 0) {
     full_name <- readline(prompt = "Full name: ")
   }
+  full_name <- trimws(full_name)
   
   program <- ""
   while(nchar(trimws(program)) == 0) {
     program <- readline(prompt = "Program: ")
   }
+  program <- toupper(trimws(program))
   
   year_level <- NA
   while(is.na(year_level) || year_level < 1 || year_level > 4) {
