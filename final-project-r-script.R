@@ -459,18 +459,52 @@ view_records <- function() {
 
 # Search or Filter Records
 search_records <- function() {
+  
   print("Filter or Search by Program or Remarks.")
-  program <- readline(prompt = "Program (optional): ")
-  remarks <- readline(prompt = "Remarks (optional): ")
+  
+  # Get and normalize user input
+  program <- toupper(
+    trimws(readline(prompt = "Program (optional): "))
+  )
+  
+  remarks <- toupper(
+    trimws(readline(prompt = "Remarks (optional): "))
+  )
   
   student_df <- in_memory_df
   
+  # Build filter conditions
   conditions <- list()
-  if(nzchar(program)) conditions$Program <- rlang::expr(Program == !!program) # !! to inject user input
-  if(nzchar(remarks)) conditions$Remarks <- rlang::expr(Remarks == !!remarks)
   
-  filtered_student_df <- student_df |> filter(!!!unname(conditions)) # Spread the list of conditions to individual args and unname it
-  View(filtered_student_df)
+  if (nzchar(program)) {
+    conditions$Program <- rlang::expr(
+      toupper(trimws(Program)) == !!program
+    )
+  }
+  
+  if (nzchar(remarks)) {
+    conditions$Remarks <- rlang::expr(
+      toupper(trimws(Remarks)) == !!remarks
+    )
+  }
+  
+  # Apply filters
+  filtered_student_df <- student_df |>
+    dplyr::filter(!!!unname(conditions))
+  
+  # Display results
+  if (nrow(filtered_student_df) == 0) {
+    print("No matching student records found.")
+  } else {
+    print(sprintf(
+      "%d matching student record(s) found.",
+      nrow(filtered_student_df)
+    ))
+    
+    View(filtered_student_df)
+  }
+  
+  invisible(filtered_student_df)
 }
 
 # Update student grades
