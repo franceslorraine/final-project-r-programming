@@ -147,7 +147,7 @@ show_menu <- function() {
 # ID Counter for Persistent ID Generator
 # Uses existing records for persistence
 
-current_year <- as.integer(format(Sys.Date(), "%Y"))
+current_year <- 2026L
 last_generated_id <- 0
 
 initialize_id_counter <- function() {
@@ -693,21 +693,24 @@ add_record <- function() {
 # View All Student Records
 view_records <- function() {
   
-  if (is.null(in_memory_df) || nrow(in_memory_df) == 0) {
-    cat("\nNo student records available to display.\n")
-    cat("Please add or load student records first.\n\n")
-    readline(prompt = "Press [Enter] to return to the main menu...")
-    return(invisible(NULL))
-  }
-  
   cat("\n==============================================\n")
   cat("              STUDENT RECORDS\n")
   cat("==============================================\n")
   
-  cat(sprintf(
-    "Displaying all %d student record(s)...\n\n",
-    nrow(in_memory_df)
-  ))
+  if (is.null(in_memory_df)) {
+    cat("No dataset available.\n\n")
+    return(invisible(NULL))
+  }
+  
+  if (nrow(in_memory_df) == 0) {
+    cat("The student data frame is currently empty.\n")
+    cat("Displaying the initialized data structure...\n\n")
+  } else {
+    cat(sprintf(
+      "Displaying all %d student record(s)...\n\n",
+      nrow(in_memory_df)
+    ))
+  }
   
   View(in_memory_df)
   
