@@ -546,15 +546,21 @@ add_record <- function() {
   
   program <- ""
   
-  while (nchar(trimws(program)) == 0) {
-    program <- readline(prompt = "Program: ")
+  repeat {
+    program <- trimws(readline(prompt = "Program: "))
     
-    if (nchar(trimws(program)) == 0) {
+    if (program == "") {
       cat("Invalid input. Program cannot be empty.\n")
+      
+    } else if (!grepl("^[A-Za-z][A-Za-z .&()'-]*$", program)) {
+      cat("Invalid input. Program must contain letters and valid characters only.\n")
+      
+    } else {
+      break
     }
   }
   
-  program <- toupper(trimws(program))
+  program <- toupper(program)
   
   year_level <- NA_integer_
   
