@@ -4,7 +4,7 @@
 
 # Global variables
 action <- "I"
-file_name <- "student_records.csv"
+file_name <- "new_test.csv"
 in_memory_df <- NULL
 
 # Initialize data
@@ -38,6 +38,8 @@ initialize <- function() {
     Remarks = character(),
     DateRecorded = as.Date(character())
   )
+  # Assign empty student_df to in_memory_df
+  assign("in_memory_df", student_df, envir = globalenv())
   
   # Create CSV file if it does not exist
   if (!file.exists(file_name)) {
@@ -49,6 +51,8 @@ initialize <- function() {
     persistent_df <- load_from_csv()
     assign("in_memory_df", persistent_df, envir = globalenv())
   }
+  
+  initialize_id_counter()
 }
 
 # Optional seeder (for faster demo)
@@ -113,39 +117,40 @@ show_menu <- function() {
   print("Q - Quit")
 }
 
+# Id Counter for Persistent Id Generator
+# Uses existing records for persistence
+current_year <- as.integer(format(Sys.Date(), "%Y"))
+last_generated_id <- 0
+
+initialize_id_counter <- function() {
+  
+  if (nrow(in_memory_df) > 0) {
+    
+    existing_ids <- as.character(in_memory_df$StudentId)
+    
+    current_year_ids <- existing_ids[
+      startsWith(existing_ids, as.character(current_year))
+    ]
+    
+    if (length(current_year_ids) > 0) {
+      
+      suffixes <- as.integer(
+        substring(current_year_ids, 5)
+      )
+      
+      last_generated_id <<- max(suffixes, na.rm = TRUE)
+    }
+  }
+}
+
 # Unique ID generator
 generate_uuid <- function() {
   
-  existing <- in_memory_df
-  current_year <- format(Sys.Date(), "%Y")
+  last_generated_id <<- last_generated_id + 1
   
-  # Get existing Student IDs as character values
-  existing_ids <- as.character(existing$StudentId)
-  
-  # Filter IDs generated within the current year
-  current_year_ids <- existing_ids[
-    startsWith(existing_ids, current_year)
-  ]
-  
-  # Generate the next sequential number
-  if (length(current_year_ids) == 0) {
-    
-    next_num <- 1
-    
-  } else {
-    
-    suffixes <- as.integer(
-      substring(current_year_ids, 5)
-    )
-    
-    next_num <- max(suffixes, na.rm = TRUE) + 1
-    
-  }
-  
-  # Combine year and sequential number
-  return(as.integer(
-    paste0(current_year, sprintf("%03d", next_num))
-  ))
+  as.integer(
+    paste0(current_year, sprintf("%03d", last_generated_id))
+  )
 }
 
 # ================================
@@ -387,16 +392,24 @@ add_record <- function() {
   while(nchar(trimws(full_name)) == 0) {
     full_name <- readline(prompt = "Full name: ")
   }
+  full_name <- trimws(full_name)
   
   program <- ""
   while(nchar(trimws(program)) == 0) {
     program <- readline(prompt = "Program: ")
   }
+  program <- toupper(trimws(program))
   
   year_level <- NA
   while(is.na(year_level) || year_level < 1 || year_level > 4) {
-    year_level <- suppressWarnings(as.integer(readline(prompt = "Year Level (1 - 4): ")))
-    if (is.na(year_level) || year_level < 1 || year_level > 4) print("Invalid. Enter a whole number between 1 and 4.")
+    input <- suppressWarnings(
+      as.numeric(readline(prompt = "Year Level (1 - 4): "))
+    )
+    if (is.na(input) || input %% 1 != 0 || input < 1 || input > 4) {
+      print("Invalid. Enter a whole number between 1 and 4.")
+      next
+    }
+    year_level <- as.integer(input)
   }
   
   midterm_grade <- NA
@@ -996,7 +1009,7 @@ initialize()
 is_seed_data <- readline(prompt = "Do you want to seed the data frame [Y/N]? ")
 if (is_seed_data == "Y") seed_student_df()
 
-while(action != "Q") {
+while(TRUE) {
   show_menu()
   action <- readline(prompt = "Enter your action: ")
   
@@ -1024,7 +1037,7 @@ while(action != "Q") {
       break
     } else {
       print("Exit cancelled. Returning to the main menu.")
-      action <- ""
+      next
     }
   }
   
