@@ -107,20 +107,31 @@ seed_student_df <- function() {
 # Helper/Util Functions
 # ================================
 
+# ================================
 # Menu
+# ================================
+
 show_menu <- function() {
-  print("Student Performance & Academic Analytics System")
-  print("Available Actions")
-  print("1 - Add Record")
-  print("2 - View All Records")
-  print("3 - Filter or Search a Record")
-  print("4 - Update Grades")
-  print("5 - Delete Record")
-  print("6 - Save to CSV")
-  print("7 - Load from CSV (Automatic upon startup)")
-  print("8 - Statistical Summary")
-  print("9 - Data Visualization")
-  print("Q - Quit")
+  
+  cat("\n")
+  cat("==============================================\n")
+  cat("  STUDENT PERFORMANCE & ACADEMIC ANALYTICS\n")
+  cat("==============================================")
+  
+  cat("\n")
+  cat("                 MAIN MENU\n")
+  cat("----------------------------------------------\n")
+  cat("  [1] Add Student Record\n")
+  cat("  [2] View All Records\n")
+  cat("  [3] Search / Filter Records\n")
+  cat("  [4] Update Student Grades\n")
+  cat("  [5] Delete Student Record\n")
+  cat("  [6] Save Records to CSV\n")
+  cat("  [7] Load Records from CSV\n")
+  cat("  [8] Statistical Summary\n")
+  cat("  [9] Data Visualization\n")
+  cat("  [Q] Quit Program\n")
+  cat("----------------------------------------------")
 }
 
 # ID Counter for Persistent ID Generator
@@ -1065,32 +1076,34 @@ if (is_seed_data == "Y") seed_student_df()
 
 while(TRUE) {
   show_menu()
-  action <- readline(prompt = "Enter your action: ")
+  action <- toupper(
+    trimws(readline(prompt = "Select an option: "))
+  )
   
   if (action == "Q") {
    
-    print("Reminder: Any unsaved changes will be lost.")
-    print("Please save your changes using action 6 (Save to CSV) before exiting.")
+    print("You may have unsaved changes.")
+    print("To keep your latest changes, save your records using option 6 before exiting.")
     
     confirmation <- ""
     
     while (!(confirmation %in% c("Y", "N"))) {
       confirmation <- toupper(
         trimws(
-          readline(prompt = "Are you sure you want to exit? [Y/N]: ")
+          readline(prompt = "Are you sure you want to exit the program? [Y/N]: ")
         )
       )
       
       if (!(confirmation %in% c("Y", "N"))) {
-        print("Invalid input. Please enter Y or N.")
+        print("Invalid response. Please enter Y for Yes or N for No.")
       }
     }
     
     if (confirmation == "Y") {
-      print("Exiting Student Performance & Academic Analytics System...")
+      print("Exiting... Thank you for using the Student Performance & Academic Analytics System!")
       break
     } else {
-      print("Exit cancelled. Returning to the main menu.")
+      print("Exit cancelled. Returning to the main menu...")
       next
     }
   }
@@ -1106,7 +1119,7 @@ while(TRUE) {
     "7" = load_from_csv(),
     "8" = statistical_summary(),
     "9" = data_visualization(),
-    print(sprintf("Invalid action: %s", action))
+    print(sprintf("Invalid action: %s. Please choose an option from the menu.", action))
   )
 }
 
