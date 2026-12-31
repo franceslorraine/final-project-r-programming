@@ -1117,7 +1117,7 @@ print_summary_table <- function(summary_df, include_program = FALSE) {
   
   # Replace missing values with N/A
   display_df[] <- lapply(display_df, function(x) {
-    x[is.na(x) | x == "NA"] <- "N/A"
+    x[is.na(x) | trimws(x) == "NA"] <- "N/A"
     x
   })
   
