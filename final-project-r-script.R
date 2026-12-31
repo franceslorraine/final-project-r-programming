@@ -208,7 +208,7 @@ get_existing_student_id <- function() {
       input_id == "" ||
       !grepl("^[0-9]+$", input_id)
     ) {
-      print("Invalid input. Enter a valid numeric Student ID.")
+      cat("Invalid input. Enter a valid numeric Student ID.\n")
       next
     }
     
@@ -219,7 +219,7 @@ get_existing_student_id <- function() {
       numeric_id <= 0 ||
       numeric_id > .Machine$integer.max
     ) {
-      print("Invalid Student ID. Enter a positive integer.")
+      cat("Invalid Student ID. Enter a positive integer.\n")
       next
     }
     
@@ -227,9 +227,7 @@ get_existing_student_id <- function() {
     
     # Record validation
     if (!(student_id %in% in_memory_df$StudentId)) {
-      print(
-        sprintf("Student ID %s does not exist.", student_id)
-      )
+      cat(sprintf("Student ID %s does not exist.\n", student_id))
       next
     }
     
@@ -242,19 +240,22 @@ get_existing_student_id <- function() {
 # ================================
 
 # Load and read csv file
-load_from_csv <- function(csv_file = file_name) {
+load_from_csv <- function(csv_file = NULL) {
   
   cat("\n==============================================\n")
   cat("             LOAD RECORDS FROM CSV\n")
   cat("==============================================\n")
   cat("Please select the CSV file you want to load.\n\n")
   
-  csv_file <- tryCatch(
-    file.choose(),
-    error = function(e) ""
-  )
+  # Select CSV file if no filename is provided
+  if (is.null(csv_file)) {
+    csv_file <- tryCatch(
+      file.choose(),
+      error = function(e) ""
+    )
+  }
   
-  if (!nzchar(csv_file)) {
+  if (length(csv_file) != 1 || is.na(csv_file) || !nzchar(csv_file)) {
     cat("\nFile selection cancelled.\n\n")
     return(invisible(NULL))
   }
@@ -264,11 +265,30 @@ load_from_csv <- function(csv_file = file_name) {
     return(invisible(NULL))
   }
   
-  # Read CSV file
-  loaded_df <- read.csv(
-    file = csv_file,
-    stringsAsFactors = FALSE
+  # Read CSV file with error handling
+  loaded_df <- tryCatch(
+    {
+      read.csv(
+        file = csv_file,
+        stringsAsFactors = FALSE
+      )
+    },
+    error = function(e) {
+      cat("\n==============================================\n")
+      cat("             CSV LOADING FAILED\n")
+      cat("==============================================\n")
+      cat("Unable to read the selected CSV file.\n")
+      cat(sprintf("Error Details: %s\n", conditionMessage(e)))
+      cat("----------------------------------------------\n\n")
+      
+      return(NULL)
+    }
   )
+  
+  if (is.null(loaded_df)) {
+    readline(prompt = "Press [Enter] to return to the main menu...")
+    return(invisible(NULL))
+  }
   
   # Required CSV columns
   required_columns <- c(
@@ -438,32 +458,63 @@ load_from_csv <- function(csv_file = file_name) {
 }
 
 # Save In-Memory Data Frame to CSV File
-save_to_csv <- function(df = in_memory_df, csv_file = file_name) {
+save_to_csv <- function(df = in_memory_df, csv_file = NULL) {
   
-  if (is.null(df) || nrow(df) == 0) {
-    cat("\nNo student records available to save.\n\n")
+  if (is.null(df)) {
+    cat("\nNo dataset available to save.\n\n")
     return(invisible(NULL))
   }
   
-  write.csv(
-    df,
-    file = csv_file,
-    row.names = FALSE,
-    quote = TRUE
-  )
-  
   cat("\n==============================================\n")
-  cat("          DATA SAVED SUCCESSFULLY\n")
+  cat("             SAVE RECORDS TO CSV\n")
   cat("==============================================\n")
   
-  cat(sprintf("Records Saved : %d\n", nrow(df)))
-  cat(sprintf("File Location : %s\n", normalizePath(
-    csv_file,
-    winslash = "/",
-    mustWork = FALSE
-  )))
+  # Ask user to choose a filename and save location
+  if (is.null(csv_file)) {
+    cat("Please choose where to save your CSV file.\n")
+    
+    csv_file <- tryCatch(
+      file.choose(new = TRUE),
+      error = function(e) ""
+    )
+  }
   
-  cat("----------------------------------------------\n\n")
+  # Check if file selection was cancelled
+  if (length(csv_file) != 1 || is.na(csv_file) || !nzchar(csv_file)) {
+    cat("\nFile saving cancelled.\n\n")
+    return(invisible(NULL))
+  }
+  
+  # Automatically add .csv extension if missing
+  if (!grepl("\\.csv$", csv_file, ignore.case = TRUE)) {
+    csv_file <- paste0(csv_file, ".csv")
+  }
+  
+  # Save data frame
+  tryCatch(
+    {
+      write.csv(
+        df,
+        file = csv_file,
+        row.names = FALSE,
+        quote = TRUE
+      )
+      
+      cat("\n==============================================\n")
+      cat("          DATA SAVED SUCCESSFULLY\n")
+      cat("==============================================\n")
+      cat(sprintf("Records Saved : %d\n", nrow(df)))
+      cat(sprintf(
+        "File Location : %s\n",
+        normalizePath(csv_file, winslash = "/", mustWork = FALSE)
+      ))
+      cat("----------------------------------------------\n\n")
+    },
+    error = function(e) {
+      cat("\nUnable to save the CSV file.\n")
+      cat(sprintf("Error Details: %s\n\n", conditionMessage(e)))
+    }
+  )
   
   readline(prompt = "Press [Enter] to return to the main menu...")
   
@@ -547,7 +598,7 @@ add_record <- function() {
     
     midterm_grade <- input
   }
-
+  
   final_exam_grade <- NA_real_
   
   while (is.na(final_exam_grade)) {
@@ -615,7 +666,7 @@ add_record <- function() {
   )
   
   assign("in_memory_df", rbind(in_memory_df, new_student), envir = globalenv())
- 
+  
   # Display success message
   cat("\n----------------------------------------------\n")
   cat("[SUCCESS] Student record added successfully!\n")
@@ -1293,7 +1344,7 @@ visualize_bar_chart <- function(
     save_plot = TRUE
 ) {
   if (is.null(df) || nrow(df) == 0) {
-    print("No records available for visualization.")
+    cat("No records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -1314,7 +1365,7 @@ visualize_bar_chart <- function(
     dplyr::count(Program, Remarks, name = "Count", .drop = FALSE)
   
   if (nrow(plot_data) == 0) {
-    print("No valid Program/Remarks records available for visualization.")
+    cat("No valid Program/Remarks records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -1364,7 +1415,7 @@ visualize_bar_chart <- function(
       dpi = 300,
       bg = "white"
     )
-    print(sprintf("Graph saved to %s", out_file))
+    cat(sprintf("Graph saved to %s\n", out_file))
   }
   invisible(p)
 }
@@ -1377,7 +1428,7 @@ visualize_scatter_plot <- function(
     full_scale = TRUE
 ) {
   if (is.null(df) || nrow(df) == 0) {
-    print("No records available for visualization.")
+    cat("No records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -1395,7 +1446,7 @@ visualize_scatter_plot <- function(
     dplyr::filter(!is.na(AttendanceRate), !is.na(FinalAverage))
   
   if (nrow(plot_data) == 0) {
-    print("No valid AttendanceRate/FinalAverage records available for visualization.")
+    cat("No valid AttendanceRate/FinalAverage records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -1494,7 +1545,7 @@ visualize_scatter_plot <- function(
       dpi = 300,
       bg = "white"
     )
-    print(sprintf("Graph saved to %s", out_file))
+    cat(sprintf("Graph saved to %s\n", out_file))
   }
   invisible(p)
 }
@@ -1575,9 +1626,9 @@ while(TRUE) {
   )
   
   if (action == "Q") {
-   
-    print("You may have unsaved changes.")
-    print("To keep your latest changes, save your records using option 6 before exiting.")
+    
+    cat("You may have unsaved changes.\n")
+    cat("To keep your latest changes, save your records using option 6 before exiting.\n")
     
     confirmation <- ""
     
@@ -1589,15 +1640,15 @@ while(TRUE) {
       )
       
       if (!(confirmation %in% c("Y", "N"))) {
-        print("Invalid response. Please enter Y for Yes or N for No.")
+        cat("Invalid response. Please enter Y for Yes or N for No.\n")
       }
     }
     
     if (confirmation == "Y") {
-      print("Exiting... Thank you for using the Student Performance & Academic Analytics System!")
+      cat("Exiting... Thank you for using the Student Performance & Academic Analytics System!\n")
       break
     } else {
-      print("Exit cancelled. Returning to the main menu...")
+      cat("Exit cancelled. Returning to the main menu...\n")
       next
     }
   }
@@ -1613,7 +1664,5 @@ while(TRUE) {
     "7" = load_from_csv(),
     "8" = statistical_summary(),
     "9" = data_visualization(),
-    print(sprintf("Invalid action: %s. Please choose an option from the menu.", action))
-  )
+    cat(sprintf("Invalid action: %s. Please choose an option from the menu.\n", action))  )
 }
-
