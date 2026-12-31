@@ -4,10 +4,14 @@
 
 # Global variables
 action <- "I"
-file_name <- "new_test.csv"
+file_name <- paste0(
+  "student_performance_records_",
+  format(Sys.Date(), "%Y-%m-%d"),
+  ".csv"
+)
 in_memory_df <- NULL
 
-# Initialize data
+# Initialize Data
 initialize <- function() {
   
   # Install missing packages
@@ -25,7 +29,7 @@ initialize <- function() {
   library(dplyr)
   library(ggplot2)
   
-  # Data model specifications (column names)
+  # Initialize empty data frame with 10 required columns
   student_df <- data.frame(
     StudentId = integer(),
     FullName = character(),
@@ -38,21 +42,31 @@ initialize <- function() {
     Remarks = character(),
     DateRecorded = as.Date(character())
   )
-  # Assign empty student_df to in_memory_df
+  
+  # Assign empty data frame to global environment
   assign("in_memory_df", student_df, envir = globalenv())
   
-  # Create CSV file if it does not exist
+  # Create an empty CSV file if it does not exist
   if (!file.exists(file_name)) {
-    write.csv(student_df, file_name, row.names = FALSE)
+    write.csv(
+      student_df,
+      file = file_name,
+      row.names = FALSE,
+      quote = TRUE
+    )
   }
   
-  # Load existing records from CSV
-  if (NROW(in_memory_df) == 0) {
-    persistent_df <- load_from_csv()
-    assign("in_memory_df", persistent_df, envir = globalenv())
-  }
-  
+  # Initialize ID counter
   initialize_id_counter()
+  
+  cat("\n==============================================\n")
+  cat("       SYSTEM INITIALIZED SUCCESSFULLY\n")
+  cat("==============================================\n")
+  cat("Dataset initialized with 0 student records.\n")
+  cat("Number of attributes: 10\n")
+  cat("----------------------------------------------\n\n")
+  
+  invisible(in_memory_df)
 }
 
 # Optional seeder (for faster demo)
@@ -82,10 +96,10 @@ seed_student_df <- function() {
     MidtermGrade = c(88.5, 79.0, 91.0, 72.5, 84.0, 94.0, 76.5, 85.0, 68.0, 89.5),
     FinalExamGrade = c(90.5, 76.0, 93.0, 70.5, 86.0, 96.0, 73.5, 83.0, 66.0, 91.5),
     AttendanceRate = c(96.0, 85.0, 98.0, 78.0, 92.0, 99.0, 81.0, 90.0, 72.0, 95.0),
-    FinalAverage = c(89.5, 77.5, 92.0, 71.5, 85.0, 95.0, 75.0, 84.0, 67.0, 90.5),
+    FinalAverage = c(89.7, 77.2, 92.2, 71.3, 85.2, 95.2, 74.7, 83.8, 66.8, 90.7),
     Remarks = c(
       "Passed", "Passed", "Passed", "Failed", "Passed",
-      "Passed", "Passed", "Passed", "Failed", "Passed"
+      "Passed", "Failed", "Passed", "Failed", "Passed"
     ),
     DateRecorded = as.Date(c(
       "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18",
@@ -95,54 +109,78 @@ seed_student_df <- function() {
   )
   
   assign("in_memory_df", seeded_rows, envir = globalenv())
+  # Synchronize ID counter with seeded records
+  initialize_id_counter()
 }
 
 # ================================
 # Helper/Util Functions
 # ================================
 
+# ================================
 # Menu
+# ================================
+
 show_menu <- function() {
-  print("Student Performance & Academic Analytics System")
-  print("Available Actions")
-  print("1 - Add Record")
-  print("2 - View All Records")
-  print("3 - Filter or Search a Record")
-  print("4 - Update Grades")
-  print("5 - Delete Record")
-  print("6 - Save to CSV")
-  print("7 - Load from CSV (Automatic upon startup)")
-  print("8 - Statistical Summary")
-  print("9 - Data Visualization")
-  print("Q - Quit")
+  
+  cat("\n")
+  cat("==============================================\n")
+  cat("  STUDENT PERFORMANCE & ACADEMIC ANALYTICS\n")
+  cat("==============================================")
+  
+  cat("\n")
+  cat("                 MAIN MENU\n")
+  cat("----------------------------------------------\n")
+  cat("  [1] Add Student Record\n")
+  cat("  [2] View All Records\n")
+  cat("  [3] Search / Filter Records\n")
+  cat("  [4] Update Student Grades\n")
+  cat("  [5] Delete Student Record\n")
+  cat("  [6] Save Records to CSV\n")
+  cat("  [7] Load Records from CSV\n")
+  cat("  [8] Statistical Summary\n")
+  cat("  [9] Data Visualization\n")
+  cat("  [Q] Quit Program\n")
+  cat("----------------------------------------------")
 }
 
-# Id Counter for Persistent Id Generator
+# ID Counter for Persistent ID Generator
 # Uses existing records for persistence
-current_year <- as.integer(format(Sys.Date(), "%Y"))
+
+current_year <- 2026L
 last_generated_id <- 0
 
 initialize_id_counter <- function() {
+  
+  # Reset counter before checking existing records
+  last_generated_id <<- 0
   
   if (nrow(in_memory_df) > 0) {
     
     existing_ids <- as.character(in_memory_df$StudentId)
     
+    # Get IDs generated for the current year
     current_year_ids <- existing_ids[
       startsWith(existing_ids, as.character(current_year))
     ]
     
     if (length(current_year_ids) > 0) {
       
-      suffixes <- as.integer(
-        substring(current_year_ids, 5)
+      # Extract the numeric suffix after the year
+      suffixes <- suppressWarnings(
+        as.integer(substring(current_year_ids, 5))
       )
       
-      last_generated_id <<- max(suffixes, na.rm = TRUE)
+      suffixes <- suffixes[!is.na(suffixes)]
+      
+      if (length(suffixes) > 0) {
+        last_generated_id <<- max(suffixes)
+      }
     }
   }
+  
+  invisible(last_generated_id)
 }
-
 # Unique ID generator
 generate_uuid <- function() {
   
@@ -170,7 +208,7 @@ get_existing_student_id <- function() {
       input_id == "" ||
       !grepl("^[0-9]+$", input_id)
     ) {
-      print("Invalid input. Enter a valid numeric Student ID.")
+      cat("Invalid input. Enter a valid numeric Student ID.\n")
       next
     }
     
@@ -181,7 +219,7 @@ get_existing_student_id <- function() {
       numeric_id <= 0 ||
       numeric_id > .Machine$integer.max
     ) {
-      print("Invalid Student ID. Enter a positive integer.")
+      cat("Invalid Student ID. Enter a positive integer.\n")
       next
     }
     
@@ -189,9 +227,7 @@ get_existing_student_id <- function() {
     
     # Record validation
     if (!(student_id %in% in_memory_df$StudentId)) {
-      print(
-        sprintf("Student ID %s does not exist.", student_id)
-      )
+      cat(sprintf("Student ID %s does not exist.\n", student_id))
       next
     }
     
@@ -204,13 +240,55 @@ get_existing_student_id <- function() {
 # ================================
 
 # Load and read csv file
-load_from_csv <- function(csv_file = file_name) {
+load_from_csv <- function(csv_file = NULL) {
   
-  # Read CSV file
-  loaded_df <- read.csv(
-    file = csv_file,
-    stringsAsFactors = FALSE
+  cat("\n==============================================\n")
+  cat("             LOAD RECORDS FROM CSV\n")
+  cat("==============================================\n")
+  cat("Please select the CSV file you want to load.\n\n")
+  
+  # Select CSV file if no filename is provided
+  if (is.null(csv_file)) {
+    csv_file <- tryCatch(
+      file.choose(),
+      error = function(e) ""
+    )
+  }
+  
+  if (length(csv_file) != 1 || is.na(csv_file) || !nzchar(csv_file)) {
+    cat("\nFile selection cancelled.\n\n")
+    return(invisible(NULL))
+  }
+  
+  if (!file.exists(csv_file)) {
+    cat("\nSelected file does not exist.\n\n")
+    return(invisible(NULL))
+  }
+  
+  # Read CSV file with error handling
+  loaded_df <- tryCatch(
+    {
+      read.csv(
+        file = csv_file,
+        stringsAsFactors = FALSE
+      )
+    },
+    error = function(e) {
+      cat("\n==============================================\n")
+      cat("             CSV LOADING FAILED\n")
+      cat("==============================================\n")
+      cat("Unable to read the selected CSV file.\n")
+      cat(sprintf("Error Details: %s\n", conditionMessage(e)))
+      cat("----------------------------------------------\n\n")
+      
+      return(NULL)
+    }
   )
+  
+  if (is.null(loaded_df)) {
+    readline(prompt = "Press [Enter] to return to the main menu...")
+    return(invisible(NULL))
+  }
   
   # Required CSV columns
   required_columns <- c(
@@ -361,22 +439,86 @@ load_from_csv <- function(csv_file = file_name) {
   # Assign validated records to in-memory data frame
   assign("in_memory_df", loaded_df, envir = globalenv())
   
-  print(sprintf("Data loaded from %s", csv_file))
+  # Synchronize ID counter with loaded records
+  initialize_id_counter()
+  
+  cat("\n==============================================\n")
+  cat("          DATA LOADED SUCCESSFULLY\n")
+  cat("==============================================\n")
+  cat(sprintf("File Loaded    : %s\n", basename(csv_file)))
+  cat(sprintf("Records Loaded : %d\n", nrow(loaded_df)))
+  cat("----------------------------------------------\n")
+  cat("The selected CSV data is now available in memory.\n")
+  cat("Your previous in-memory records have been replaced.\n")
+  cat("----------------------------------------------\n\n")
+  
+  readline(prompt = "Press [Enter] to return to the main menu...")
   
   return(in_memory_df)
 }
 
-# Save in-memory df to csv file
-save_to_csv <- function(df = in_memory_df, csv_file = file_name) {
+# Save In-Memory Data Frame to CSV File
+save_to_csv <- function(df = in_memory_df, csv_file = NULL) {
   
-  write.csv(
-    df,
-    file = csv_file,
-    row.names = FALSE,
-    quote = TRUE
+  if (is.null(df)) {
+    cat("\nNo dataset available to save.\n\n")
+    return(invisible(NULL))
+  }
+  
+  cat("\n==============================================\n")
+  cat("             SAVE RECORDS TO CSV\n")
+  cat("==============================================\n")
+  
+  # Ask user to choose a filename and save location
+  if (is.null(csv_file)) {
+    cat("Please choose where to save your CSV file.\n")
+    
+    csv_file <- tryCatch(
+      file.choose(new = TRUE),
+      error = function(e) ""
+    )
+  }
+  
+  # Check if file selection was cancelled
+  if (length(csv_file) != 1 || is.na(csv_file) || !nzchar(csv_file)) {
+    cat("\nFile saving cancelled.\n\n")
+    return(invisible(NULL))
+  }
+  
+  # Automatically add .csv extension if missing
+  if (!grepl("\\.csv$", csv_file, ignore.case = TRUE)) {
+    csv_file <- paste0(csv_file, ".csv")
+  }
+  
+  # Save data frame
+  tryCatch(
+    {
+      write.csv(
+        df,
+        file = csv_file,
+        row.names = FALSE,
+        quote = TRUE
+      )
+      
+      cat("\n==============================================\n")
+      cat("          DATA SAVED SUCCESSFULLY\n")
+      cat("==============================================\n")
+      cat(sprintf("Records Saved : %d\n", nrow(df)))
+      cat(sprintf(
+        "File Location : %s\n",
+        normalizePath(csv_file, winslash = "/", mustWork = FALSE)
+      ))
+      cat("----------------------------------------------\n\n")
+    },
+    error = function(e) {
+      cat("\nUnable to save the CSV file.\n")
+      cat(sprintf("Error Details: %s\n\n", conditionMessage(e)))
+    }
   )
   
-  print(sprintf("Data saved to %s", csv_file))
+  readline(prompt = "Press [Enter] to return to the main menu...")
+  
+  invisible(TRUE)
 }
 
 # ================================
@@ -386,52 +528,133 @@ save_to_csv <- function(df = in_memory_df, csv_file = file_name) {
 # Add Record
 add_record <- function() {
   # Get input data with validations
-  print("Please fill out all necessary student data below.")
+  cat("\n==============================================\n")
+  cat("              ADD STUDENT RECORD\n")
+  cat("==============================================\n")
+  cat("Please provide the student's information below.\n\n")
   
   full_name <- ""
-  while(nchar(trimws(full_name)) == 0) {
-    full_name <- readline(prompt = "Full name: ")
+  
+  while (nchar(trimws(full_name)) == 0) {
+    full_name <- readline(prompt = "Full Name: ")
+    
+    if (nchar(trimws(full_name)) == 0) {
+      cat("Invalid input. Full name cannot be empty.\n")
+    }
   }
   full_name <- trimws(full_name)
   
   program <- ""
-  while(nchar(trimws(program)) == 0) {
-    program <- readline(prompt = "Program: ")
-  }
-  program <- toupper(trimws(program))
   
-  year_level <- NA
-  while(is.na(year_level) || year_level < 1 || year_level > 4) {
+  repeat {
+    program <- trimws(readline(prompt = "Program: "))
+    
+    if (program == "") {
+      cat("Invalid input. Program cannot be empty.\n")
+      
+    } else if (!grepl("^[A-Za-z][A-Za-z .&()'-]*$", program)) {
+      cat("Invalid input. Program must contain letters and valid characters only.\n")
+      
+    } else {
+      break
+    }
+  }
+  
+  program <- toupper(program)
+  
+  year_level <- NA_integer_
+  
+  while (is.na(year_level)) {
+    
     input <- suppressWarnings(
-      as.numeric(readline(prompt = "Year Level (1 - 4): "))
+      as.numeric(readline(prompt = "Year Level (1-4): "))
     )
-    if (is.na(input) || input %% 1 != 0 || input < 1 || input > 4) {
-      print("Invalid. Enter a whole number between 1 and 4.")
+    
+    if (
+      length(input) != 1 ||
+      !is.finite(input) ||
+      input %% 1 != 0 ||
+      input < 1 ||
+      input > 4
+    ) {
+      cat("Invalid input. Please enter a whole number between 1 and 4.\n")
       next
     }
+    
     year_level <- as.integer(input)
   }
   
-  midterm_grade <- NA
-  while(is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) {
-    midterm_grade <- suppressWarnings(as.numeric(readline(prompt = "Midterm Grade (0.00 - 100.00): ")))
-    if (is.na(midterm_grade) || midterm_grade < 0 || midterm_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  midterm_grade <- NA_real_
+  
+  while (is.na(midterm_grade)) {
+    
+    input <- suppressWarnings(
+      as.numeric(readline(prompt = "Midterm Grade (0-100): "))
+    )
+    
+    if (
+      length(input) != 1 ||
+      !is.finite(input) ||
+      input < 0 ||
+      input > 100
+    ) {
+      cat("Invalid input. Please enter a grade between 0 and 100.\n")
+      next
+    }
+    
+    midterm_grade <- input
   }
   
-  final_exam_grade <- NA
-  while(is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) {
-    final_exam_grade <- suppressWarnings(as.numeric(readline(prompt = "Final Exam Grade (0.00 - 100.00): ")))
-    if (is.na(final_exam_grade) || final_exam_grade < 0 || final_exam_grade > 100) print("Invalid. Enter a number between 0 and 100.")
+  final_exam_grade <- NA_real_
+  
+  while (is.na(final_exam_grade)) {
+    
+    input <- suppressWarnings(
+      as.numeric(readline(prompt = "Final Exam Grade (0-100): "))
+    )
+    
+    if (
+      length(input) != 1 ||
+      !is.finite(input) ||
+      input < 0 ||
+      input > 100
+    ) {
+      cat("Invalid input. Please enter a grade between 0 and 100.\n")
+      next
+    }
+    
+    final_exam_grade <- input
   }
   
-  attendance_rate <- NA
-  while(is.na(attendance_rate) || attendance_rate < 0 || attendance_rate > 100) {
-    attendance_rate <- suppressWarnings(as.numeric(readline(prompt = "Attendance Rate (0.00 - 100.00): ")))
-    if (is.na(attendance_rate) || attendance_rate < 0 || attendance_rate > 100) print("Invalid. Enter a number between 0 and 100.")
+  attendance_rate <- NA_real_
+  
+  while (is.na(attendance_rate)) {
+    
+    input <- suppressWarnings(
+      as.numeric(readline(prompt = "Attendance Rate (0-100): "))
+    )
+    
+    if (
+      length(input) != 1 ||
+      !is.finite(input) ||
+      input < 0 ||
+      input > 100
+    ) {
+      cat("Invalid input. Please enter a percentage between 0 and 100.\n")
+      next
+    }
+    
+    attendance_rate <- input
   }
   
-  final_average <- (midterm_grade * 0.40) + (final_exam_grade * 0.60)
-  remarks <- if (final_average >= 75.00) "Passed" else "Failed"
+  final_average <- (midterm_grade * 0.40) +
+    (final_exam_grade * 0.60)
+  
+  remarks <- if (final_average >= 75) {
+    "Passed"
+  } else {
+    "Failed"
+  }
   
   # Append to existing CSV
   new_student <- data.frame(
@@ -449,40 +672,169 @@ add_record <- function() {
   )
   
   assign("in_memory_df", rbind(in_memory_df, new_student), envir = globalenv())
-  print(sprintf("Student record %s successfully added.", new_student$StudentId))
+  
+  # Display success message
+  cat("\n----------------------------------------------\n")
+  cat("[SUCCESS] Student record added successfully!\n")
+  cat("----------------------------------------------\n")
+  
+  cat(sprintf("Student ID: %s\n", new_student$StudentId))
+  cat(sprintf("Student Name: %s\n", new_student$FullName))
+  cat(sprintf("Final Average: %.2f\n", new_student$FinalAverage))
+  cat(sprintf("Remarks: %s\n", new_student$Remarks))
+  
+  cat("\nReminder: Save your changes using option 6.\n\n")
+  readline(prompt = "Press [Enter] to return to the main menu...")
+  
+  invisible(new_student)
+  
 }
 
-# View All Records
+# View All Student Records
 view_records <- function() {
-  View(in_memory_df)
-}
-
-# Search or Filter Records
-search_records <- function() {
-  print("Filter or Search by Program or Remarks.")
-  program <- readline(prompt = "Program (optional): ")
-  remarks <- readline(prompt = "Remarks (optional): ")
   
-  student_df <- in_memory_df
+  cat("\n==============================================\n")
+  cat("              STUDENT RECORDS\n")
+  cat("==============================================\n")
   
-  conditions <- list()
-  if(nzchar(program)) conditions$Program <- rlang::expr(Program == !!program) # !! to inject user input
-  if(nzchar(remarks)) conditions$Remarks <- rlang::expr(Remarks == !!remarks)
-  
-  filtered_student_df <- student_df |> filter(!!!unname(conditions)) # Spread the list of conditions to individual args and unname it
-  View(filtered_student_df)
-}
-
-# Update student grades
-update_grades <- function() {
-  
-  if (nrow(in_memory_df) == 0) {
-    print("No student records available for updating.")
+  if (is.null(in_memory_df)) {
+    cat("No dataset available.\n\n")
     return(invisible(NULL))
   }
   
+  if (nrow(in_memory_df) == 0) {
+    cat("The student data frame is currently empty.\n")
+    cat("Displaying the initialized data structure...\n\n")
+  } else {
+    cat(sprintf(
+      "Displaying all %d student record(s)...\n\n",
+      nrow(in_memory_df)
+    ))
+  }
+  
+  View(in_memory_df)
+  
+  readline(prompt = "Press [Enter] to return to the main menu...")
+  
+  invisible(in_memory_df)
+}
+
+# Search or Filter Student Records
+search_records <- function() {
+  
+  if (is.null(in_memory_df) || nrow(in_memory_df) == 0) {
+    cat("\nNo student records available to search.\n")
+    cat("Please add or load student records first.\n\n")
+    return(invisible(NULL))
+  }
+  
+  cat("\n==============================================\n")
+  cat("          SEARCH / FILTER RECORDS\n")
+  cat("==============================================\n")
+  cat("You may filter records using Program or Remarks.\n")
+  cat("Leave a field blank if you do not want to use it.\n\n")
+  
+  # Get and normalize user input
+  program <- toupper(
+    trimws(readline(prompt = "Program: "))
+  )
+  
+  remarks <- ""
+  
+  while (TRUE) {
+    remarks <- toupper(
+      trimws(readline(prompt = "Remarks (Passed/Failed): "))
+    )
+    
+    if (
+      !nzchar(remarks) ||
+      remarks %in% c("PASSED", "FAILED")
+    ) {
+      break
+    }
+    
+    cat("Invalid input. Please enter Passed, Failed, or leave blank.\n")
+  }
+  
+  # Apply filters
+  filtered_student_df <- in_memory_df
+  
+  if (nzchar(program)) {
+    filtered_student_df <- filtered_student_df |>
+      dplyr::filter(
+        toupper(trimws(Program)) == program
+      )
+  }
+  
+  if (nzchar(remarks)) {
+    filtered_student_df <- filtered_student_df |>
+      dplyr::filter(
+        toupper(trimws(Remarks)) == remarks
+      )
+  }
+  
+  # Display results
+  cat("\n----------------------------------------------\n")
+  
+  if (nrow(filtered_student_df) == 0) {
+    cat("No matching student records found.\n")
+  } else {
+    cat(sprintf(
+      "%d matching student record(s) found.\n",
+      nrow(filtered_student_df)
+    ))
+    
+    View(filtered_student_df)
+  }
+  
+  cat("----------------------------------------------\n\n")
+  readline(prompt = "Press [Enter] to return to the main menu...")
+  
+  invisible(filtered_student_df)
+}
+
+# Update Student Grades
+update_grades <- function() {
+  
+  if (is.null(in_memory_df) || nrow(in_memory_df) == 0) {
+    cat("\nNo student records available for updating.\n\n")
+    return(invisible(NULL))
+  }
+  
+  cat("\n==============================================\n")
+  cat("              UPDATE STUDENT GRADES\n")
+  cat("==============================================\n")
+  
   # Validate input and check record existence
   student_id <- get_existing_student_id()
+  
+  # Locate existing student record
+  row_index <- which(in_memory_df$StudentId == student_id)
+  
+  if (length(row_index) == 0) {
+    cat("\nStudent record not found.\n\n")
+    return(invisible(NULL))
+  }
+  
+  existing_record <- in_memory_df[row_index, , drop = FALSE]
+  
+  # Display existing student information
+  cat("\n----------------------------------------------\n")
+  cat("             EXISTING STUDENT RECORD\n")
+  cat("----------------------------------------------\n")
+  
+  cat(sprintf("Student ID       : %s\n", existing_record$StudentId))
+  cat(sprintf("Full Name        : %s\n", existing_record$FullName))
+  cat(sprintf("Program          : %s\n", existing_record$Program))
+  cat(sprintf("Year Level       : %d\n", existing_record$YearLevel))
+  cat(sprintf("Midterm Grade    : %.2f\n", existing_record$MidtermGrade))
+  cat(sprintf("Final Exam Grade : %.2f\n", existing_record$FinalExamGrade))
+  cat(sprintf("Final Average    : %.2f\n", existing_record$FinalAverage))
+  cat(sprintf("Remarks          : %s\n", existing_record$Remarks))
+  
+  cat("----------------------------------------------\n")
+  cat("Enter the new grades below.\n")
+  cat("The existing grades are shown for reference.\n\n")
   
   # Input validation for Midterm Grade
   midterm_grade <- NA_real_
@@ -490,7 +842,10 @@ update_grades <- function() {
   while (is.na(midterm_grade)) {
     
     input <- trimws(
-      readline(prompt = "Enter new Midterm Grade (0-100): ")
+      readline(prompt = sprintf(
+        "New Midterm Grade (Current: %.2f): ",
+        existing_record$MidtermGrade
+      ))
     )
     
     value <- suppressWarnings(as.numeric(input))
@@ -502,7 +857,7 @@ update_grades <- function() {
       value < 0 ||
       value > 100
     ) {
-      print("Invalid grade. Enter a number between 0 and 100.")
+      cat("Invalid grade. Please enter a number between 0 and 100.\n")
     } else {
       midterm_grade <- value
     }
@@ -514,7 +869,10 @@ update_grades <- function() {
   while (is.na(final_exam_grade)) {
     
     input <- trimws(
-      readline(prompt = "Enter new Final Exam Grade (0-100): ")
+      readline(prompt = sprintf(
+        "New Final Exam Grade (Current: %.2f): ",
+        existing_record$FinalExamGrade
+      ))
     )
     
     value <- suppressWarnings(as.numeric(input))
@@ -526,7 +884,7 @@ update_grades <- function() {
       value < 0 ||
       value > 100
     ) {
-      print("Invalid grade. Enter a number between 0 and 100.")
+      cat("Invalid grade. Please enter a number between 0 and 100.\n")
     } else {
       final_exam_grade <- value
     }
@@ -543,37 +901,86 @@ update_grades <- function() {
   }
   
   # Update the existing student record
-  row_index <- which(in_memory_df$StudentId == student_id)
-  
   in_memory_df$MidtermGrade[row_index] <<- midterm_grade
   in_memory_df$FinalExamGrade[row_index] <<- final_exam_grade
   in_memory_df$FinalAverage[row_index] <<- final_average
   in_memory_df$Remarks[row_index] <<- remarks
   
-  print(
-    sprintf("Student %s grades successfully updated.", student_id)
-  )
+  # Display update confirmation
+  cat("\n==============================================\n")
+  cat("       STUDENT GRADES UPDATED SUCCESSFULLY\n")
+  cat("==============================================\n")
   
-  print(
-    sprintf("New Final Average: %.2f | Remarks: %s",
-            final_average, remarks)
-  )
+  cat(sprintf("Student ID       : %s\n", student_id))
+  cat(sprintf(
+    "Midterm Grade    : %.2f -> %.2f\n",
+    existing_record$MidtermGrade,
+    midterm_grade
+  ))
+  cat(sprintf(
+    "Final Exam Grade : %.2f -> %.2f\n",
+    existing_record$FinalExamGrade,
+    final_exam_grade
+  ))
+  cat(sprintf(
+    "Final Average    : %.2f -> %.2f\n",
+    existing_record$FinalAverage,
+    final_average
+  ))
+  cat(sprintf(
+    "Remarks          : %s -> %s\n",
+    existing_record$Remarks,
+    remarks
+  ))
   
-  print("Save changes to CSV using action 6.")
+  cat("----------------------------------------------\n")
+  cat("Reminder: Save your changes using option 6.\n\n")
+  
+  readline(prompt = "Press [Enter] to return to the main menu...")
   
   invisible(in_memory_df[row_index, , drop = FALSE])
 }
 
-# Delete a student record
+# Delete Student Record
 delete_record <- function() {
   
-  if (nrow(in_memory_df) == 0) {
-    print("No student records available for deletion.")
+  if (is.null(in_memory_df) || nrow(in_memory_df) == 0) {
+    cat("\nNo student records available for deletion.\n\n")
     return(invisible(NULL))
   }
   
+  cat("\n==============================================\n")
+  cat("              DELETE STUDENT RECORD\n")
+  cat("==============================================\n")
+  
   # Validate input and check record existence
   student_id <- get_existing_student_id()
+  
+  # Locate existing student record
+  row_index <- which(in_memory_df$StudentId == student_id)
+  
+  if (length(row_index) == 0) {
+    cat("\nStudent record not found.\n\n")
+    return(invisible(NULL))
+  }
+  
+  existing_record <- in_memory_df[row_index, , drop = FALSE]
+  
+  # Display student information before deletion
+  cat("\n----------------------------------------------\n")
+  cat("          STUDENT RECORD TO BE DELETED\n")
+  cat("----------------------------------------------\n")
+  
+  cat(sprintf("Student ID       : %s\n", existing_record$StudentId))
+  cat(sprintf("Full Name        : %s\n", existing_record$FullName))
+  cat(sprintf("Program          : %s\n", existing_record$Program))
+  cat(sprintf("Year Level       : %d\n", existing_record$YearLevel))
+  cat(sprintf("Midterm Grade    : %.2f\n", existing_record$MidtermGrade))
+  cat(sprintf("Final Exam Grade : %.2f\n", existing_record$FinalExamGrade))
+  cat(sprintf("Final Average    : %.2f\n", existing_record$FinalAverage))
+  cat(sprintf("Remarks          : %s\n", existing_record$Remarks))
+  
+  cat("----------------------------------------------\n")
   
   # Ask for deletion confirmation
   confirmation <- ""
@@ -584,41 +991,50 @@ delete_record <- function() {
       trimws(
         readline(
           prompt = sprintf(
-            "Delete record of student %s [Y/N]? ",
-            student_id
+            "Are you sure you want to delete this student record? [Y/N]: "
           )
         )
       )
     )
     
     if (!(confirmation %in% c("Y", "N"))) {
-      print("Invalid input. Enter Y or N.")
+      cat("Invalid input. Please enter Y or N.\n")
     }
   }
   
+  # Cancel deletion
   if (confirmation == "N") {
-    print("Record deletion cancelled.")
+    cat("\nRecord deletion cancelled.\n")
+    readline(prompt = "\nPress [Enter] to return to the main menu...")
     return(invisible(NULL))
   }
   
   # Delete the existing record
-  row_index <- which(in_memory_df$StudentId == student_id)
-  
   assign(
     "in_memory_df",
     in_memory_df[-row_index, , drop = FALSE],
     envir = globalenv()
   )
   
-  print(
-    sprintf("Student record %s successfully deleted.", student_id)
-  )
+  # Display deletion confirmation
+  cat("\n==============================================\n")
+  cat("       STUDENT RECORD DELETED SUCCESSFULLY\n")
+  cat("==============================================\n")
   
-  print(
-    sprintf("Remaining student records: %d", nrow(in_memory_df))
-  )
+  cat(sprintf("Deleted Student ID : %s\n", student_id))
+  cat(sprintf(
+    "Deleted Student    : %s\n",
+    existing_record$FullName
+  ))
+  cat(sprintf(
+    "Remaining Records  : %d\n",
+    nrow(in_memory_df)
+  ))
   
-  print("Save changes to CSV using action 6.")
+  cat("----------------------------------------------\n")
+  cat("Reminder: Save your changes using option 6.\n\n")
+  
+  readline(prompt = "Press [Enter] to return to the main menu...")
   
   invisible(NULL)
 }
@@ -673,27 +1089,154 @@ compute_summary_metrics <- function(df) {
 }
 
 
+# ================================
+# Summary Table Formatter
+# ================================
+
+print_summary_table <- function(summary_df, include_program = FALSE) {
+  
+  if (is.null(summary_df) || nrow(summary_df) == 0) {
+    cat("\nNo summary data available.\n")
+    return(invisible(NULL))
+  }
+  
+  # Prepare display values
+  display_df <- data.frame(
+    Records = as.character(summary_df$Records),
+    Mean = formatC(summary_df$Mean, format = "f", digits = 2),
+    Median = formatC(summary_df$Median, format = "f", digits = 2),
+    SD = formatC(summary_df$SD, format = "f", digits = 2),
+    Highest = formatC(summary_df$HighestFinalAverage, format = "f", digits = 2),
+    Lowest = formatC(summary_df$LowestFinalAverage, format = "f", digits = 2),
+    PassingRate = paste0(
+      formatC(summary_df$PassingRate, format = "f", digits = 2),
+      "%"
+    ),
+    check.names = FALSE
+  )
+  
+  # Replace missing values with N/A
+  display_df[] <- lapply(display_df, function(x) {
+    x[is.na(x) | x == "NA"] <- "N/A"
+    x
+  })
+  
+  if (include_program) {
+    display_df <- cbind(
+      Program = as.character(summary_df$Program),
+      display_df
+    )
+  }
+  
+  # Define column headers
+  headers <- c(
+    if (include_program) "Program",
+    "Records",
+    "Mean",
+    "Median",
+    "SD",
+    "Highest",
+    "Lowest",
+    "Passing Rate"
+  )
+  
+  # Calculate appropriate column widths
+  column_widths <- mapply(
+    function(header, values) {
+      max(nchar(header), nchar(values))
+    },
+    headers,
+    display_df
+  )
+  
+  # Generate table borders
+  border <- paste0(
+    "+",
+    paste(
+      vapply(column_widths, function(width) {
+        paste(rep("-", width + 2), collapse = "")
+      }, character(1)),
+      collapse = "+"
+    ),
+    "+"
+  )
+  
+  # Generate table rows
+  format_row <- function(values, widths, left_align = FALSE) {
+    
+    formatted_values <- mapply(
+      function(value, width, column) {
+        
+        if (left_align && column == 1) {
+          sprintf(paste0("%-", width, "s"), value)
+        } else {
+          sprintf(paste0("%", width, "s"), value)
+        }
+        
+      },
+      values,
+      widths,
+      seq_along(values),
+      USE.NAMES = FALSE
+    )
+    
+    paste0("| ", paste(formatted_values, collapse = " | "), " |")
+  }
+  
+  # Display table
+  cat("\n")
+  cat(border, "\n")
+  cat(format_row(headers, column_widths, TRUE), "\n")
+  cat(border, "\n")
+  
+  for (i in seq_len(nrow(display_df))) {
+    cat(
+      format_row(
+        as.character(display_df[i, ]),
+        column_widths,
+        include_program
+      ),
+      "\n"
+    )
+  }
+  
+  cat(border, "\n\n")
+  
+  invisible(display_df)
+}
+
+
+# ================================
 # Overall Statistical Summary
+# ================================
+
 summarize_overall <- function(df = in_memory_df) {
   
   if (nrow(df) == 0) {
-    print("No records available for summary.")
+    cat("\nNo records available for summary.\n")
     return(invisible(NULL))
   }
   
   summary_df <- compute_summary_metrics(df)
   
-  print(summary_df)
+  cat("\n==============================================\n")
+  cat("          OVERALL STATISTICAL SUMMARY\n")
+  cat("==============================================\n")
+  
+  print_summary_table(summary_df)
   
   invisible(summary_df)
 }
 
 
+# ================================
 # Per-Program Statistical Summary
+# ================================
+
 summarize_by_program <- function(df = in_memory_df) {
   
   if (nrow(df) == 0) {
-    print("No records available for summary.")
+    cat("\nNo records available for summary.\n")
     return(invisible(NULL))
   }
   
@@ -702,28 +1245,73 @@ summarize_by_program <- function(df = in_memory_df) {
     compute_summary_metrics() |>
     dplyr::ungroup()
   
-  print(summary_df)
+  cat("\n==============================================\n")
+  cat("        STATISTICAL SUMMARY BY PROGRAM\n")
+  cat("==============================================\n")
+  
+  print_summary_table(summary_df, include_program = TRUE)
   
   invisible(summary_df)
 }
 
+
+# ================================
+# Statistical Summary Menu
+# ================================
+
 statistical_summary <- function() {
-  print("Statistical Summary Module")
-  print("1 - Overall Summary")
-  print("2 - Per-Program Summary")
-  print("3 - Both")
-  choice <- readline(prompt = "Select option [1/2/3]: ")
   
-  switch(
-    choice,
-    "1" = summarize_overall(),
-    "2" = summarize_by_program(),
-    "3" = {
-      summarize_overall()
-      summarize_by_program()
-    },
-    print("Invalid option.")
-  )
+  if (is.null(in_memory_df) || nrow(in_memory_df) == 0) {
+    cat("\nNo student records available for statistical summary.\n")
+    cat("Please add or load student records first.\n\n")
+    return(invisible(NULL))
+  }
+  
+  repeat {
+    
+    cat("\n==============================================\n")
+    cat("           STATISTICAL SUMMARY\n")
+    cat("==============================================\n")
+    
+    cat("  [1] Overall Summary\n")
+    cat("  [2] Per-Program Summary\n")
+    cat("  [3] Both Summaries\n")
+    cat("  [Q] Return to Main Menu\n")
+    
+    cat("----------------------------------------------\n")
+    
+    choice <- toupper(
+      trimws(readline(prompt = "Select an option: "))
+    )
+    
+    if (choice == "Q") {
+      cat("\nReturning to the main menu...\n\n")
+      break
+    }
+    
+    if (!(choice %in% c("1", "2", "3"))) {
+      cat("\nInvalid selection. Please choose 1, 2, 3, or Q.\n")
+      next
+    }
+    
+    cat("\nGenerating selected statistical summary...\n")
+    
+    switch(
+      choice,
+      "1" = summarize_overall(),
+      "2" = summarize_by_program(),
+      "3" = {
+        summarize_overall()
+        summarize_by_program()
+      }
+    )
+    
+    cat("\nStatistical summary generation completed.\n")
+    cat("You may select another summary or return to the main menu.\n")
+    readline(prompt = "Press [Enter] to continue...")
+  }
+  
+  invisible(NULL)
 }
 
 # ================================
@@ -765,7 +1353,7 @@ visualize_bar_chart <- function(
     save_plot = TRUE
 ) {
   if (is.null(df) || nrow(df) == 0) {
-    print("No records available for visualization.")
+    cat("No records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -786,7 +1374,7 @@ visualize_bar_chart <- function(
     dplyr::count(Program, Remarks, name = "Count", .drop = FALSE)
   
   if (nrow(plot_data) == 0) {
-    print("No valid Program/Remarks records available for visualization.")
+    cat("No valid Program/Remarks records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -836,7 +1424,7 @@ visualize_bar_chart <- function(
       dpi = 300,
       bg = "white"
     )
-    print(sprintf("Graph saved to %s", out_file))
+    cat(sprintf("Graph saved to %s\n", out_file))
   }
   invisible(p)
 }
@@ -849,7 +1437,7 @@ visualize_scatter_plot <- function(
     full_scale = TRUE
 ) {
   if (is.null(df) || nrow(df) == 0) {
-    print("No records available for visualization.")
+    cat("No records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -867,7 +1455,7 @@ visualize_scatter_plot <- function(
     dplyr::filter(!is.na(AttendanceRate), !is.na(FinalAverage))
   
   if (nrow(plot_data) == 0) {
-    print("No valid AttendanceRate/FinalAverage records available for visualization.")
+    cat("No valid AttendanceRate/FinalAverage records available for visualization.\n")
     return(invisible(NULL))
   }
   
@@ -966,37 +1554,68 @@ visualize_scatter_plot <- function(
       dpi = 300,
       bg = "white"
     )
-    print(sprintf("Graph saved to %s", out_file))
+    cat(sprintf("Graph saved to %s\n", out_file))
   }
   invisible(p)
 }
 
+# ================================
+# Data Visualization Menu
+# ================================
+
 data_visualization <- function() {
-  print("Data Visualization")
-  print("1 - Bar Chart of Passed vs Failed Remarks")
-  print("2 - Scatter Plot of AttendanceRate vs FinalAverage")
-  print("3 - Both")
-  choice <- trimws(readline(prompt = "Select option [1/2/3]: "))
-  
-  if (!(choice %in% c("1", "2", "3"))) {
-    print("Invalid option.")
-    return(invisible(NULL))
-  }
   
   if (is.null(in_memory_df) || nrow(in_memory_df) == 0) {
-    print("No records available for visualization.")
+    cat("\nNo student records available for visualization.\n")
+    cat("Please add or load student records first.\n\n")
     return(invisible(NULL))
   }
   
-  switch(
-    choice,
-    "1" = visualize_bar_chart(),
-    "2" = visualize_scatter_plot(),
-    "3" = {
-      visualize_bar_chart()
-      visualize_scatter_plot()
+  repeat {
+    
+    cat("\n==============================================\n")
+    cat("              DATA VISUALIZATION\n")
+    cat("==============================================\n")
+    
+    cat("  [1] Bar Chart - Passed vs. Failed Students\n")
+    cat("  [2] Scatter Plot - Attendance vs. Final Average\n")
+    cat("  [3] Generate Both Visualizations\n")
+    cat("  [Q] Return to Main Menu\n")
+    
+    cat("----------------------------------------------\n")
+    
+    choice <- toupper(
+      trimws(readline(prompt = "Select an option: "))
+    )
+    
+    if (choice == "Q") {
+      cat("\nReturning to the main menu...\n\n")
+      break
     }
-  )
+    
+    if (!(choice %in% c("1", "2", "3"))) {
+      cat("\nInvalid selection. Please choose 1, 2, 3, or Q.\n")
+      next
+    }
+    
+    cat("\nGenerating selected visualization(s)...\n\n")
+    
+    switch(
+      choice,
+      "1" = visualize_bar_chart(),
+      "2" = visualize_scatter_plot(),
+      "3" = {
+        visualize_bar_chart()
+        visualize_scatter_plot()
+      }
+    )
+    
+    cat("\nVisualization process completed.\n")
+    cat("You may select another visualization or return to the main menu.\n")
+    readline(prompt = "Press [Enter] to continue...")
+  }
+  
+  invisible(NULL)
 }
 
 # ================================
@@ -1011,32 +1630,34 @@ if (is_seed_data == "Y") seed_student_df()
 
 while(TRUE) {
   show_menu()
-  action <- readline(prompt = "Enter your action: ")
+  action <- toupper(
+    trimws(readline(prompt = "Select an option: "))
+  )
   
   if (action == "Q") {
-   
-    print("Reminder: Any unsaved changes will be lost.")
-    print("Please save your changes using action 6 (Save to CSV) before exiting.")
+    
+    cat("You may have unsaved changes.\n")
+    cat("To keep your latest changes, save your records using option 6 before exiting.\n")
     
     confirmation <- ""
     
     while (!(confirmation %in% c("Y", "N"))) {
       confirmation <- toupper(
         trimws(
-          readline(prompt = "Are you sure you want to exit? [Y/N]: ")
+          readline(prompt = "Are you sure you want to exit the program? [Y/N]: ")
         )
       )
       
       if (!(confirmation %in% c("Y", "N"))) {
-        print("Invalid input. Please enter Y or N.")
+        cat("Invalid response. Please enter Y for Yes or N for No.\n")
       }
     }
     
     if (confirmation == "Y") {
-      print("Exiting Student Performance & Academic Analytics System...")
+      cat("Exiting... Thank you for using the Student Performance & Academic Analytics System!\n")
       break
     } else {
-      print("Exit cancelled. Returning to the main menu.")
+      cat("Exit cancelled. Returning to the main menu...\n")
       next
     }
   }
@@ -1052,7 +1673,5 @@ while(TRUE) {
     "7" = load_from_csv(),
     "8" = statistical_summary(),
     "9" = data_visualization(),
-    print(sprintf("Invalid action: %s", action))
-  )
+    cat(sprintf("Invalid action: %s. Please choose an option from the menu.\n", action))  )
 }
-
