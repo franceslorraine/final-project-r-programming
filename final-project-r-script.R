@@ -82,10 +82,10 @@ seed_student_df <- function() {
     MidtermGrade = c(88.5, 79.0, 91.0, 72.5, 84.0, 94.0, 76.5, 85.0, 68.0, 89.5),
     FinalExamGrade = c(90.5, 76.0, 93.0, 70.5, 86.0, 96.0, 73.5, 83.0, 66.0, 91.5),
     AttendanceRate = c(96.0, 85.0, 98.0, 78.0, 92.0, 99.0, 81.0, 90.0, 72.0, 95.0),
-    FinalAverage = c(89.5, 77.5, 92.0, 71.5, 85.0, 95.0, 75.0, 84.0, 67.0, 90.5),
+    FinalAverage = c(89.7, 77.2, 92.2, 71.3, 85.2, 95.2, 74.7, 83.8, 66.8, 90.7),
     Remarks = c(
       "Passed", "Passed", "Passed", "Failed", "Passed",
-      "Passed", "Passed", "Passed", "Failed", "Passed"
+      "Passed", "Failed", "Passed", "Failed", "Passed"
     ),
     DateRecorded = as.Date(c(
       "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18",
