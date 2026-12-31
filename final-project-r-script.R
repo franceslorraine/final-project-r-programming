@@ -4,7 +4,11 @@
 
 # Global variables
 action <- "I"
-file_name <- "new_test.csv"
+file_name <- paste0(
+  "student_performance_records_",
+  format(Sys.Date(), "%Y-%m-%d"),
+  ".csv"
+)
 in_memory_df <- NULL
 
 # Initialize data
@@ -95,6 +99,8 @@ seed_student_df <- function() {
   )
   
   assign("in_memory_df", seeded_rows, envir = globalenv())
+  # Synchronize ID counter with seeded records
+  initialize_id_counter()
 }
 
 # ================================
@@ -117,32 +123,43 @@ show_menu <- function() {
   print("Q - Quit")
 }
 
-# Id Counter for Persistent Id Generator
+# ID Counter for Persistent ID Generator
 # Uses existing records for persistence
+
 current_year <- as.integer(format(Sys.Date(), "%Y"))
 last_generated_id <- 0
 
 initialize_id_counter <- function() {
   
+  # Reset counter before checking existing records
+  last_generated_id <<- 0
+  
   if (nrow(in_memory_df) > 0) {
     
     existing_ids <- as.character(in_memory_df$StudentId)
     
+    # Get IDs generated for the current year
     current_year_ids <- existing_ids[
       startsWith(existing_ids, as.character(current_year))
     ]
     
     if (length(current_year_ids) > 0) {
       
-      suffixes <- as.integer(
-        substring(current_year_ids, 5)
+      # Extract the numeric suffix after the year
+      suffixes <- suppressWarnings(
+        as.integer(substring(current_year_ids, 5))
       )
       
-      last_generated_id <<- max(suffixes, na.rm = TRUE)
+      suffixes <- suffixes[!is.na(suffixes)]
+      
+      if (length(suffixes) > 0) {
+        last_generated_id <<- max(suffixes)
+      }
     }
   }
+  
+  invisible(last_generated_id)
 }
-
 # Unique ID generator
 generate_uuid <- function() {
   
@@ -360,6 +377,9 @@ load_from_csv <- function(csv_file = file_name) {
   
   # Assign validated records to in-memory data frame
   assign("in_memory_df", loaded_df, envir = globalenv())
+  
+  # Synchronize ID counter with loaded records
+  initialize_id_counter()
   
   print(sprintf("Data loaded from %s", csv_file))
   
