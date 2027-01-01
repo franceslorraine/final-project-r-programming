@@ -1,0 +1,5 @@
+"StudentId","FullName","Program","YearLevel","MidtermGrade","FinalExamGrade","AttendanceRate","FinalAverage","Remarks","DateRecorded"
+2026001,"Karl Joseph Logdat","BSCS",4,96,97,100,96.6,"Passed",2027-01-01
+2026002,"Samantha Nicole Sales","BLIS",4,98,98,100,98,"Passed",2027-01-01
+2026003,"Kim Justin Logdat","BSEE",2,95,95,100,95,"Passed",2027-01-01
+2026004,"John Cross","BSCS",3,70,75,50,73,"Failed",2027-01-01
