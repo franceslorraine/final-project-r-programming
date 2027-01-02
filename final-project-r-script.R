@@ -4,16 +4,23 @@
 
 # Global variables
 action <- "I"
-file_name <- paste0(
-  "student_performance_records_",
-  format(Sys.Date(), "%Y-%m-%d"),
-  ".csv"
+file_name <- file.path(
+  "data",
+  paste0(
+    "student_performance_records_",
+    format(Sys.Date(), "%Y-%m-%d"),
+    ".csv"
+  )
 )
 in_memory_df <- NULL
 
 # Initialize Data
 initialize <- function() {
   
+  # Create project directories
+  dir.create("data", showWarnings = FALSE)
+  dir.create("plots", showWarnings = FALSE)
+
   # Install missing packages
   packages <- c("dplyr", "ggplot2")
   
@@ -458,7 +465,10 @@ load_from_csv <- function(csv_file = NULL) {
 }
 
 # Save In-Memory Data Frame to CSV File
-save_to_csv <- function(df = in_memory_df, csv_file = NULL) {
+save_to_csv <- function(
+    df = in_memory_df,
+    csv_file = file_name
+) {
   
   if (is.null(df)) {
     cat("\nNo dataset available to save.\n\n")
@@ -1349,7 +1359,7 @@ project_theme <- function() {
 # Bar Chart: Passed vs Failed by Program
 visualize_bar_chart <- function(
     df = in_memory_df,
-    out_file = "passed_vs_failed_by_program.png",
+    out_file = "plots/passed_vs_failed_by_program.png",
     save_plot = TRUE
 ) {
   if (is.null(df) || nrow(df) == 0) {
@@ -1432,7 +1442,7 @@ visualize_bar_chart <- function(
 # Scatter Plot: Attendance Rate vs Final Average
 visualize_scatter_plot <- function(
     df = in_memory_df,
-    out_file = "attendance_vs_final_average.png",
+    out_file = "plots/attendance_vs_final_average.png",
     save_plot = TRUE,
     full_scale = TRUE
 ) {
